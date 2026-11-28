@@ -1,6 +1,7 @@
 ---
 title: "Extract Invoice Totals, Dates, and Line Items Without Retyping"
 date: 2026-05-05T00:00:00Z
+aliases: ["/post/extracting-supply-documents/"]
 description: "Learn how AP teams can extract invoice totals, dates, and line items into structured data with less manual entry and a clear review trail."
 tags: ["Accounts Payable", "Invoice Processing", "Document Automation"]
 categories: ["Finance Operations"]

@@ -1,6 +1,7 @@
 ---
 title: "Handling Conflicting Dates and Unclear Fields Without Guessing"
 date: 2026-04-13T00:00:00Z
+aliases: ["/post/handle-mismatched/"]
 description: "How to handle conflicting dates and unclear fields in business documents without guessing, and how Nvnest flags ambiguous data for team review and approval before export."
 tags: ["Document Automation", "Data Validation", "Accounts Payable"]
 categories: ["Product Guides"]

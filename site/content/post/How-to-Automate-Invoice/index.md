@@ -1,6 +1,7 @@
 ---
 title: "How to Automate Invoice Data Extraction While Maintaining an Audit Trail"
 date: 2026-10-12T10:00:00Z
+aliases: ["/post/automate-bill-of-lading/", "/post/cut-invoice-processing/"]
 description: "Learn how finance teams can automate invoice data extraction without sacrificing compliance, using source-linked verification and human-in-the-loop workflows."
 tags: ["Invoice Automation", "Data Extraction", "Financial Compliance"]
 categories: ["Finance Operations"]
