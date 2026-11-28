@@ -93,16 +93,22 @@ A falling correction rate matters more than a rising automation rate. It shows t
 
 ## Where Nvnest Fits in the Procurement Stack
 
-[Nvnest](https://Nvnest.com) is an AI-powered document processing tool that converts messy supplier paperwork into structured, verified data. It handles the extraction, traceability, and review steps described above.
+[Nvnest](https://Nvnest.com) is an auditable AI document workspace for bookkeeping and accounting firms. It handles the extraction, traceability and review steps described above — and it deliberately stops there: Nvnest does not run PO or goods-receipt matching in your ERP. It delivers verified, source-linked document data your team can reconcile in the systems you already use.
 
 - **Extraction:** Pulls totals, dates, and line items from invoices, receipts, and supply documents.
 - **Traceability:** Links each extracted field to its exact source page and visual position, so reviewers can verify it with one click.
 - **Smart Review:** Flags ambiguous data, such as conflicting dates, for a human to approve rather than guessing.
-- **Secure Export:** Sends verified data into your ERP, CRM, or accounting software while keeping sensitive financial information locally protected.
+- **Tokenization:** Names, tax IDs, bank numbers and emails are swapped for codes before any AI reads the file.
+- **Audit history:** Every upload, claim, correction, approval, move and export is recorded with actor and timestamp.
+- **Secure Export:** Files approved documents in the right client workspace and exports one clean CSV per client for your accounting software.
 
 Procurement teams that want to reduce re-keying and keep a defensible audit trail can start by piloting one supplier category. Learn how [Nvnest](https://Nvnest.com) streamlines your supply document workflow, then expand once match rates and correction rates confirm the results.
 
 ## Frequently Asked Questions
+
+### What is Nvnest?
+
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.
 
 ### How do procurement teams extract data from supplier documents?
 
@@ -118,4 +124,4 @@ It can, provided every exported record stays linked to its source document and e
 
 ## About Nvnest
 
-Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. [See how Nvnest works →](https://nvnest.com/)

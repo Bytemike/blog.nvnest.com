@@ -76,11 +76,15 @@ Retention and documentation requirements vary by jurisdiction and industry. Conf
 
 [Nvnest](https://Nvnest.com) is an AI-powered document processing tool that converts invoices, receipts, and supply documents into structured data. Its traceability layer links each extracted total, date, and line item to its exact page and visual position on the original file.
 
-When the system encounters ambiguous data, such as two conflicting dates on one invoice, it flags the field instead of selecting one silently. The reviewer clicks the value, sees both candidate locations on the page, and approves the correct one. Verified data then exports to your ERP, CRM, or accounting software, with sensitive financial information kept locally protected.
+When the system encounters ambiguous data, such as two conflicting dates on one invoice, it flags the field instead of selecting one silently. The reviewer clicks the value, sees both candidate locations on the page, and approves the correct one. Before any AI reads the document, Nvnest swaps names, tax IDs, bank numbers and emails for tokens. Approved documents are filed into the right client workspace, every approval and correction is recorded with actor and timestamp, and data exports as one clean CSV per client.
 
 If your team spends hours re-checking extracted figures, [see how Nvnest's source-linked review](https://Nvnest.com) reduces verification to a single click per field.
 
 ## Frequently Asked Questions
+
+### What is Nvnest?
+
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.
 
 ### What does traceability mean in document extraction?
 
@@ -96,4 +100,4 @@ Yes, traceability produces a record that links each approved value to its source
 
 ## About Nvnest
 
-Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. [See how Nvnest works →](https://nvnest.com/)

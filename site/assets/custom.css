@@ -3,8 +3,127 @@
  *
  * This file replaces themes/paper/assets/custom.css (Hugo resolves assets/
  * site-first) and is concatenated *after* main.css in layouts/partials/head.html,
- * so rules here win at equal specificity.
+ * so rules here win at equal specificity. This is also where the blog inherits
+ * the Nvnest landing-page design tokens: same cream/ink palette, same
+ * Newsreader / Instrument Sans / IBM Plex Mono type stack, same light+dark
+ * themes and the same `data-theme` + localStorage('nvnest-theme') contract.
  */
+
+/* ---------------------------------------------------------------------------
+   Nvnest tokens — kept in sync with Landingpage/index.html
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --ink: #16171B;
+  --ink2: #5B5A54;
+  --ink3: #66645D;
+  --ink4: #6B6962;
+  --ground: #F3F1EB;
+  --alt: #ECE9E1;
+  --surface: #FBFAF7;
+  --desk: #E7E3D7;
+  --sheet: #FFFEFA;
+  --rule: #DDD9CE;
+  --rule-soft: #E7E3D9;
+  --accent: #9B2B2B;
+  --accent-soft: #F4E7E3;
+  --pos: #2E6B4F;
+  --pos-soft: #E5EDE6;
+  --caution: #A9721E;
+  --caution-soft: #F5EBD9;
+  --dsp: 'Newsreader', Georgia, serif;
+  --body-font: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ink: #F3F1EB;
+  --ink2: #C9C6BE;
+  --ink3: #97948B;
+  --ink4: #96938A;
+  --ground: #16171B;
+  --alt: #1C1D22;
+  --surface: #212227;
+  --desk: #2A2B31;
+  --sheet: #26272D;
+  --rule: #3A3B42;
+  --rule-soft: #2F3037;
+  --accent: #E5736B;
+  --accent-soft: #3A2624;
+  --pos: #6FBF98;
+  --pos-soft: #1F3329;
+  --caution: #D9A85C;
+  --caution-soft: #33291A;
+}
+
+/* Paper sets `--bg` inline on <html>; !important is required to win. */
+html { --bg: var(--ground) !important; }
+
+body {
+  background: var(--ground) !important;
+  color: var(--ink2) !important;
+  font-family: var(--body-font) !important;
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper paints a translucent black layer over body in dark mode; the Nvnest
+   palette uses a solid --ground background instead. */
+html.dark body::before { background: transparent !important; }
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* Paper's typography (prose Neutrals + utilities) -> Nvnest tokens. The theme
+   compiles with :not(#\#) specificity hacks, so !important is needed here. */
+.prose {
+  --tw-prose-body: var(--ink2) !important;
+  --tw-prose-headings: var(--ink) !important;
+  --tw-prose-links: var(--ink) !important;
+  --tw-prose-bold: var(--ink) !important;
+  --tw-prose-quotes: var(--ink2) !important;
+  --tw-prose-quote-borders: var(--rule) !important;
+  --tw-prose-counters: var(--ink3) !important;
+  --tw-prose-bullets: var(--rule) !important;
+  --tw-prose-hr: var(--rule) !important;
+  --tw-prose-th-borders: var(--rule) !important;
+  --tw-prose-td-borders: var(--rule-soft) !important;
+  --tw-prose-code: var(--ink) !important;
+  --tw-prose-pre-bg: var(--desk) !important;
+  --tw-prose-pre-code: var(--ink2) !important;
+}
+
+article { color: var(--ink2) !important; }
+/* Paper puts `text-black` / `dark:text-white` on <body>; leave the body element
+   alone so the var(--ink2) rule above keeps the softer Nvnest body copy color. */
+.text-black:not(body),
+html.dark .dark\:text-white:not(body) { color: var(--ink) !important; }
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  font-family: var(--dsp) !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+.prose h1 { font-size: clamp(36px, 4.6vw, 53px); }
+.prose h2 { font-size: clamp(28px, 3.8vw, 42px); }
+.prose h3 { font-size: 21px; line-height: 1.25; }
+
+.prose a {
+  color: var(--ink) !important;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.prose a:hover { color: var(--accent) !important; text-decoration-color: var(--accent); }
+
+.prose code, .prose pre, .prose kbd, .prose samp, .prose time, .mono {
+  font-family: var(--mono) !important;
+}
+.prose code { font-size: .9em; }
+.prose blockquote { font-family: var(--dsp); font-style: italic; }
 
 /* ---------------------------------------------------------------------------
    Tables: the guides are table-heavy (up to 4 sentence-length columns). Let
@@ -16,6 +135,14 @@
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  font-size: 14.5px;
+}
+.prose thead th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
 /* ...but leave the syntax-highlight code tables (one <table> per highlighted
@@ -27,13 +154,100 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Buttons — match the landing page .btn
+   --------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--ink) !important;
+  border-radius: 3px !important;
+  background: var(--ink) !important;
+  color: var(--ground) !important;
+  font: 500 14px/1 var(--body-font) !important;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s ease, opacity .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); opacity: .93; }
+.btn:active { transform: none; }
+html.dark .btn { background: var(--ink) !important; color: var(--ground) !important; }
+
+/* ---------------------------------------------------------------------------
+   Site header + theme toggle — same navigation/theme control as the landing page
+   --------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+  max-width: 1160px;
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: 500 16px/1 var(--dsp);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.site-header-link {
+  color: var(--ink2);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.site-header-link:hover { color: var(--ink); }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover { background: var(--surface); color: var(--ink); border-color: var(--ink3); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle [hidden], [hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------------------
    Focus visibility: the theme styles hover but not keyboard focus.
    --------------------------------------------------------------------------- */
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 summary:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -42,11 +256,332 @@ summary:focus-visible {
    Smaller gutters on phones: 2rem each side left only ~311px of content on a
    375px screen, which cramped the tables even before the scroll fix.
    --------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .site-header-inner { padding: 0 20px; }
+  .site-header-link { display: none; }
+}
 @media (max-width: 639px) {
-  main.prose,
-  body > header.mx-auto,
-  body > footer.mx-auto {
+  main.prose {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Design pass — landing-page-like hierarchy, cards and rhythm
+   --------------------------------------------------------------------------- */
+html { --w: 920px !important; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header: mark, scrolled state */
+.site-header.is-scrolled { box-shadow: 0 10px 30px -26px rgba(0, 0, 0, .45); }
+.brand-mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 0;
+  background: none;
+}
+.site-brand { gap: 0; }
+.site-brand:hover { color: var(--ink); }
+
+/* Home hero */
+.blog-hero {
+  padding-bottom: 40px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid var(--rule);
+}
+.eyebrow {
+  display: inline-block;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.blog-hero h1 {
+  max-width: 22ch;
+  margin: 14px 0 0;
+}
+.blog-hero p {
+  max-width: 64ch;
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+.blog-hero-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.blog-hero-meta span + span::before {
+  content: "·";
+  margin-right: 18px;
+  color: var(--rule);
+}
+
+/* Post cards */
+.post-card {
+  position: relative;
+  padding: 28px 30px 26px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 20px 44px -42px rgba(40, 32, 20, .55);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink3);
+  box-shadow: 0 24px 48px -38px rgba(40, 32, 20, .5);
+}
+.post-card.is-featured {
+  background: var(--sheet);
+  border-color: var(--ink);
+}
+.post-card.is-featured::before {
+  content: "Latest";
+  position: absolute;
+  top: -1px;
+  right: 24px;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--ground);
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.post-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.post-card-tag {
+  color: var(--pos);
+}
+.post-card h2 {
+  margin: 14px 0 0;
+  font-size: clamp(22px, 2.6vw, 27px);
+  line-height: 1.18;
+}
+.post-card p {
+  max-width: 72ch;
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+.post-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color .15s ease, gap .15s ease;
+}
+.post-card:hover .post-card-more { color: var(--accent); gap: 12px; }
+.post-card-link {
+  position: absolute;
+  inset: 0;
+  font-size: 0;
+  text-decoration: none;
+}
+
+/* Pagination buttons */
+.blog-pagination { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--rule); }
+
+/* Article page */
+.post-header {
+  padding-bottom: 30px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+}
+.post-header h1 { margin-top: 12px; max-width: 26ch; }
+.post-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.post-meta span + span::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--rule);
+}
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.post-tag {
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--ground);
+  color: var(--ink2);
+  font: 11px/1.4 var(--mono);
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.post-tag:hover { border-color: var(--pos); color: var(--pos); background: var(--pos-soft); }
+.post-nav {
+  margin-top: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.post-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 16px 20px;
+  color: var(--ink);
+  font-family: var(--dsp);
+  font-size: 18px;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.post-nav a:hover { background: var(--surface); color: var(--accent); }
+.post-nav a + a { border-top: 1px solid var(--rule); }
+.post-nav span:first-child { font-family: var(--mono); font-size: 14px; color: var(--ink3); }
+
+/* Footer */
+.site-footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--rule);
+  background: var(--alt);
+  color: var(--ink2);
+}
+.site-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 28px 28px;
+}
+.site-footer .site-brand { font-size: 15px; }
+.site-footer p { margin-top: 12px; font-size: 14px; }
+.site-footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.site-footer-links a {
+  color: var(--ink2);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color .15s;
+}
+.site-footer-links a:hover { color: var(--accent); }
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 18px 28px 28px;
+  border-top: 1px solid var(--rule);
+  font: 11px/1.5 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+@media (max-width: 639px) {
+  .blog-hero { padding-bottom: 32px; margin-bottom: 32px; }
+  .blog-hero h1 { font-size: clamp(33px, 9vw, 48px); }
+  .post-card { padding: 22px 20px; }
+  .post-card h2 { font-size: 22px; }
+  .site-header-inner { padding: 0 20px; }
+  .site-footer-inner, .site-footer-bottom { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Tailwind v4 compiles with :not(#\#) specificity hacks, so structural
+   properties (margin / padding / border) need !important to win. */
+.blog-hero { padding: 0 0 40px !important; margin: 0 0 44px !important; }
+.blog-hero h1 { margin: 14px 0 0 !important; }
+.blog-hero p { margin: 18px 0 0 !important; }
+.blog-hero-meta { margin: 24px 0 0 !important; }
+
+.post-card {
+  padding: 28px 30px 26px !important;
+  margin: 0 0 18px !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 4px !important;
+}
+.post-card.is-featured { border-color: var(--ink) !important; }
+.post-card.is-featured::before { padding: 4px 8px !important; }
+.post-card h2 { margin: 14px 0 0 !important; }
+.post-card p { margin: 12px 0 0 !important; }
+.post-card-more { margin: 20px 0 0 !important; }
+.blog-pagination {
+  margin: 34px 0 0 !important;
+  padding: 26px 0 0 !important;
+  border-top: 1px solid var(--rule) !important;
+}
+
+.post-header {
+  padding: 0 0 30px !important;
+  margin: 0 0 36px !important;
+  border-bottom: 1px solid var(--rule) !important;
+}
+.post-header h1 { margin: 12px 0 0 !important; }
+.post-meta { margin: 18px 0 0 !important; }
+.post-tags {
+  margin: 44px 0 0 !important;
+  padding: 22px 0 0 !important;
+  border-top: 1px solid var(--rule) !important;
+}
+.post-tag { padding: 5px 10px !important; border: 1px solid var(--rule) !important; }
+.post-nav {
+  margin: 40px 0 0 !important;
+  border: 1px solid var(--rule) !important;
+}
+.post-nav a { padding: 16px 20px !important; }
+.post-nav a + a { border-top: 1px solid var(--rule) !important; }
+
+.site-header-inner, .site-footer-inner, .site-footer-bottom { margin: 0 auto !important; }
+.site-footer { margin: 64px 0 0 !important; border-top: 1px solid var(--rule) !important; }
+.site-footer-inner { padding: 40px 28px 28px !important; }
+.site-footer-bottom {
+  padding: 18px 28px 28px !important;
+  border-top: 1px solid var(--rule) !important;
+}
+@media (max-width: 639px) {
+  .blog-hero { padding-bottom: 32px !important; margin-bottom: 32px !important; }
+  .post-card { padding: 22px 20px !important; }
+  .site-footer-inner, .site-footer-bottom { padding-left: 20px !important; padding-right: 20px !important; }
 }

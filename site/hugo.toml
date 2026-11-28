@@ -34,8 +34,11 @@ mainSections = ["post"]
 [params]
   # Site-wide description. Used as the home page <meta name="description">,
   # the home page intro paragraph, and the llms.txt summary. Keep under ~160 chars.
-  description = "Practical guides on invoice automation, accounts payable data extraction, and verifying AI-extracted document data for finance and procurement teams."
+  description = "Practical guides on AI document extraction, audit trails and verified client data for bookkeeping and accounting firms."
   color = "linen"
+  # Nvnest mark (same favicon.svg as the landing page)
+  favicon = "favicon.svg"
+  appleTouchIcon = "img/apple-touch-icon.png"
   name = ""
   logo = ""
   bio = ""
@@ -46,14 +49,14 @@ mainSections = ["post"]
   author = "Nvnest"
 
   # GEO/AEO: keyword-bearing <h1> for the blog home page.
-  homeHeading = "Invoice Automation and Document Extraction Guides"
+  homeHeading = "Document Extraction and Audit Guides for Bookkeepers and Accounting Firms"
 
   # GEO/AEO: the single canonical definition of the product. Repeated verbatim
   # across every post CTA, /about/, llms.txt and the Organization JSON-LD so
   # answer engines learn ONE consistent entity definition ("Nvnest = document
   # data extraction") instead of several competing ones.
   slogan = "Turn documents into verified data"
-  organizationDescription = "Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow."
+  organizationDescription = "Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic."
 
   # GEO/AEO: public identity of the publishing organization (emitted as JSON-LD
   # Organization on every page).

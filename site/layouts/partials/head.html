@@ -6,6 +6,14 @@
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
 
+  <!-- Same type stack as the Nvnest landing page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
   <!-- title -->
   <title>
     {{- if not .IsHome -}}{{- .Title }} - {{ end -}}{{- site.Title -}}
@@ -81,15 +89,30 @@
   {{- end -}}
   <!---->
 
-  <!-- favicon -->
+  <!-- favicon + app icons (same Nvnest mark as the landing page) -->
   <link
     rel="icon"
-    href="{{- site.Params.favicon | default `favicon.ico` | absURL -}}"
+    type="image/svg+xml"
+    href="{{- site.Params.favicon | default `favicon.svg` | absURL -}}"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="32x32"
+    href="{{- `img/favicon-32x32.png` | absURL -}}"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="16x16"
+    href="{{- `img/favicon-16x16.png` | absURL -}}"
   />
   <link
     rel="apple-touch-icon"
-    href="{{- site.Params.appleTouchIcon | default `apple-touch-icon.png` | absURL -}}"
+    href="{{- site.Params.appleTouchIcon | default `img/apple-touch-icon.png` | absURL -}}"
   />
+  <link rel="mask-icon" href="{{- `img/safari-pinned-tab.svg` | absURL -}}" color="#16171B" />
+  <link rel="manifest" href="{{- `manifest.json` | absURL -}}" />
 
   <!-- generator -->
   {{- hugo.Generator -}}

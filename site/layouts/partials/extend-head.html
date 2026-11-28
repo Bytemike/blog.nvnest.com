@@ -1,14 +1,21 @@
-<!-- Force dark theme by default -->
+<!-- Theme: same light/dark contract as the Nvnest landing page.
+     `data-theme` + localStorage('nvnest-theme') are the source of truth; the
+     `dark` class is kept in sync so Paper's dark: variants still work. -->
 <script>
   (function () {
     var html = document.documentElement;
-    html.classList.add('dark');
+    var saved = null;
     try {
-      localStorage.setItem('dark', 'true');
+      saved = localStorage.getItem('nvnest-theme');
     } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', 'rgb(0 0 0 / 85%)');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
     }
     setTimeout(function () {
       html.classList.remove('not-ready');

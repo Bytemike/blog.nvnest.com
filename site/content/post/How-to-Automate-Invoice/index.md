@@ -39,9 +39,13 @@ Different methods of handling invoice data carry distinct trade-offs regarding s
 
 Teams looking to eliminate manual retyping without sacrificing control can adopt platforms designed for transparent data handling. [Nvnest](https://Nvnest.com/) addresses this by turning business documents into verified data with built-in evidence. 
 
-When you upload invoices or other business documents, the platform extracts key information and links every result to its source page. This allows your team to review and correct fields side-by-side with the original text. Because ambiguous and missing values are explicitly flagged for a person, mistakes are easier to spot before the data is exported into your billing system or CRM. Learn more about how this workflow operates at [Nvnest](https://Nvnest.com/).
+Clients send documents to one Nvnest WhatsApp number — no app or portal for them to learn. Before any model reads a file, names, tax IDs, bank numbers and emails are swapped for tokens. Nvnest extracts key information and links every result to its source page, so your team reviews and corrects fields side-by-side with the original text. Ambiguous and missing values are flagged "needs your eyes" and nothing is final until a person approves it. Approved documents are filed into the right client workspace and exported as one CSV per client. Learn more at [Nvnest](https://Nvnest.com/).
 
 ## Frequently Asked Questions
+
+### What is Nvnest?
+
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.
 
 ### What is source-linked data extraction?
 Source-linked data extraction connects every automated data point directly to its original location on a document. This allows reviewers to instantly verify the accuracy of the extracted information without manually searching the file.
@@ -51,4 +55,4 @@ Human-in-the-loop review ensures that ambiguous or missing values are flagged fo
 
 ## About Nvnest
 
-Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. [See how Nvnest works →](https://nvnest.com/)

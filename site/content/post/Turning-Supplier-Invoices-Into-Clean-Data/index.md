@@ -56,8 +56,8 @@ By directing human attention only to ambiguous edge cases, finance professionals
 
 Data extraction provides no business value if it remains locked inside an isolated tool. The terminal stage maps verified fields directly into target accounts payable ledgers, enterprise resource planning (ERP) platforms, or relational databases.
 
-* **Direct Accounting Sync:** Populate platforms like QuickBooks, Xero, or NetSuite without intermediary CSV formatting.
-* **Data Privacy Protection:** Financial information remains encrypted in transit and at rest, avoiding third-party model retraining risks.
+* **One CSV per client:** Export clean rows ready for your accounting software — Nvnest sits between documents and your ledger, it does not post journal entries.
+* **Data Privacy Protection:** Names, tax IDs, bank numbers and emails are swapped for tokens before any model reads the document; files are encrypted in transit and at rest.
 * **Standardized Schema Formatting:** Normalize date strings, ISO currency codes, and vendor tax identifiers before commit operations occur.
 
 ## Comparing Processing Models: Manual vs. OCR vs. Verified Extraction
@@ -67,7 +67,7 @@ Evaluating your document intake options requires balancing operational speed aga
 | Evaluation Metric | Manual Data Entry | Traditional Template OCR | Verified Extraction Pipeline |
 | :--- | :--- | :--- | :--- |
 | **Average Processing Time** | 8–15 minutes per document | 2–4 minutes per document | Under 60 seconds per document |
-| **Error Rate** | 2.0% – 4.0% keystroke error rate | High on non-standard layouts | Sub-0.5% with human-in-the-loop validation |
+| **Error Rate** | 2.0% – 4.0% keystroke error rate | High on non-standard layouts | Verified field by field against the source before export |
 | **Line-Item Reliability** | High, but labor-intensive | Low; breaks on split or multi-page rows | High; preserves nested table structures |
 | **Audit Traceability** | Disconnected paper/digital trails | Minimal coordinate tracking | Complete visual link to source coordinates |
 | **Template Maintenance** | None | Extensive per-vendor setup | Zero template building required |
@@ -78,9 +78,13 @@ Executing this workflow does not require enterprise-scale engineering teams or m
 
 Learn how [Nvnest](https://Nvnest.com) streamlines your workflow by turning messy supplier paperwork into verified financial records without manual typing. Rather than forcing accounting teams to accept unverified AI outputs, Nvnest grounds its engine in transparency and visual control.
 
-Every field extracted within [Nvnest](https://Nvnest.com) links to its exact visual position on the original invoice, allowing accounts payable clerks to confirm totals and line items instantly. When the system detects conflicting dates or ambiguous line descriptions, its Smart Review layer flags the discrepancy for review, guaranteeing that only validated, audit-ready data exports to your accounting systems.
+Every field extracted within [Nvnest](https://Nvnest.com) links to its exact visual position on the original invoice, allowing accounts payable clerks to confirm totals and line items instantly. When the system detects conflicting dates or ambiguous line descriptions, its review layer flags the discrepancy for review. Nothing is final until a person approves it; corrections keep the old and new values, and approved documents export as one clean CSV per client.
 
 ## Frequently Asked Questions
+
+### What is Nvnest?
+
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.
 
 ### How does automated invoice extraction handle non-standard or scanned supplier templates?
 Modern processing engines use semantic contextual models rather than rigid coordinate rules to identify financial fields across varied layouts. They evaluate spatial relationships, text patterns, and document structure to extract line items accurately from both digital files and physical scans.
@@ -93,4 +97,4 @@ Traceability maps every exported database record back to its exact bounding-box 
 
 ## About Nvnest
 
-Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. [See how Nvnest works →](https://nvnest.com/)

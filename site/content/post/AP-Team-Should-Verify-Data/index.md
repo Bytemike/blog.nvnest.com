@@ -59,7 +59,7 @@ This changes the work from "read the whole invoice again" to "check five highlig
 
 Start by defining which fields require review before posting. Totals, bank details, vendor identifiers, and due dates are the highest-risk fields and should always be checked.
 
-Next, set confidence thresholds. Fields below the threshold, and any field with conflicting candidates, should route to a reviewer. High-confidence, non-critical fields can post automatically after sampling.
+Next, set the review rule. In Nvnest, low-confidence values arrive flagged "needs your eyes", while the remaining fields wait quietly for approval. Nothing is final until a person says so — there is no silent auto-posting.
 
 Finally, measure the process. Track exception rates, correction rates by vendor, and time to approval. A rising correction rate for one vendor usually signals a template change or a document quality problem worth fixing at the source.
 
@@ -67,7 +67,7 @@ Finally, measure the process. Track exception rates, correction rates by vendor,
 
 [Nvnest](https://Nvnest.com) is built around this verification model. It extracts totals, dates, and line items from invoices, receipts, and supply documents, then links every extracted field to its exact source location on the original page.
 
-When the data is ambiguous, such as multiple conflicting dates, Nvnest flags it for a staff member to approve rather than guessing. Once verified, data exports to your ERP, CRM, or accounting software while sensitive financial information stays locally protected.
+When the data is ambiguous, such as multiple conflicting dates, Nvnest flags it for a staff member to approve rather than guessing. Before any model reads the file, names, tax IDs, bank numbers and emails are swapped for tokens. Approved documents are filed into the right client workspace, and the whole history — upload, correction, approval, move and export — is recorded with actor and timestamp. Data exports as one clean CSV per client.
 
 To see how source-linked review fits your current invoice volume, [explore Nvnest's document verification workflow](https://Nvnest.com) and test it against a sample batch of your own invoices.
 
@@ -88,10 +88,14 @@ AI extraction is fast and often accurate, but its errors are not always visible.
 
 Source-linked verification connects each extracted value to its exact page and position on the original invoice. Reviewers confirm or correct data by checking the highlighted source instead of re-keying the entire document.
 
+### What is Nvnest?
+
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.
+
 ### How does Nvnest handle uncertain or conflicting data?
 
 Nvnest flags ambiguous fields, such as invoices with multiple conflicting dates, and sends them to a human reviewer for approval. Only verified data is exported to your ERP, CRM, or accounting software.
 
 ## About Nvnest
 
-Nvnest turns documents into verified data. Upload invoices and business documents — Nvnest extracts the fields you need, shows you exactly where each value came from, and lets your team review before it moves into your workflow. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. [See how Nvnest works →](https://nvnest.com/)
