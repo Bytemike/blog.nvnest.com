@@ -290,11 +290,11 @@ html { --w: 920px !important; }
   display: block;
   width: 22px;
   height: 22px;
-  margin-right: 10px;
   border-radius: 0;
   background: none;
 }
-.site-brand { gap: 0; }
+/* Flex gap survives Paper's high-specificity reset on image margins. */
+.site-brand { gap: 18px; }
 .site-brand:hover { color: var(--ink); }
 
 /* Home hero */
