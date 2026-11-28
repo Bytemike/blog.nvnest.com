@@ -49,7 +49,7 @@ This is the difference between a fast output and a defensible record. Nvnest spe
 
 ## Where Nvnest sits
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Nvnest sits between documents and accounting software: it exports one clean CSV per client and does not replace the ledger, create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Nvnest sits between documents and accounting software: Nvnest exports one clean CSV per client and does not replace the ledger, create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
 
 ## Frequently Asked Questions
 

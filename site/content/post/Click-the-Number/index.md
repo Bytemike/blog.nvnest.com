@@ -62,7 +62,7 @@ Record retention requirements vary by jurisdiction and by client. Confirm your o
 
 ## What Nvnest is not
 
-Nvnest is not an invoicing app and not a chatbot. Nvnest does not post journal entries, make payments or file taxes, and it does not replace your accounting software. Nvnest does not run purchase-order or goods-receipt matching. It produces verified, source-linked document data that your team can reconcile in the systems you already use.
+Nvnest is not an invoicing app and not a chatbot. Nvnest does not post journal entries, make payments or file taxes, and it does not replace your accounting software. Nvnest does not run purchase-order or goods-receipt matching. Nvnest produces verified, source-linked document data that your team can reconcile in the systems you already use.
 
 ## Frequently Asked Questions
 
