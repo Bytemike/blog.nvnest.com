@@ -30,7 +30,7 @@ Moving paperwork onto a screen does not fix this on its own. The record has to s
 2. **Tokenization before any AI reads the file.** Nvnest swaps names, tax IDs, bank numbers and emails for tokens such as `supplier_18`. Files are encrypted in transit and at rest, so real client identities never reach the model.
 3. **Extraction with click-to-source citations.** Nvnest pulls invoice numbers, dates, suppliers, totals and line items from the page and links every value to the exact page and position it came from. A reviewer clicks a value and sees the original text in context.
 4. **"Needs your eyes" review.** Nvnest flags uncertain or conflicting values as "needs your eyes"; the remaining fields wait quietly for approval. Nothing is final until a person approves it. Corrections preserve both the previous and the new value.
-5. **Filing into six folders.** Nvnest files approved documents into the right client workspace and one of six folders: Sales, Purchases, Banking, Tax, Corporate or Unsorted. A shared claim-to-do pile lets colleagues claim or hand off work, and Cmd+K search finds documents across the workspace.
+5. **Filing into six folders.** Nvnest files approved documents into the right client workspace and one of six folders: Sales, Purchases, Banking, Tax, Corporate or Unsorted. A shared claim/to-do pile lets colleagues claim or hand off work, and Cmd+K search finds documents across the workspace.
 6. **Read-only history and export.** Nvnest records every upload, claim, correction, approval, move and export with the document, actor and timestamp. Nvnest exports one clean CSV per client for your accounting software.
 
 ## What the review step changes
@@ -59,7 +59,7 @@ Nvnest is an auditable AI document workspace for bookkeeping and accounting firm
 
 ### Is Nvnest an invoicing app or a chatbot?
 
-No. Nvnest is a document workspace. The WhatsApp number is intake, not a conversation, and Nvnest does not create invoices, post journal entries, make payments or file taxes. Nvnest does not run purchase-order or goods-receipt matching. It produces verified, source-linked document data your team can reconcile in the systems you already use.
+No. Nvnest is a document workspace. The WhatsApp number is intake, not a conversation, and Nvnest does not create invoices, post journal entries, make payments or file taxes. Nvnest does not run purchase-order or goods-receipt matching. Nvnest produces verified, source-linked document data your team can reconcile in the systems you already use.
 
 ### Which document types does Nvnest read today?
 
@@ -79,4 +79,4 @@ No. Nvnest exports one clean CSV per client for your accounting software and doe
 
 ## About Nvnest
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one Nvnest WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, flags uncertain values as "needs your eyes", files documents into the right client workspace and one of six folders, and records every upload, claim, correction, approval, move and export with actor and timestamp. Approved data leaves as one clean CSV per client. [See how Nvnest works →](https://nvnest.com/)
+Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one Nvnest WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, flags uncertain values as "needs your eyes", files documents into the right client workspace and one of six folders — Sales, Purchases, Banking, Tax, Corporate or Unsorted — and records every upload, claim, correction, approval, move and export with actor and timestamp. Approved data leaves as one clean CSV per client. [See how Nvnest works →](https://nvnest.com/)
