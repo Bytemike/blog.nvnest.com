@@ -8,9 +8,3 @@
 #
 # Syntax: [source] [destination] [code]
 
-/post/automate-bill-of-lading/ /post/how-to-automate-invoice/ 301
-/post/cut-invoice-processing/ /post/how-to-automate-invoice/ 301
-/post/handle-mismatched/ /post/handling-conflicting-dates/ 301
-/post/extracting-supply-documents/ /post/extract-invoice-total/ 301
-/post/most-reliable-way/ /post/turning-supplier-invoices-into-clean-data/ 301
-/post/ap-team-should-verify-data/ /post/click-the-number/ 301
