@@ -4,7 +4,7 @@
 
 This blog publishes practical, source-linked guides for bookkeeping and accounting firms on document extraction, click-to-source verification, human review, audit trails and exception handling for client paperwork.
 
-Key topics: document extraction, invoice automation, accounts payable, bookkeeping, audit trails, tokenization of client data, source-linked verification, traceability, exception handling, WhatsApp document intake, CSV export.
+Key topics: document extraction, click-to-source verification, human review, audit trails, exception handling, bookkeeping, tokenization of client data, WhatsApp document intake, CSV export.
 
 ## Posts
 
