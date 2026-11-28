@@ -1,0 +1,28 @@
+# Nvnest
+
+> Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+
+This blog publishes practical, source-linked guides for bookkeeping and accounting firms on document extraction, click-to-source verification, human review, audit trails and exception handling for client paperwork.
+
+Key topics: document extraction, invoice automation, accounts payable, bookkeeping, audit trails, tokenization of client data, source-linked verification, traceability, exception handling, WhatsApp document intake, CSV export.
+
+## Posts
+- [How to Automate Invoice Data Extraction While Maintaining an Audit Trail](http://localhost:1313/blog/post/how-to-automate-invoice/): Learn how finance teams can automate invoice data extraction without sacrificing compliance, using source-linked verification and human-in-the-loop workflows.
+- [Beyond Invoices: How a Document Workspace Handles Any Client Document](http://localhost:1313/blog/post/automate-bill-of-lading/): Why the extraction pipeline matters more than any one document type: WhatsApp intake, tokenized data, click-to-source review, filing and CSV export — with invoices wired up first.
+- [How to Handle Conflicting Invoice, Purchase Order, and Shipment Details](http://localhost:1313/blog/post/handle-mismatched/): When client documents disagree, bookkeepers need source-linked evidence and human approval — not silent auto-matching. How Nvnest flags conflicting fields and keeps a read-only audit trail.
+- [Procurement Teams: Extracting Supply Documents Into Usable Records](http://localhost:1313/blog/post/extracting-supply-documents/): How procurement and supply teams convert supplier invoices, purchase orders, and packing slips into verified, structured data their ERP can act on.
+- [What Is the Most Reliable Way to Eliminate Manual Data Entry in Accounts Payable?](http://localhost:1313/blog/post/most-reliable-way/): How bookkeeping and accounting firms eliminate manual client-document entry with WhatsApp intake, tokenized data, click-to-source review and a read-only audit trail.
+- [Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams](http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/): Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow.
+- [Click the Number, See the Source: How Traceability Works in Document Extraction](http://localhost:1313/blog/post/click-the-number/): Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy.
+- [Why Your AP Team Should Verify Data, Not Just Trust It](http://localhost:1313/blog/post/ap-team-should-verify-data/): Unchecked AI extraction can push duplicate payments, wrong amounts, and fraud into your ledger. Learn how source-linked verification lets AP teams check every field in seconds.
+- [Extract Invoice Totals, Dates, and Line Items Without Retyping](http://localhost:1313/blog/post/extract-invoice-total/): Learn how AP teams can extract invoice totals, dates, and line items into structured data with less manual entry and a clear review trail.
+- [Handling Conflicting Dates and Unclear Fields Without Guessing](http://localhost:1313/blog/post/handling-conflicting-dates/): How to handle conflicting dates and unclear fields in business documents without guessing, and how Nvnest flags ambiguous data for team review and approval before export.
+- [How to Cut Invoice Processing Time Without Hiring More Staff](http://localhost:1313/blog/post/cut-invoice-processing/): How bookkeeping and accounting firms replace manual invoice typing with WhatsApp intake, tokenized extraction, click-to-source review and a CSV export — with a read-only audit trail.
+
+## Indexes
+
+- [About Nvnest](http://localhost:1313/blog/about/)
+- [All posts](http://localhost:1313/blog/post/)
+- [Tags](http://localhost:1313/blog/tags/)
+- [RSS feed](http://localhost:1313/blog/index.xml)
+- [Sitemap](http://localhost:1313/blog/sitemap.xml)

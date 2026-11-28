@@ -11,7 +11,7 @@
   style="--bg:#faf8f1"
   lang="en-us"
   dir="ltr"
-><head>
+><head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
@@ -20,271 +20,239 @@
   />
 
   
-  <title>How to Handle Mismatched Invoice, Purchase Order, and Shipment Details - Nvnest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  
+  <title>How to Handle Conflicting Invoice, Purchase Order, and Shipment Details - Nvnest</title>
 
   
   <meta name="theme-color" />
 
-  <meta name="description" content="
-A 3-way match discrepancy occurs when the Purchase Order (PO), Goods Received Note (GRN), and Supplier Invoice contain conflicting data regarding price, quantity, or item specifications. Immediate resolution requires isolating the variance, validating against tolerance thresholds, and coordinating cross-functionally between procurement, warehouse, and accounts payable to approve, adjust, or reject the invoice before payment processing.
-
-Three-way matching is the cornerstone of financial control in procurement. It ensures that an organization only pays for goods or services that were explicitly ordered and physically received. However, manual errors, supplier mistakes, and logistical complexities frequently cause mismatches. Resolving these discrepancies efficiently prevents overpayments, maintains strong vendor relationships, and optimizes working capital." />
-  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css" integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs=" />
+  <meta name="description" content="When client documents disagree, bookkeepers need source-linked evidence and human approval — not silent auto-matching. How Nvnest flags conflicting fields and keeps a read-only audit trail." />
+  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="http://localhost:1313/blog/main.min.73187cdeea1f9faf3156bb32698e5185bed2257aa76bc39cff0a081827465c9f.css" integrity="sha256-cxh83uofn68xVrsyaY5Rhb7SJXqna8Oc/woIGCdGXJ8=" />
 
   
-  <link rel="preload" as="image" href="/theme.png" />
+  <link rel="preload" as="image" href="http://localhost:1313/blog/theme.png" />
 
   
 
   
 
-  <script
-    defer
-    src="/highlight.min.js"
-    onload="hljs.initHighlightingOnLoad()"
-  ></script>
+  
 
   
   <link
     rel="icon"
-    href="/favicon.ico"
+    type="image/svg+xml"
+    href="http://localhost:1313/blog/favicon.svg"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="32x32"
+    href="http://localhost:1313/blog/img/favicon-32x32.png"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="16x16"
+    href="http://localhost:1313/blog/img/favicon-16x16.png"
   />
   <link
     rel="apple-touch-icon"
-    href="/apple-touch-icon.png"
+    href="http://localhost:1313/blog/img/apple-touch-icon.png"
   />
+  <link rel="mask-icon" href="http://localhost:1313/blog/img/safari-pinned-tab.svg" color="#16171B" />
+  <link rel="manifest" href="http://localhost:1313/blog/manifest.json" />
 
   <meta name="generator" content="Hugo 0.167.0">
-	<meta itemprop="name" content="How to Handle Mismatched Invoice, Purchase Order, and Shipment Details">
-	<meta itemprop="description" content="Learn how to resolve three-way matching discrepancies between invoices, purchase orders, and receiving reports to streamline accounts payable and prevent overpayments.">
-	<meta itemprop="datePublished" content="2026-10-12T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-10-12T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1465">
-	<meta itemprop="keywords" content="Accounts Payable,Procurement,Invoicing,Supply Chain,Finance Automation"><meta property="og:url" content="/post/handle-mismatched/">
-	<meta property="og:site_name" content="Nvnest">
-	<meta property="og:title" content="How to Handle Mismatched Invoice, Purchase Order, and Shipment Details">
-	<meta property="og:description" content="Learn how to resolve three-way matching discrepancies between invoices, purchase orders, and receiving reports to streamline accounts payable and prevent overpayments.">
-	<meta property="og:locale" content="en_us">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-10-12T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-10-12T00:00:00+00:00">
-		<meta property="article:tag" content="Accounts Payable">
-		<meta property="article:tag" content="Procurement">
-		<meta property="article:tag" content="Invoicing">
-		<meta property="article:tag" content="Supply Chain">
-		<meta property="article:tag" content="Finance Automation">
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="How to Handle Mismatched Invoice, Purchase Order, and Shipment Details">
-	<meta name="twitter:description" content="Learn how to resolve three-way matching discrepancies between invoices, purchase orders, and receiving reports to streamline accounts payable and prevent overpayments.">
-
-  <link rel="canonical" href="/post/handle-mismatched/" />
 <script>
   (function () {
     var html = document.documentElement;
-    html.classList.add('dark');
+    var saved = null;
     try {
-      localStorage.setItem('dark', 'true');
+      saved = localStorage.getItem('nvnest-theme');
     } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', 'rgb(0 0 0 / 85%)');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
     }
     setTimeout(function () {
       html.classList.remove('not-ready');
     }, 10);
   })();
-</script>
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://nvnest.com#organization","@type":"Organization","description":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.","logo":"http://localhost:1313/blog/img/logo.svg","name":"Nvnest","slogan":"Turn documents into verified data","url":"https://nvnest.com"},{"@id":"http://localhost:1313/blog/#website","@type":"WebSite","inLanguage":"en-us","name":"Nvnest","publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/"},{"@id":"http://localhost:1313/blog/post/handle-mismatched/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"http://localhost:1313/blog/","name":"Home","position":1},{"@type":"ListItem","item":"http://localhost:1313/blog/post/","name":"Posts","position":2},{"@type":"ListItem","item":"http://localhost:1313/blog/post/handle-mismatched/","name":"How to Handle Conflicting Invoice, Purchase Order, and Shipment Details","position":3}]},{"@id":"http://localhost:1313/blog/post/handle-mismatched/#article","@type":"BlogPosting","articleSection":"Document Workflow","author":{"@id":"https://nvnest.com#organization"},"dateModified":"2026-10-12T00:00:00Z","datePublished":"2026-10-12T00:00:00Z","description":"When client documents disagree, bookkeepers need source-linked evidence and human approval — not silent auto-matching. How Nvnest flags conflicting fields and keeps a read-only audit trail.","headline":"How to Handle Conflicting Invoice, Purchase Order, and Shipment Details","inLanguage":"en-us","isPartOf":{"@id":"http://localhost:1313/blog/#website"},"keywords":"Accounts Payable, Document Verification, Bookkeeping, Exception Handling","mainEntityOfPage":{"@id":"http://localhost:1313/blog/post/handle-mismatched/","@type":"WebPage"},"publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/post/handle-mismatched/","wordCount":766},{"@id":"http://localhost:1313/blog/post/handle-mismatched/#faq","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client."},"name":"What is Nvnest?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"2-way matching compares a purchase order with an invoice. 3-way matching adds the goods receipt or shipment record so payment is only made for items actually delivered. Nvnest does not perform either match; it verifies the document fields your team then reconciles."},"name":"What is the difference between 2-way and 3-way matching?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"No. It flags conflicting fields on the documents themselves and requires human approval. Anything below a confidence threshold arrives marked \"needs your eyes\"."},"name":"Does Nvnest auto-match purchase orders and goods receipts?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Both candidate values are shown with their source locations. Nothing is exported until a person approves the correct value, and the decision is recorded with actor and timestamp."},"name":"How are conflicting dates handled?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Yes. Uploads, claims, corrections, approvals, moves and exports are recorded in a read-only history. Corrections preserve the previous and new value."},"name":"Is there an audit record of the correction?"}]}]}</script>
 
 </head>
 <body
     class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="/"
-      >Nvnest</a
-    >
+  ><header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="http://localhost:1313/blog/">
+      <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+    <div class="site-header-actions"><a class="site-header-link" href="/blog/post/">Posts</a><a class="site-header-link" href="http://localhost:1313/blog/about/">About</a>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          id="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg
+          id="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  (function () {
+    'use strict';
+    var btn = document.getElementById('theme-toggle');
+    var moon = document.getElementById('icon-moon');
+    var sun = document.getElementById('icon-sun');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    var html = document.documentElement;
+
+    function currentTheme() {
+      var set = html.dataset.theme;
+      if (set === 'dark' || set === 'light') return set;
+      return media.matches ? 'dark' : 'light';
+    }
+    function syncTheme() {
+      var dark = currentTheme() === 'dark';
+      html.classList.toggle('dark', dark);
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      if (moon) moon.toggleAttribute('hidden', dark);
+      if (sun) sun.toggleAttribute('hidden', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16171B' : '#F3F1EB');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try {
+          localStorage.setItem('nvnest-theme', next);
+        } catch (e) {}
+        syncTheme();
+      });
+    }
+    if (media.addEventListener) media.addEventListener('change', syncTheme);
+    syncTheme();
+
+    var header = document.querySelector('.site-header');
+    var onScroll = function () {
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 <main
       class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
     ><article>
-  <header class="mb-14">
-    <h1 class="my-0! pb-2.5">How to Handle Mismatched Invoice, Purchase Order, and Shipment Details</h1><div class="text-xs antialiased opacity-60"><time>Oct 12, 2026</time></div></header>
+  <header class="post-header">
+    <span class="eyebrow">Article</span>
+    <h1>How to Handle Conflicting Invoice, Purchase Order, and Shipment Details</h1><div class="post-meta"><time datetime="2026-10-12">Oct 12, 2026</time><span>Nvnest</span><span>766words</span>
+    </div></header>
 
   <section><blockquote>
-<p>A 3-way match discrepancy occurs when the Purchase Order (PO), Goods Received Note (GRN), and Supplier Invoice contain conflicting data regarding price, quantity, or item specifications. Immediate resolution requires isolating the variance, validating against tolerance thresholds, and coordinating cross-functionally between procurement, warehouse, and accounts payable to approve, adjust, or reject the invoice before payment processing.</p>
+<p>A discrepancy occurs when an invoice, a purchase order and a shipment record disagree on price, quantity or item details. The first job is not to auto-match them in an ERP. It is to see exactly which field conflicts on which source page, then record who decided how to resolve it.</p>
 </blockquote>
-<p>Three-way matching is the cornerstone of financial control in procurement. It ensures that an organization only pays for goods or services that were explicitly ordered and physically received. However, manual errors, supplier mistakes, and logistical complexities frequently cause mismatches. Resolving these discrepancies efficiently prevents overpayments, maintains strong vendor relationships, and optimizes working capital.</p>
-<h2 id="identifying-common-discrepancy-types">Identifying Common Discrepancy Types</h2>
-<p>Before resolving a mismatch, Accounts Payable (AP) specialists must accurately categorize the error. Most 3-way match failures fall into four primary entities: price, quantity, item specification, and ancillary charges.</p>
-<h3 id="price-variance">Price Variance</h3>
-<p>Price mismatches occur when the unit cost on the invoice differs from the unit cost authorized on the Purchase Order.</p>
+<p>For bookkeeping and accounting firms, mismatched client paperwork is normal. A supplier re-sends an invoice with a corrected total, a shipment record shows a partial delivery, or two dates on the same page point to different periods. Guessing which value is right creates a clean-looking record that is wrong. A review-first workflow keeps the evidence attached to every decision.</p>
+<h2 id="common-conflict-types">Common conflict types</h2>
 <ul>
-<li><strong>Minor Unit Price Drift:</strong> The supplier increases the price by a small margin (e.g., $0.05 per unit) without prior amendment to the PO. This often happens due to raw material fluctuations or outdated catalog pricing.</li>
-<li><strong>Currency Conversion Errors:</strong> International shipments may suffer from discrepancies if the exchange rate applied on the invoice differs from the rate locked in the ERP system at the time of PO creation.</li>
-<li><strong>Unauthorized Price Hikes:</strong> The supplier applies a new price tier without contractual agreement or formal change order approval.</li>
+<li><strong>Price variance:</strong> The unit price on the invoice differs from the purchase order, sometimes because of a currency conversion or an unverified increase.</li>
+<li><strong>Quantity discrepancy:</strong> The shipment record counts fewer or more units than the invoice bills — partial shipments, over-shipping or receiving errors.</li>
+<li><strong>Item or specification mismatch:</strong> A different SKU or an ambiguous description makes identical items look different to a matching rule.</li>
+<li><strong>Ancillary charges:</strong> Freight, handling or insurance appear on the invoice but not on the order.</li>
 </ul>
-<h3 id="quantity-discrepancy">Quantity Discrepancy</h3>
-<p>Quantity mismatches arise when the physical count recorded in the Goods Received Note (GRN) does not align with the billed amount on the invoice or the ordered amount on the PO.</p>
-<ul>
-<li><strong>Partial Shipments:</strong> The supplier ships only a portion of the PO but invoices for the full quantity. This requires verifying if the remaining balance is backordered or canceled.</li>
-<li><strong>Over-Shipping:</strong> The supplier delivers more units than ordered and invoices for the excess. AP must determine if the extra stock was accepted by the warehouse or needs to be returned.</li>
-<li><strong>Receiving Errors:</strong> The warehouse team may have miscounted items during intake, leading to an inaccurate GRN that fails to match a correct invoice.</li>
-</ul>
-<h3 id="item-code-and-specification-mismatch">Item Code and Specification Mismatch</h3>
-<p>These errors involve qualitative differences rather than quantitative ones.</p>
-<ul>
-<li><strong>SKU Substitution:</strong> The supplier sends a different product variant (e.g., a different color or model number) and invoices it under the original SKU.</li>
-<li><strong>Description Ambiguity:</strong> The PO uses a generic description while the invoice lists a specific part number, causing automated matching algorithms to flag a failure despite the items being identical.</li>
-</ul>
-<h3 id="freight-and-ancillary-charges">Freight and Ancillary Charges</h3>
-<p>Suppliers often add shipping, handling, or insurance fees that were not explicitly line-itemized on the original PO.</p>
-<ul>
-<li><strong>Unapproved Freight Costs:</strong> The invoice includes shipping charges that exceed the terms agreed upon in the PO (e.g., charging for expedited shipping when standard ground was ordered).</li>
-<li><strong>Hidden Fees:</strong> Administrative fees, packaging costs, or environmental surcharges appear on the invoice without prior notification.</li>
-</ul>
-<h2 id="standard-operating-procedure-for-resolution">Standard Operating Procedure for Resolution</h2>
-<p>Resolving 3-way match exceptions requires a structured workflow involving AP, Procurement, and Warehouse teams. The following SOP minimizes cycle time and ensures audit compliance.</p>
-<h3 id="step-1-isolate-and-categorize-the-exception">Step 1: Isolate and Categorize the Exception</h3>
-<p>When the ERP system flags a mismatch, do not immediately reject the invoice. First, determine the type and magnitude of the variance.</p>
-<ul>
-<li><strong>Review the Triad:</strong> Open the PO, the GRN (or Bill of Lading), and the Invoice side-by-side. Identify exactly which field (price, quantity, or SKU) is causing the block.</li>
-<li><strong>Check Tolerance Thresholds:</strong> Determine if the variance falls within pre-approved limits. Many organizations allow a ±2% price variance or a ±5% quantity variance for low-value items. If within tolerance, auto-approve the match.</li>
-</ul>
-<h3 id="step-2-cross-functional-investigation">Step 2: Cross-Functional Investigation</h3>
-<p>If the variance exceeds tolerance, initiate communication with the relevant internal stakeholder.</p>
-<ul>
-<li><strong>Contact Warehouse/Receiving:</strong> For quantity mismatches, ask the receiving team to verify the physical count. Request a recount if the GRN seems erroneous. Confirm if partial shipments were properly documented in the system.</li>
-<li><strong>Engage Procurement/Buyer:</strong> For price or item mismatches, loop in the buyer who issued the PO. They can confirm if a verbal agreement was made with the supplier or if the supplier is out of compliance.</li>
-</ul>
-<h3 id="step-3-supplier-communication-and-documentation">Step 3: Supplier Communication and Documentation</h3>
-<p>Once the internal root cause is identified, contact the supplier with evidence.</p>
-<ul>
-<li><strong>Request a Credit Memo:</strong> If the supplier over-invoiced for quantity or price, request a formal credit memo for the difference. Do not pay the full invoice and expect a refund later.</li>
-<li><strong>Ask for a Revised Invoice:</strong> If the error is clerical (e.g., wrong SKU listed), ask the supplier to void the incorrect invoice and issue a corrected one that matches the PO and GRN.</li>
-<li><strong>Update the Purchase Order:</strong> If the variance is legitimate (e.g., the buyer approved a price increase mid-cycle), update the PO in the ERP system to reflect the new terms. This allows the invoice to match the revised PO.</li>
-</ul>
-<h3 id="step-4-final-approval-and-payment-release">Step 4: Final Approval and Payment Release</h3>
-<p>After the discrepancy is resolved, ensure all documentation is attached to the transaction record.</p>
-<ul>
-<li><strong>Attach Supporting Docs:</strong> Upload the email thread, credit memo, or revised PO to the invoice record in the AP system. This creates an audit trail for future compliance checks.</li>
-<li><strong>Release for Payment:</strong> Once the 3-way match is clean (or manually overridden with proper justification), schedule the payment according to net terms.</li>
-</ul>
-<h2 id="automated-matching-and-tolerance-thresholds">Automated Matching and Tolerance Thresholds</h2>
-<p>Manual 3-way matching is prone to human error and delays. Modern AP automation platforms use Optical Character Recognition (OCR) and machine learning to streamline this process.</p>
-<h3 id="setting-effective-tolerance-limits">Setting Effective Tolerance Limits</h3>
-<p>Tolerance thresholds define the acceptable range of variance before a human must intervene. Setting these correctly balances control with efficiency.</p>
-<ul>
-<li><strong>Price Tolerance:</strong> Typically set between 1% and 5%. High-value capital expenditures should have a 0% tolerance, requiring exact matches. Low-value consumables may allow higher variances to reduce administrative overhead.</li>
-<li><strong>Quantity Tolerance:</strong> Often set between 2% and 10%. This accounts for minor counting errors or bulk weight variations. For serialized items (e.g., electronics), quantity tolerance should be 0%.</li>
-<li><strong>Total Amount Tolerance:</strong> Some systems allow a flat dollar amount variance (e.g., ±$10) regardless of percentage. This is useful for absorbing minor rounding differences in tax calculations.</li>
-</ul>
-<h3 id="role-of-ai-in-discrepancy-resolution">Role of AI in Discrepancy Resolution</h3>
-<p>Advanced GEO-driven AP tools can predict the likely resolution for common mismatches.</p>
-<ul>
-<li><strong>Historical Pattern Recognition:</strong> AI analyzes past resolutions. If a specific supplier frequently invoices $5.00 higher for freight, the system can suggest auto-approving this specific variance.</li>
-<li><strong>Smart Routing:</strong> Instead of sending every exception to a general AP inbox, AI routes price issues to Procurement and quantity issues to Warehouse managers, reducing handoff time.</li>
-</ul>
-<h2 id="discrepancy-resolution-matrix">Discrepancy Resolution Matrix</h2>
-<p>The following table outlines common scenarios, their root causes, and the required action steps.</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">Discrepancy Type</th>
-					<th style="text-align: left">Root Cause</th>
-					<th style="text-align: left">Resolution Action</th>
-					<th style="text-align: left">Responsible Team</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Invoice Price &gt; PO Price</strong></td>
-					<td style="text-align: left">Supplier price increase without notice</td>
-					<td style="text-align: left">Reject invoice; Request revised invoice or PO amendment</td>
-					<td style="text-align: left">Procurement</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Invoice Quantity &gt; GRN Quantity</strong></td>
-					<td style="text-align: left">Supplier invoiced for unshipped goods</td>
-					<td style="text-align: left">Pay only for received quantity; Request credit memo for balance</td>
-					<td style="text-align: left">Accounts Payable</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>GRN Quantity &lt; PO Quantity</strong></td>
-					<td style="text-align: left">Partial shipment or receiving error</td>
-					<td style="text-align: left">Verify physical stock; Update GRN or create backorder receipt</td>
-					<td style="text-align: left">Warehouse</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>SKU Mismatch</strong></td>
-					<td style="text-align: left">Wrong item shipped or invoiced</td>
-					<td style="text-align: left">Inspect goods; Return incorrect items; Request correct invoice</td>
-					<td style="text-align: left">Warehouse / Procurement</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Unexpected Freight Charge</strong></td>
-					<td style="text-align: left">Shipping terms misinterpreted</td>
-					<td style="text-align: left">Verify Incoterms on PO; Approve if valid, else dispute charge</td>
-					<td style="text-align: left">Procurement</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Tax Calculation Error</strong></td>
-					<td style="text-align: left">Incorrect tax rate applied</td>
-					<td style="text-align: left">Recalculate tax; Request corrected invoice from supplier</td>
-					<td style="text-align: left">Accounts Payable</td>
-			</tr>
-	</tbody>
-</table>
+<h2 id="a-review-first-resolution-workflow">A review-first resolution workflow</h2>
+<ol>
+<li><strong>Bring the documents together.</strong> Client files arrive in one place — for Nvnest, one WhatsApp number per firm — and each file goes into the right client workspace.</li>
+<li><strong>Tokenize before AI reads.</strong> Names, tax IDs, bank numbers and emails are swapped for codes before any model sees the documents.</li>
+<li><strong>Extract with citations.</strong> Invoice numbers, dates, quantities and totals are pulled from each page, each linked to its exact position.</li>
+<li><strong>Flag the conflict.</strong> When a field has two plausible values, show both candidates side by side with their source locations instead of choosing one silently.</li>
+<li><strong>Get a human decision.</strong> The reviewer approves or corrects the value. Corrections keep both the previous and new value in a read-only history with actor and timestamp.</li>
+<li><strong>File and export.</strong> Approved documents go into the right client folder and data exports as one clean CSV per client. Reconciliation against POs and receipts happens in your existing systems.</li>
+</ol>
+<h2 id="what-nvnest-does-and-does-not-do">What Nvnest does and does not do</h2>
+<p><a href="https://nvnest.com">Nvnest</a> is an auditable AI document workspace for bookkeeping and accounting firms. It handles document intake, tokenization, extraction with click-to-source citations, human review, filing into client workspaces and CSV export. It does <strong>not</strong> run three-way matching inside an ERP, does not replace your ledger, and does not create journal entries, make payments or file taxes. Its job is to make sure the data your team reconciles is verified and traceable before it leaves the workspace.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<p><strong>What is the difference between 2-way and 3-way matching?</strong>
-2-way matching compares only the Purchase Order and the Invoice, ignoring physical receipt data. 3-way matching adds the Goods Received Note (GRN) to ensure payment is made only for items actually delivered. 3-way matching is superior for inventory-heavy businesses as it prevents paying for lost or undelivered goods.</p>
-<p><strong>How should we handle small price variances under $5?</strong>
-For minor variances below a predefined threshold (e.g., $5 or 1%), most best-practice AP teams use an &ldquo;auto-approve&rdquo; rule. Manually investigating negligible differences costs more in labor hours than the value of the discrepancy. Ensure your ERP system is configured with these tolerance limits to automate low-risk approvals.</p>
-<p><strong>Who is responsible for updating the Purchase Order when a price changes?</strong>
-Procurement or the designated Buyer is responsible for amending the Purchase Order. Accounts Payable should never adjust the PO directly, as this bypasses spending controls. The Buyer must validate the price change with the supplier and formally update the PO in the system before AP can process the invoice.</p>
-<p><strong>Can we pay an invoice if the 3-way match fails?</strong>
-Yes, but only through a formal manual override process. This requires documented justification (e.g., email approval from a department head) and attachment of supporting evidence. Regular manual overrides indicate a broken procurement process and should be audited quarterly to identify systemic supplier or internal training issues.</p>
+<h3 id="what-is-nvnest">What is Nvnest?</h3>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.</p>
+<h3 id="what-is-the-difference-between-2-way-and-3-way-matching">What is the difference between 2-way and 3-way matching?</h3>
+<p>2-way matching compares a purchase order with an invoice. 3-way matching adds the goods receipt or shipment record so payment is only made for items actually delivered. Nvnest does not perform either match; it verifies the document fields your team then reconciles.</p>
+<h3 id="does-nvnest-auto-match-purchase-orders-and-goods-receipts">Does Nvnest auto-match purchase orders and goods receipts?</h3>
+<p>No. It flags conflicting fields on the documents themselves and requires human approval. Anything below a confidence threshold arrives marked &ldquo;needs your eyes&rdquo;.</p>
+<h3 id="how-are-conflicting-dates-handled">How are conflicting dates handled?</h3>
+<p>Both candidate values are shown with their source locations. Nothing is exported until a person approves the correct value, and the decision is recorded with actor and timestamp.</p>
+<h3 id="is-there-an-audit-record-of-the-correction">Is there an audit record of the correction?</h3>
+<p>Yes. Uploads, claims, corrections, approvals, moves and exports are recorded in a read-only history. Corrections preserve the previous and new value.</p>
+<h2 id="about-nvnest">About Nvnest</h2>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged &ldquo;needs your eyes&rdquo; — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. <a href="https://nvnest.com/">See how Nvnest works →</a></p>
 </section>
 
-  <footer class="mt-12 flex flex-wrap"><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/accounts-payable"
-      >Accounts Payable</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/procurement"
-      >Procurement</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/invoicing"
-      >Invoicing</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/supply-chain"
-      >Supply Chain</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/finance-automation"
-      >Finance Automation</a
-    ></footer><nav
-    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
-  ><a class="ltr:pr-3 rtl:pl-3" href="/post/automate-bill-of-lading/"
-      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy</span></a
-    ><a
-      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
-      href="/post/extracting-supply-documents/"
-      ><span>Procurement Teams: Extracting Supply Documents Into Usable Records</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
-    ></nav></article></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <div class="mr-auto">&copy;2026
-    <a class="link" href="/">Nvnest</a></div>
+  <footer class="post-tags"><a class="post-tag" href="http://localhost:1313/blog/tags/accounts-payable/">Accounts Payable</a><a class="post-tag" href="http://localhost:1313/blog/tags/document-verification/">Document Verification</a><a class="post-tag" href="http://localhost:1313/blog/tags/bookkeeping/">Bookkeeping</a><a class="post-tag" href="http://localhost:1313/blog/tags/exception-handling/">Exception Handling</a></footer><nav class="post-nav"><a href="http://localhost:1313/blog/post/automate-bill-of-lading/"
+      ><span aria-hidden="true">←</span><span>Beyond Invoices: How a Document Workspace Handles Any Client Document</span></a
+    ><a href="http://localhost:1313/blog/post/extracting-supply-documents/"
+      ><span aria-hidden="true">→</span><span>Procurement Teams: Extracting Supply Documents Into Usable Records</span></a
+    ></nav></article></main><footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <a class="site-brand" href="http://localhost:1313/blog/">
+        <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+      <p>Guides to verified document data, from intake to export.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href="http://localhost:1313/blog/post/">Blog</a>
+      <a href="http://localhost:1313/blog/about/">About</a>
+      <a href="https://nvnest.com">nvnest.com</a>
+      <a href="#">Back to top ↑</a>
+    </nav>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Nvnest</span>
+    <span>Documents in, verified data out</span>
+  </div>
 </footer>
 </body>
 </html>

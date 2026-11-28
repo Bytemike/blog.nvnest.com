@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Tags on Nvnest</title>
-		<link>/tags/</link>
+		<link>http://localhost:1313/blog/tags/</link>
 		<description>Recent content in Tags on Nvnest</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -12,173 +12,159 @@
 		
 			<lastBuildDate>Mon, 12 Oct 2026 10:00:00 +0000</lastBuildDate>
 		
-			<atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:1313/blog/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Data Extraction</title>
-				<link>/tags/data-extraction/</link>
+				<link>http://localhost:1313/blog/tags/data-extraction/</link>
 				<pubDate>Mon, 12 Oct 2026 10:00:00 +0000</pubDate>
-				<guid>/tags/data-extraction/</guid>
+				<guid>http://localhost:1313/blog/tags/data-extraction/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Financial Compliance</title>
-				<link>/tags/financial-compliance/</link>
+				<link>http://localhost:1313/blog/tags/financial-compliance/</link>
 				<pubDate>Mon, 12 Oct 2026 10:00:00 +0000</pubDate>
-				<guid>/tags/financial-compliance/</guid>
+				<guid>http://localhost:1313/blog/tags/financial-compliance/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Invoice Automation</title>
-				<link>/tags/invoice-automation/</link>
+				<link>http://localhost:1313/blog/tags/invoice-automation/</link>
 				<pubDate>Mon, 12 Oct 2026 10:00:00 +0000</pubDate>
-				<guid>/tags/invoice-automation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AI</title>
-				<link>/tags/ai/</link>
-				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
-				<guid>/tags/ai/</guid>
+				<guid>http://localhost:1313/blog/tags/invoice-automation/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Automation</title>
-				<link>/tags/automation/</link>
+				<link>http://localhost:1313/blog/tags/automation/</link>
 				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
-				<guid>/tags/automation/</guid>
+				<guid>http://localhost:1313/blog/tags/automation/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>Logistics</title>
-				<link>/tags/logistics/</link>
+				<title>Bookkeeping</title>
+				<link>http://localhost:1313/blog/tags/bookkeeping/</link>
 				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
-				<guid>/tags/logistics/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Supply Chain</title>
-				<link>/tags/supply-chain/</link>
-				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
-				<guid>/tags/supply-chain/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Accounts Payable</title>
-				<link>/tags/accounts-payable/</link>
-				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/accounts-payable/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Data Accuracy</title>
-				<link>/tags/data-accuracy/</link>
-				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/data-accuracy/</guid>
+				<guid>http://localhost:1313/blog/tags/bookkeeping/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Document Extraction</title>
-				<link>/tags/document-extraction/</link>
+				<link>http://localhost:1313/blog/tags/document-extraction/</link>
+				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
+				<guid>http://localhost:1313/blog/tags/document-extraction/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Document Workflow</title>
+				<link>http://localhost:1313/blog/tags/document-workflow/</link>
+				<pubDate>Mon, 12 Oct 2026 16:13:57 +0800</pubDate>
+				<guid>http://localhost:1313/blog/tags/document-workflow/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Accounts Payable</title>
+				<link>http://localhost:1313/blog/tags/accounts-payable/</link>
 				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/document-extraction/</guid>
+				<guid>http://localhost:1313/blog/tags/accounts-payable/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>Finance Automation</title>
-				<link>/tags/finance-automation/</link>
+				<title>Data Accuracy</title>
+				<link>http://localhost:1313/blog/tags/data-accuracy/</link>
 				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/finance-automation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Invoicing</title>
-				<link>/tags/invoicing/</link>
-				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/invoicing/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Nvnest</title>
-				<link>/tags/nvnest/</link>
-				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/nvnest/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Procurement</title>
-				<link>/tags/procurement/</link>
-				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/procurement/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Document Processing</title>
-				<link>/tags/document-processing/</link>
-				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/document-processing/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Financial Automation</title>
-				<link>/tags/financial-automation/</link>
-				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/financial-automation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Invoice Processing</title>
-				<link>/tags/invoice-processing/</link>
-				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/invoice-processing/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AI Verification</title>
-				<link>/tags/ai-verification/</link>
-				<pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/ai-verification/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Traceability</title>
-				<link>/tags/traceability/</link>
-				<pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/traceability/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AI Document Processing</title>
-				<link>/tags/ai-document-processing/</link>
-				<pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/ai-document-processing/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Data Verification</title>
-				<link>/tags/data-verification/</link>
-				<pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/data-verification/</guid>
+				<guid>http://localhost:1313/blog/tags/data-accuracy/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Document Automation</title>
-				<link>/tags/document-automation/</link>
-				<pubDate>Tue, 05 May 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/document-automation/</guid>
+				<link>http://localhost:1313/blog/tags/document-automation/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/document-automation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Document Verification</title>
+				<link>http://localhost:1313/blog/tags/document-verification/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/document-verification/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Exception Handling</title>
+				<link>http://localhost:1313/blog/tags/exception-handling/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/exception-handling/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Procurement</title>
+				<link>http://localhost:1313/blog/tags/procurement/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/procurement/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Supply Chain</title>
+				<link>http://localhost:1313/blog/tags/supply-chain/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/supply-chain/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Document Processing</title>
+				<link>http://localhost:1313/blog/tags/document-processing/</link>
+				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/document-processing/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Financial Automation</title>
+				<link>http://localhost:1313/blog/tags/financial-automation/</link>
+				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/financial-automation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Invoice Processing</title>
+				<link>http://localhost:1313/blog/tags/invoice-processing/</link>
+				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/invoice-processing/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI Verification</title>
+				<link>http://localhost:1313/blog/tags/ai-verification/</link>
+				<pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/ai-verification/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Traceability</title>
+				<link>http://localhost:1313/blog/tags/traceability/</link>
+				<pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/traceability/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI Document Processing</title>
+				<link>http://localhost:1313/blog/tags/ai-document-processing/</link>
+				<pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/ai-document-processing/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Data Verification</title>
+				<link>http://localhost:1313/blog/tags/data-verification/</link>
+				<pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/tags/data-verification/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Data Validation</title>
-				<link>/tags/data-validation/</link>
+				<link>http://localhost:1313/blog/tags/data-validation/</link>
 				<pubDate>Mon, 13 Apr 2026 00:00:00 +0000</pubDate>
-				<guid>/tags/data-validation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AP Automation</title>
-				<link>/tags/ap-automation/</link>
-				<pubDate>Thu, 15 May 2025 08:00:00 +0000</pubDate>
-				<guid>/tags/ap-automation/</guid>
+				<guid>http://localhost:1313/blog/tags/data-validation/</guid>
 				<description></description>
 			</item>
 	</channel>

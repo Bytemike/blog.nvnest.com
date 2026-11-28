@@ -11,7 +11,7 @@
   style="--bg:#faf8f1"
   lang="en-us"
   dir="ltr"
-><head>
+><head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
@@ -20,101 +20,179 @@
   />
 
   
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  
   <title>Click the Number, See the Source: How Traceability Works in Document Extraction - Nvnest</title>
 
   
   <meta name="theme-color" />
 
-  <meta name="description" content="Traceability in document extraction links every value an AI pulls from an invoice or receipt to its exact page and position on the original file. Reviewers click a total, date, or line item and see the highlighted source. Verification takes seconds, not a manual re-read of the full document.
-Why Extracted Numbers Need a Paper Trail
-An extracted number is only as useful as your ability to confirm it. When a total of $4,812.50 flows into your accounting system without a visible origin, your team has two options: trust the tool or re-check the document by hand." />
-  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css" integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs=" />
+  <meta name="description" content="Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy." />
+  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="http://localhost:1313/blog/main.min.73187cdeea1f9faf3156bb32698e5185bed2257aa76bc39cff0a081827465c9f.css" integrity="sha256-cxh83uofn68xVrsyaY5Rhb7SJXqna8Oc/woIGCdGXJ8=" />
 
   
-  <link rel="preload" as="image" href="/theme.png" />
+  <link rel="preload" as="image" href="http://localhost:1313/blog/theme.png" />
 
   
 
   
 
-  <script
-    defer
-    src="/highlight.min.js"
-    onload="hljs.initHighlightingOnLoad()"
-  ></script>
+  
 
   
   <link
     rel="icon"
-    href="/favicon.ico"
+    type="image/svg+xml"
+    href="http://localhost:1313/blog/favicon.svg"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="32x32"
+    href="http://localhost:1313/blog/img/favicon-32x32.png"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="16x16"
+    href="http://localhost:1313/blog/img/favicon-16x16.png"
   />
   <link
     rel="apple-touch-icon"
-    href="/apple-touch-icon.png"
+    href="http://localhost:1313/blog/img/apple-touch-icon.png"
   />
+  <link rel="mask-icon" href="http://localhost:1313/blog/img/safari-pinned-tab.svg" color="#16171B" />
+  <link rel="manifest" href="http://localhost:1313/blog/manifest.json" />
 
   <meta name="generator" content="Hugo 0.167.0">
-	<meta itemprop="name" content="Click the Number, See the Source: How Traceability Works in Document Extraction">
-	<meta itemprop="description" content="Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy.">
-	<meta itemprop="datePublished" content="2026-10-05T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-10-05T00:00:00+00:00">
-	<meta itemprop="wordCount" content="918">
-	<meta itemprop="keywords" content="Document Extraction,Traceability,Invoice Processing,AI Verification,Accounts Payable"><meta property="og:url" content="/post/click-the-number/">
-	<meta property="og:site_name" content="Nvnest">
-	<meta property="og:title" content="Click the Number, See the Source: How Traceability Works in Document Extraction">
-	<meta property="og:description" content="Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy.">
-	<meta property="og:locale" content="en_us">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-10-05T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-10-05T00:00:00+00:00">
-		<meta property="article:tag" content="Document Extraction">
-		<meta property="article:tag" content="Traceability">
-		<meta property="article:tag" content="Invoice Processing">
-		<meta property="article:tag" content="AI Verification">
-		<meta property="article:tag" content="Accounts Payable">
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Click the Number, See the Source: How Traceability Works in Document Extraction">
-	<meta name="twitter:description" content="Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy.">
-
-  <link rel="canonical" href="/post/click-the-number/" />
 <script>
   (function () {
     var html = document.documentElement;
-    html.classList.add('dark');
+    var saved = null;
     try {
-      localStorage.setItem('dark', 'true');
+      saved = localStorage.getItem('nvnest-theme');
     } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', 'rgb(0 0 0 / 85%)');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
     }
     setTimeout(function () {
       html.classList.remove('not-ready');
     }, 10);
   })();
-</script>
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://nvnest.com#organization","@type":"Organization","description":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.","logo":"http://localhost:1313/blog/img/logo.svg","name":"Nvnest","slogan":"Turn documents into verified data","url":"https://nvnest.com"},{"@id":"http://localhost:1313/blog/#website","@type":"WebSite","inLanguage":"en-us","name":"Nvnest","publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/"},{"@id":"http://localhost:1313/blog/post/click-the-number/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"http://localhost:1313/blog/","name":"Home","position":1},{"@type":"ListItem","item":"http://localhost:1313/blog/post/","name":"Posts","position":2},{"@type":"ListItem","item":"http://localhost:1313/blog/post/click-the-number/","name":"Click the Number, See the Source: How Traceability Works in Document Extraction","position":3}]},{"@id":"http://localhost:1313/blog/post/click-the-number/#article","@type":"BlogPosting","articleSection":"Product Insights","author":{"@id":"https://nvnest.com#organization"},"dateModified":"2026-10-05T00:00:00Z","datePublished":"2026-10-05T00:00:00Z","description":"Learn how traceability links every AI-extracted invoice total, date, and line item to its exact page and position on the original document, and why that matters for audit and accuracy.","headline":"Click the Number, See the Source: How Traceability Works in Document Extraction","inLanguage":"en-us","isPartOf":{"@id":"http://localhost:1313/blog/#website"},"keywords":"Document Extraction, Traceability, Invoice Processing, AI Verification, Accounts Payable","mainEntityOfPage":{"@id":"http://localhost:1313/blog/post/click-the-number/","@type":"WebPage"},"publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/post/click-the-number/","wordCount":1135},{"@id":"http://localhost:1313/blog/post/click-the-number/#faq","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client."},"name":"What is Nvnest?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Traceability means every value an AI extracts is stored with its page number, position, and original text. A reviewer can select any field and see exactly where it appeared on the source document. This allows verification without re-reading the full file."},"name":"What does traceability mean in document extraction?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"A confidence score estimates how likely the extraction is correct, but it does not show where the value came from. Traceability shows the exact location on the document so a human can confirm the value directly. The two work best together: scores prioritize which fields to review, and source links show how to verify them."},"name":"How is traceability different from an AI confidence score?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Yes, traceability produces a record that links each approved value to its source document and reviewer. Auditors can follow any figure from the accounting system back to the original invoice. Confirm your specific retention and documentation obligations with your compliance team."},"name":"Does traceability help with audits?"}]}]}</script>
 
 </head>
 <body
     class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="/"
-      >Nvnest</a
-    >
+  ><header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="http://localhost:1313/blog/">
+      <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+    <div class="site-header-actions"><a class="site-header-link" href="/blog/post/">Posts</a><a class="site-header-link" href="http://localhost:1313/blog/about/">About</a>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          id="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg
+          id="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  (function () {
+    'use strict';
+    var btn = document.getElementById('theme-toggle');
+    var moon = document.getElementById('icon-moon');
+    var sun = document.getElementById('icon-sun');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    var html = document.documentElement;
+
+    function currentTheme() {
+      var set = html.dataset.theme;
+      if (set === 'dark' || set === 'light') return set;
+      return media.matches ? 'dark' : 'light';
+    }
+    function syncTheme() {
+      var dark = currentTheme() === 'dark';
+      html.classList.toggle('dark', dark);
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      if (moon) moon.toggleAttribute('hidden', dark);
+      if (sun) sun.toggleAttribute('hidden', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16171B' : '#F3F1EB');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try {
+          localStorage.setItem('nvnest-theme', next);
+        } catch (e) {}
+        syncTheme();
+      });
+    }
+    if (media.addEventListener) media.addEventListener('change', syncTheme);
+    syncTheme();
+
+    var header = document.querySelector('.site-header');
+    var onScroll = function () {
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 <main
       class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
     ><article>
-  <header class="mb-14">
-    <h1 class="my-0! pb-2.5">Click the Number, See the Source: How Traceability Works in Document Extraction</h1><div class="text-xs antialiased opacity-60"><time>Oct 5, 2026</time></div></header>
+  <header class="post-header">
+    <span class="eyebrow">Article</span>
+    <h1>Click the Number, See the Source: How Traceability Works in Document Extraction</h1><div class="post-meta"><time datetime="2026-10-05">Oct 5, 2026</time><span>Nvnest</span><span>1135words</span>
+    </div></header>
 
   <section><p>Traceability in document extraction links every value an AI pulls from an invoice or receipt to its exact page and position on the original file. Reviewers click a total, date, or line item and see the highlighted source. Verification takes seconds, not a manual re-read of the full document.</p>
 <h2 id="why-extracted-numbers-need-a-paper-trail">Why Extracted Numbers Need a Paper Trail</h2>
@@ -195,50 +273,43 @@ An extracted number is only as useful as your ability to confirm it. When a tota
 <p>Retention and documentation requirements vary by jurisdiction and industry. Confirm your obligations against <a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping">official record-keeping guidance</a> and your internal audit policy.</p>
 <h2 id="how-nvnest-applies-click-to-source-verification">How Nvnest Applies Click-to-Source Verification</h2>
 <p><a href="https://Nvnest.com">Nvnest</a> is an AI-powered document processing tool that converts invoices, receipts, and supply documents into structured data. Its traceability layer links each extracted total, date, and line item to its exact page and visual position on the original file.</p>
-<p>When the system encounters ambiguous data, such as two conflicting dates on one invoice, it flags the field instead of selecting one silently. The reviewer clicks the value, sees both candidate locations on the page, and approves the correct one. Verified data then exports to your ERP, CRM, or accounting software, with sensitive financial information kept locally protected.</p>
+<p>When the system encounters ambiguous data, such as two conflicting dates on one invoice, it flags the field instead of selecting one silently. The reviewer clicks the value, sees both candidate locations on the page, and approves the correct one. Before any AI reads the document, Nvnest swaps names, tax IDs, bank numbers and emails for tokens. Approved documents are filed into the right client workspace, every approval and correction is recorded with actor and timestamp, and data exports as one clean CSV per client.</p>
 <p>If your team spends hours re-checking extracted figures, <a href="https://Nvnest.com">see how Nvnest&rsquo;s source-linked review</a> reduces verification to a single click per field.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-is-nvnest">What is Nvnest?</h3>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.</p>
 <h3 id="what-does-traceability-mean-in-document-extraction">What does traceability mean in document extraction?</h3>
 <p>Traceability means every value an AI extracts is stored with its page number, position, and original text. A reviewer can select any field and see exactly where it appeared on the source document. This allows verification without re-reading the full file.</p>
 <h3 id="how-is-traceability-different-from-an-ai-confidence-score">How is traceability different from an AI confidence score?</h3>
 <p>A confidence score estimates how likely the extraction is correct, but it does not show where the value came from. Traceability shows the exact location on the document so a human can confirm the value directly. The two work best together: scores prioritize which fields to review, and source links show how to verify them.</p>
 <h3 id="does-traceability-help-with-audits">Does traceability help with audits?</h3>
 <p>Yes, traceability produces a record that links each approved value to its source document and reviewer. Auditors can follow any figure from the accounting system back to the original invoice. Confirm your specific retention and documentation obligations with your compliance team.</p>
+<h2 id="about-nvnest">About Nvnest</h2>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged &ldquo;needs your eyes&rdquo; — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. <a href="https://nvnest.com/">See how Nvnest works →</a></p>
 </section>
 
-  <footer class="mt-12 flex flex-wrap"><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/document-extraction"
-      >Document Extraction</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/traceability"
-      >Traceability</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/invoice-processing"
-      >Invoice Processing</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/ai-verification"
-      >AI Verification</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/accounts-payable"
-      >Accounts Payable</a
-    ></footer><nav
-    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
-  ><a class="ltr:pr-3 rtl:pl-3" href="/post/turning-supplier-invoices-into-clean-data/"
-      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams</span></a
-    ><a
-      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
-      href="/post/ap-team-should-verify-data/"
-      ><span>Why Your AP Team Should Verify Data, Not Just Trust It</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
-    ></nav></article></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <div class="mr-auto">&copy;2026
-    <a class="link" href="/">Nvnest</a></div>
+  <footer class="post-tags"><a class="post-tag" href="http://localhost:1313/blog/tags/document-extraction/">Document Extraction</a><a class="post-tag" href="http://localhost:1313/blog/tags/traceability/">Traceability</a><a class="post-tag" href="http://localhost:1313/blog/tags/invoice-processing/">Invoice Processing</a><a class="post-tag" href="http://localhost:1313/blog/tags/ai-verification/">AI Verification</a><a class="post-tag" href="http://localhost:1313/blog/tags/accounts-payable/">Accounts Payable</a></footer><nav class="post-nav"><a href="http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/"
+      ><span aria-hidden="true">←</span><span>Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams</span></a
+    ><a href="http://localhost:1313/blog/post/ap-team-should-verify-data/"
+      ><span aria-hidden="true">→</span><span>Why Your AP Team Should Verify Data, Not Just Trust It</span></a
+    ></nav></article></main><footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <a class="site-brand" href="http://localhost:1313/blog/">
+        <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+      <p>Guides to verified document data, from intake to export.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href="http://localhost:1313/blog/post/">Blog</a>
+      <a href="http://localhost:1313/blog/about/">About</a>
+      <a href="https://nvnest.com">nvnest.com</a>
+      <a href="#">Back to top ↑</a>
+    </nav>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Nvnest</span>
+    <span>Documents in, verified data out</span>
+  </div>
 </footer>
 </body>
 </html>

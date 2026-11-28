@@ -2,118 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/</loc>
+    <loc>http://localhost:1313/blog/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/data-extraction/</loc>
+    <loc>http://localhost:1313/blog/tags/data-extraction/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/financial-compliance/</loc>
+    <loc>http://localhost:1313/blog/tags/financial-compliance/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/how-to-automate-invoice/</loc>
+    <loc>http://localhost:1313/blog/post/how-to-automate-invoice/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/invoice-automation/</loc>
+    <loc>http://localhost:1313/blog/tags/invoice-automation/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/</loc>
+    <loc>http://localhost:1313/blog/post/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/</loc>
+    <loc>http://localhost:1313/blog/tags/</loc>
     <lastmod>2026-10-12T10:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/ai/</loc>
+    <loc>http://localhost:1313/blog/tags/automation/</loc>
     <lastmod>2026-10-12T16:13:57+08:00</lastmod>
   </url><url>
-    <loc>/tags/automation/</loc>
+    <loc>http://localhost:1313/blog/post/automate-bill-of-lading/</loc>
     <lastmod>2026-10-12T16:13:57+08:00</lastmod>
   </url><url>
-    <loc>/post/automate-bill-of-lading/</loc>
+    <loc>http://localhost:1313/blog/tags/bookkeeping/</loc>
     <lastmod>2026-10-12T16:13:57+08:00</lastmod>
   </url><url>
-    <loc>/tags/logistics/</loc>
+    <loc>http://localhost:1313/blog/tags/document-extraction/</loc>
     <lastmod>2026-10-12T16:13:57+08:00</lastmod>
   </url><url>
-    <loc>/tags/supply-chain/</loc>
+    <loc>http://localhost:1313/blog/tags/document-workflow/</loc>
     <lastmod>2026-10-12T16:13:57+08:00</lastmod>
   </url><url>
-    <loc>/tags/accounts-payable/</loc>
+    <loc>http://localhost:1313/blog/tags/accounts-payable/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/data-accuracy/</loc>
+    <loc>http://localhost:1313/blog/tags/data-accuracy/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/document-extraction/</loc>
+    <loc>http://localhost:1313/blog/tags/document-automation/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/finance-automation/</loc>
+    <loc>http://localhost:1313/blog/tags/document-verification/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/handle-mismatched/</loc>
+    <loc>http://localhost:1313/blog/tags/exception-handling/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/invoicing/</loc>
+    <loc>http://localhost:1313/blog/post/handle-mismatched/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/nvnest/</loc>
+    <loc>http://localhost:1313/blog/tags/procurement/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/procurement/</loc>
+    <loc>http://localhost:1313/blog/post/extracting-supply-documents/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/extracting-supply-documents/</loc>
+    <loc>http://localhost:1313/blog/tags/supply-chain/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/most-reliable-way/</loc>
+    <loc>http://localhost:1313/blog/post/most-reliable-way/</loc>
     <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/document-processing/</loc>
+    <loc>http://localhost:1313/blog/tags/document-processing/</loc>
     <lastmod>2026-10-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/financial-automation/</loc>
+    <loc>http://localhost:1313/blog/tags/financial-automation/</loc>
     <lastmod>2026-10-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/invoice-processing/</loc>
+    <loc>http://localhost:1313/blog/tags/invoice-processing/</loc>
     <lastmod>2026-10-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/turning-supplier-invoices-into-clean-data/</loc>
+    <loc>http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/</loc>
     <lastmod>2026-10-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/ai-verification/</loc>
+    <loc>http://localhost:1313/blog/tags/ai-verification/</loc>
     <lastmod>2026-10-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/click-the-number/</loc>
+    <loc>http://localhost:1313/blog/post/click-the-number/</loc>
     <lastmod>2026-10-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/traceability/</loc>
+    <loc>http://localhost:1313/blog/tags/traceability/</loc>
     <lastmod>2026-10-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/ai-document-processing/</loc>
+    <loc>http://localhost:1313/blog/tags/ai-document-processing/</loc>
     <lastmod>2026-10-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/data-verification/</loc>
+    <loc>http://localhost:1313/blog/tags/data-verification/</loc>
     <lastmod>2026-10-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/ap-team-should-verify-data/</loc>
+    <loc>http://localhost:1313/blog/post/ap-team-should-verify-data/</loc>
     <lastmod>2026-10-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/document-automation/</loc>
+    <loc>http://localhost:1313/blog/post/extract-invoice-total/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/extract-invoice-total/</loc>
-    <lastmod>2026-05-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/tags/data-validation/</loc>
+    <loc>http://localhost:1313/blog/tags/data-validation/</loc>
     <lastmod>2026-04-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/handling-conflicting-dates/</loc>
+    <loc>http://localhost:1313/blog/post/handling-conflicting-dates/</loc>
     <lastmod>2026-04-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/ap-automation/</loc>
+    <loc>http://localhost:1313/blog/post/cut-invoice-processing/</loc>
     <lastmod>2025-05-15T08:00:00+00:00</lastmod>
   </url><url>
-    <loc>/post/cut-invoice-processing/</loc>
-    <lastmod>2025-05-15T08:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/blog/about/</loc>
   </url>
 </urlset>

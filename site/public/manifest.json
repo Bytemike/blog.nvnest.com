@@ -1,17 +1,25 @@
 {
-	"name": "",
-	"icons": [
-		{
-			"src": "\/img\/android-chrome-192x192.png",
-			"sizes": "192x192",
-			"type": "image\/png"
-		},
-		{
-			"src": "\/img\/android-chrome-512x512.png",
-			"sizes": "512x512",
-			"type": "image\/png"
-		}
-	],
-	"theme_color": "#ffffff",
-	"display": "standalone"
+  "name": "Nvnest Blog",
+  "short_name": "Nvnest",
+  "description": "Guides to verified document data, from intake to export.",
+  "icons": [
+    {
+      "src": "/blog/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/blog/img/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/blog/img/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#F3F1EB",
+  "background_color": "#F3F1EB",
+  "display": "standalone"
 }

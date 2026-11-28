@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Exception Handling on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/exception-handling/</link>
+		<description>Recent content in Exception Handling on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 12 Oct 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/exception-handling/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How to Handle Conflicting Invoice, Purchase Order, and Shipment Details</title>
+				<link>http://localhost:1313/blog/post/handle-mismatched/</link>
+				<pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/handle-mismatched/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;A discrepancy occurs when an invoice, a purchase order and a shipment record disagree on price, quantity or item details. The first job is not to auto-match them in an ERP. It is to see exactly which field conflicts on which source page, then record who decided how to resolve it.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;For bookkeeping and accounting firms, mismatched client paperwork is normal. A supplier re-sends an invoice with a corrected total, a shipment record shows a partial delivery, or two dates on the same page point to different periods. Guessing which value is right creates a clean-looking record that is wrong. A review-first workflow keeps the evidence attached to every decision.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

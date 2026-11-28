@@ -11,7 +11,7 @@
   style="--bg:#faf8f1"
   lang="en-us"
   dir="ltr"
-><head>
+><head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
@@ -20,230 +20,269 @@
   />
 
   
-  <title>How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy - Nvnest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  
+  <title>Beyond Invoices: How a Document Workspace Handles Any Client Document - Nvnest</title>
 
   
   <meta name="theme-color" />
 
-  <meta name="description" content="In the high-volume, low-margin world of international logistics, the Bill of Lading (BoL) remains the single most critical document in the supply chain. Yet, for many freight forwarders, it is also the biggest bottleneck. Traditional manual entry is slow and error-prone, while legacy Optical Character Recognition (OCR) struggles with the diverse, unstructured formats provided by hundreds of global carriers.
-
-Quick Answer:
-Freight forwarders extract Bill of Lading data by transitioning from manual keying to Intelligent Document Processing (IDP). While manual entry is slow and template-based OCR fails on varied layouts, modern AI-powered IDP uses Large Language Models (LLMs) to accurately identify and extract key entities like HS Codes and Consignee details from unstructured PDFs, reducing processing time from minutes to seconds.
-" />
-  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css" integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs=" />
+  <meta name="description" content="Why the extraction pipeline matters more than any one document type: WhatsApp intake, tokenized data, click-to-source review, filing and CSV export — with invoices wired up first." />
+  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="http://localhost:1313/blog/main.min.73187cdeea1f9faf3156bb32698e5185bed2257aa76bc39cff0a081827465c9f.css" integrity="sha256-cxh83uofn68xVrsyaY5Rhb7SJXqna8Oc/woIGCdGXJ8=" />
 
   
-  <link rel="preload" as="image" href="/theme.png" />
+  <link rel="preload" as="image" href="http://localhost:1313/blog/theme.png" />
 
   
 
   
 
-  <script
-    defer
-    src="/highlight.min.js"
-    onload="hljs.initHighlightingOnLoad()"
-  ></script>
+  
 
   
   <link
     rel="icon"
-    href="/favicon.ico"
+    type="image/svg+xml"
+    href="http://localhost:1313/blog/favicon.svg"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="32x32"
+    href="http://localhost:1313/blog/img/favicon-32x32.png"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="16x16"
+    href="http://localhost:1313/blog/img/favicon-16x16.png"
   />
   <link
     rel="apple-touch-icon"
-    href="/apple-touch-icon.png"
+    href="http://localhost:1313/blog/img/apple-touch-icon.png"
   />
+  <link rel="mask-icon" href="http://localhost:1313/blog/img/safari-pinned-tab.svg" color="#16171B" />
+  <link rel="manifest" href="http://localhost:1313/blog/manifest.json" />
 
   <meta name="generator" content="Hugo 0.167.0">
-	<meta itemprop="name" content="How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy">
-	<meta itemprop="description" content="Discover how freight forwarders can automate Bill of Lading data extraction using AI-powered Intelligent Document Processing (IDP) to achieve 99% accuracy.">
-	<meta itemprop="datePublished" content="2026-10-12T16:13:57+08:00">
-	<meta itemprop="dateModified" content="2026-10-12T16:13:57+08:00">
-	<meta itemprop="wordCount" content="1104">
-	<meta itemprop="keywords" content="Supply Chain,Automation,AI,Logistics"><meta property="og:url" content="/post/automate-bill-of-lading/">
-	<meta property="og:site_name" content="Nvnest">
-	<meta property="og:title" content="How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy">
-	<meta property="og:description" content="Discover how freight forwarders can automate Bill of Lading data extraction using AI-powered Intelligent Document Processing (IDP) to achieve 99% accuracy.">
-	<meta property="og:locale" content="en_us">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-10-12T16:13:57+08:00">
-		<meta property="article:modified_time" content="2026-10-12T16:13:57+08:00">
-		<meta property="article:tag" content="Supply Chain">
-		<meta property="article:tag" content="Automation">
-		<meta property="article:tag" content="AI">
-		<meta property="article:tag" content="Logistics">
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy">
-	<meta name="twitter:description" content="Discover how freight forwarders can automate Bill of Lading data extraction using AI-powered Intelligent Document Processing (IDP) to achieve 99% accuracy.">
-
-  <link rel="canonical" href="/post/automate-bill-of-lading/" />
 <script>
   (function () {
     var html = document.documentElement;
-    html.classList.add('dark');
+    var saved = null;
     try {
-      localStorage.setItem('dark', 'true');
+      saved = localStorage.getItem('nvnest-theme');
     } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', 'rgb(0 0 0 / 85%)');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
     }
     setTimeout(function () {
       html.classList.remove('not-ready');
     }, 10);
   })();
-</script>
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://nvnest.com#organization","@type":"Organization","description":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.","logo":"http://localhost:1313/blog/img/logo.svg","name":"Nvnest","slogan":"Turn documents into verified data","url":"https://nvnest.com"},{"@id":"http://localhost:1313/blog/#website","@type":"WebSite","inLanguage":"en-us","name":"Nvnest","publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/"},{"@id":"http://localhost:1313/blog/post/automate-bill-of-lading/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"http://localhost:1313/blog/","name":"Home","position":1},{"@type":"ListItem","item":"http://localhost:1313/blog/post/","name":"Posts","position":2},{"@type":"ListItem","item":"http://localhost:1313/blog/post/automate-bill-of-lading/","name":"Beyond Invoices: How a Document Workspace Handles Any Client Document","position":3}]},{"@id":"http://localhost:1313/blog/post/automate-bill-of-lading/#article","@type":"BlogPosting","articleSection":"Operations","author":{"@id":"https://nvnest.com#organization"},"dateModified":"2026-10-12T16:13:57+08:00","datePublished":"2026-10-12T16:13:57+08:00","description":"Why the extraction pipeline matters more than any one document type: WhatsApp intake, tokenized data, click-to-source review, filing and CSV export — with invoices wired up first.","headline":"Beyond Invoices: How a Document Workspace Handles Any Client Document","inLanguage":"en-us","isPartOf":{"@id":"http://localhost:1313/blog/#website"},"keywords":"Document Extraction, Bookkeeping, Automation, Document Workflow","mainEntityOfPage":{"@id":"http://localhost:1313/blog/post/automate-bill-of-lading/","@type":"WebPage"},"publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/post/automate-bill-of-lading/","wordCount":766},{"@id":"http://localhost:1313/blog/post/automate-bill-of-lading/#faq","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client."},"name":"What is Nvnest?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Invoices, receipts, bank statements and spreadsheets today. The pipeline is document-generic and invoices were the first type wired up."},"name":"Which document types does Nvnest support?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Nvnest's pipeline is document-generic, but bill of lading extraction is not a wired-up document type today. The same intake → tokenize → extract → review → file → export flow is what makes adding a new document type possible."},"name":"Can Nvnest extract bill of lading data?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"No. Names, tax IDs, bank numbers and emails are swapped for placeholder tokens before any model reads the document. Files are encrypted in transit and at rest."},"name":"Does the AI see client names and bank numbers?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"No. It exports one clean CSV per client and does not post journal entries, make payments or file taxes."},"name":"Does Nvnest replace my accounting software?"}]}]}</script>
 
 </head>
 <body
     class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="/"
-      >Nvnest</a
-    >
+  ><header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="http://localhost:1313/blog/">
+      <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+    <div class="site-header-actions"><a class="site-header-link" href="/blog/post/">Posts</a><a class="site-header-link" href="http://localhost:1313/blog/about/">About</a>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          id="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg
+          id="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  (function () {
+    'use strict';
+    var btn = document.getElementById('theme-toggle');
+    var moon = document.getElementById('icon-moon');
+    var sun = document.getElementById('icon-sun');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    var html = document.documentElement;
+
+    function currentTheme() {
+      var set = html.dataset.theme;
+      if (set === 'dark' || set === 'light') return set;
+      return media.matches ? 'dark' : 'light';
+    }
+    function syncTheme() {
+      var dark = currentTheme() === 'dark';
+      html.classList.toggle('dark', dark);
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      if (moon) moon.toggleAttribute('hidden', dark);
+      if (sun) sun.toggleAttribute('hidden', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16171B' : '#F3F1EB');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try {
+          localStorage.setItem('nvnest-theme', next);
+        } catch (e) {}
+        syncTheme();
+      });
+    }
+    if (media.addEventListener) media.addEventListener('change', syncTheme);
+    syncTheme();
+
+    var header = document.querySelector('.site-header');
+    var onScroll = function () {
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 <main
       class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
     ><article>
-  <header class="mb-14">
-    <h1 class="my-0! pb-2.5">How Freight Forwarders Can Automate Bill of Lading Data Extraction for 99% Accuracy</h1><div class="text-xs antialiased opacity-60"><time>Oct 12, 2026</time></div></header>
+  <header class="post-header">
+    <span class="eyebrow">Article</span>
+    <h1>Beyond Invoices: How a Document Workspace Handles Any Client Document</h1><div class="post-meta"><time datetime="2026-10-12">Oct 12, 2026</time><span>Nvnest</span><span>766words</span>
+    </div></header>
 
-  <section><p>In the high-volume, low-margin world of international logistics, the Bill of Lading (BoL) remains the single most critical document in the supply chain. Yet, for many freight forwarders, it is also the biggest bottleneck. Traditional manual entry is slow and error-prone, while legacy Optical Character Recognition (OCR) struggles with the diverse, unstructured formats provided by hundreds of global carriers.</p>
-<blockquote>
-<p><strong>Quick Answer:</strong>
-Freight forwarders extract Bill of Lading data by transitioning from manual keying to Intelligent Document Processing (IDP). While manual entry is slow and template-based OCR fails on varied layouts, modern AI-powered IDP uses Large Language Models (LLMs) to accurately identify and extract key entities like HS Codes and Consignee details from unstructured PDFs, reducing processing time from minutes to seconds.</p>
-</blockquote>
-<h2 id="the-challenge-why-bills-of-lading-are-a-data-nightmare">The Challenge: Why Bills of Lading Are a Data Nightmare</h2>
-<p>For operations managers, the BoL is not just a receipt; it is a legal contract, a title of goods, and a customs declaration all in one. However, extracting data from it is notoriously difficult due to three primary factors:</p>
+  <section><p>Clients rarely send just one kind of document. A bookkeeping firm might receive invoices, receipts, bank statements, spreadsheets and the occasional shipping document in the same week, often as crooked scans or photographed pages. The answer is not a template for every sender. It is a document-generic pipeline: intake, tokenization, extraction with citations, human review, filing and export. <a href="https://nvnest.com">Nvnest</a> is built on that pipeline, with invoices wired up first.</p>
+<h2 id="why-templates-break-on-real-client-paperwork">Why templates break on real client paperwork</h2>
 <ul>
-<li><strong>Extreme Format Variability:</strong> There is no universal standard for BoL layout. A Maersk BoL looks completely different from an MSC, CMA CGM, or Hapag-Lloyd document. Even within the same carrier, formats change based on the origin port or service type.</li>
-<li><strong>Unstructured and Semi-Structured Data:</strong> Unlike invoices which often have standardized fields, BoLs contain dense blocks of text, complex tables for cargo descriptions, and stamps that overlap critical information.</li>
-<li><strong>Quality Issues:</strong> Many BoLs arrive as low-resolution scans, faxes, or photos taken by drivers at the port. These documents often suffer from skewing, noise, and poor contrast, which break traditional rule-based OCR engines.</li>
+<li><strong>Format variability:</strong> Two suppliers in the same industry can place the same field in completely different places.</li>
+<li><strong>Unstructured layouts:</strong> Dense text, tables, stamps and multi-line descriptions do not fit fixed coordinates.</li>
+<li><strong>Quality issues:</strong> Low-resolution photos, skewed scans and poor contrast break rule-based OCR.</li>
+<li><strong>New document types:</strong> A workflow built only for invoices has to be rebuilt when a client sends something else.</li>
 </ul>
-<h2 id="step-by-step-evolution-of-bol-data-extraction-methods">Step-by-Step: Evolution of BoL Data Extraction Methods</h2>
-<p>To understand the value of automation, we must look at the three distinct stages of data extraction technology currently used in logistics.</p>
-<h3 id="1-manual-data-entry-the-legacy-baseline">1. Manual Data Entry (The Legacy Baseline)</h3>
-<p>This is the traditional method where data entry clerks visually read the BoL and type information into the Transportation Management System (TMS).</p>
-<ul>
-<li><strong>Process:</strong> Human reads PDF → Types data into TMS → Second human verifies for errors.</li>
-<li><strong>Limitations:</strong> It is labor-intensive, scales poorly during peak seasons, and has an inherent human error rate of 2–4%.</li>
-</ul>
-<h3 id="2-traditional-template-based-ocr-rule-based-automation">2. Traditional Template-Based OCR (Rule-Based Automation)</h3>
-<p>Early automation attempts used Zonal OCR. Developers created specific &ldquo;templates&rdquo; for each carrier’s BoL format, defining exact X/Y coordinates for where the &ldquo;Shipper Name&rdquo; or &ldquo;Container Number&rdquo; would appear.</p>
-<ul>
-<li><strong>Process:</strong> System identifies carrier logo → Applies pre-defined template → Extracts text from fixed coordinates.</li>
-<li><strong>Limitations:</strong> This method is fragile. If a carrier updates their BoL design by moving a field two inches to the right, the template breaks. Maintaining thousands of templates for global carriers is operationally unsustainable.</li>
-</ul>
-<h3 id="3-ai-powered-intelligent-document-processing-the-modern-standard">3. AI-Powered Intelligent Document Processing (The Modern Standard)</h3>
-<p>Modern IDP leverages Computer Vision and Large Language Models (LLMs) to &ldquo;read&rdquo; and &ldquo;understand&rdquo; documents rather than just recognizing characters.</p>
-<ul>
-<li><strong>Process:</strong> AI analyzes the document structure semantically → Identifies entities based on context (e.g., recognizing a 10-digit code near &ldquo;Port&rdquo; as a UN/LOCODE) → Extracts data regardless of layout.</li>
-<li><strong>Advantages:</strong> It is layout-agnostic. It can handle new carrier formats without retraining and achieves near-human accuracy with zero template maintenance.</li>
-</ul>
-<h2 id="critical-data-fields-for-automated-extraction">Critical Data Fields for Automated Extraction</h2>
-<p>When implementing an automated extraction workflow, freight forwarders must prioritize the following high-value entities. These fields are essential for customs compliance, tracking, and billing.</p>
-<ul>
-<li><strong>Bill of Lading Number:</strong> The unique identifier required for tracking shipments across carrier portals and internal TMS platforms.</li>
-<li><strong>Shipper &amp; Consignee Details:</strong> Full legal names, addresses, and contact information necessary for know-your-customer (KYC) checks and delivery coordination.</li>
-<li><strong>Container &amp; Seal Numbers:</strong> Critical for security, inventory management, and matching physical cargo with digital records at terminals.</li>
-<li><strong>Cargo Description &amp; HS Codes:</strong> Accurate extraction of Harmonized System codes is vital for customs clearance and duty calculation. AI must distinguish between general descriptions and specific regulatory codes.</li>
-<li><strong>Weight &amp; Volume (CBM):</strong> Gross weight and cubic meter measurements are required for freight class determination, load planning, and accurate invoicing.</li>
-<li><strong>Port of Loading (POL) &amp; Port of Discharge (POD):</strong> Essential for route optimization, transit time calculations, and incoterms validation.</li>
-</ul>
-<h2 id="key-business-benefits-quantifying-the-roi">Key Business Benefits: Quantifying the ROI</h2>
-<p>Transitioning to AI-driven BoL extraction delivers measurable improvements across three core operational metrics.</p>
-<ul>
-<li><strong>Speed and Throughput:</strong> Automated IDP reduces the average processing time per BoL from <strong>15–20 minutes</strong> (manual) to <strong>under 30 seconds</strong>. This allows operations teams to handle 10x the volume without adding headcount.</li>
-<li><strong>Accuracy and Compliance:</strong> AI models trained on millions of logistics documents achieve <strong>99%+ extraction accuracy</strong>. This drastically reduces costly customs delays caused by incorrect HS codes or misspelled consignee names.</li>
-<li><strong>Scalability and Cost Reduction:</strong> By eliminating the need for manual data entry teams, forwarders can scale operations during peak seasons (such as Q4 holiday rushes) without proportional increases in operational expenditure (OpEx).</li>
-</ul>
-<h2 id="comparative-analysis-manual-vs-ocr-vs-ai-idp">Comparative Analysis: Manual vs. OCR vs. AI-IDP</h2>
-<p>The following table illustrates why Intelligent Document Processing is the superior choice for modern freight forwarding operations.</p>
+<h2 id="the-document-generic-pipeline">The document-generic pipeline</h2>
+<ol>
+<li><strong>Intake.</strong> Clients send files to one WhatsApp number. The sender is recognized and each document goes into the right encrypted client workspace — no new app or portal for clients.</li>
+<li><strong>Tokenization.</strong> Names, tax IDs, bank numbers and emails are replaced with codes before any model reads the document.</li>
+<li><strong>Extraction with citations.</strong> Fields are identified by context rather than fixed coordinates, and every value links to the exact page and position it came from.</li>
+<li><strong>Human review.</strong> Low-confidence values arrive flagged &ldquo;needs your eyes&rdquo;. Nothing is final until a person approves it.</li>
+<li><strong>Filing.</strong> Approved documents land in client folders — Sales, Purchases, Banking, Tax, Corporate, Unsorted — with a shared to-do pile so colleagues can claim or hand off work.</li>
+<li><strong>Audit history and export.</strong> Every upload, claim, correction, approval, move and export is recorded with actor and timestamp. Approved data exports as one clean CSV per client.</li>
+</ol>
+<h2 id="what-changes-by-document-type">What changes by document type</h2>
 <table>
 	<thead>
 			<tr>
-					<th style="text-align: left">Feature</th>
-					<th style="text-align: left">Manual Data Entry</th>
-					<th style="text-align: left">Template-Based OCR</th>
-					<th style="text-align: left">AI-Powered IDP</th>
+					<th style="text-align: left">Document</th>
+					<th style="text-align: left">Typical fields</th>
+					<th style="text-align: left">Where it goes</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td style="text-align: left"><strong>Accuracy Rate</strong></td>
-					<td style="text-align: left">96–98% (Prone to fatigue errors)</td>
-					<td style="text-align: left">85–90% (Fails on non-standard layouts)</td>
-					<td style="text-align: left"><strong>99%+</strong> (Context-aware understanding)</td>
+					<td style="text-align: left">Supplier invoices</td>
+					<td style="text-align: left">Invoice number, date, supplier, totals, line items</td>
+					<td style="text-align: left">Purchases &amp; expenses</td>
 			</tr>
 			<tr>
-					<td style="text-align: left"><strong>Processing Time</strong></td>
-					<td style="text-align: left">15–20 minutes per document</td>
-					<td style="text-align: left">1–2 minutes (plus setup time)</td>
-					<td style="text-align: left"><strong>&lt; 30 seconds</strong> per document</td>
+					<td style="text-align: left">Receipts</td>
+					<td style="text-align: left">Merchant, date, total, tax</td>
+					<td style="text-align: left">Purchases &amp; expenses</td>
 			</tr>
 			<tr>
-					<td style="text-align: left"><strong>Handling Unstructured Layouts</strong></td>
-					<td style="text-align: left">Excellent (Human adaptability)</td>
-					<td style="text-align: left">Poor (Requires strict templates)</td>
-					<td style="text-align: left"><strong>Excellent</strong> (Layout-agnostic)</td>
+					<td style="text-align: left">Bank statements</td>
+					<td style="text-align: left">Transaction dates, descriptions, amounts, balance</td>
+					<td style="text-align: left">Banking &amp; cash</td>
 			</tr>
 			<tr>
-					<td style="text-align: left"><strong>Scalability</strong></td>
-					<td style="text-align: left">Low (Linear cost increase)</td>
-					<td style="text-align: left">Medium (High maintenance overhead)</td>
-					<td style="text-align: left"><strong>High</strong> (Instant scaling via cloud)</td>
+					<td style="text-align: left">Spreadsheets</td>
+					<td style="text-align: left">Row-level values from client-provided sheets</td>
+					<td style="text-align: left">Depending on content</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="frequently-asked-questions-faq">Frequently Asked Questions (FAQ)</h2>
-<h3 id="what-is-the-best-way-to-extract-data-from-a-scanned-pdf-bill-of-lading">What is the best way to extract data from a scanned PDF Bill of Lading?</h3>
-<p>The most effective method is using AI-powered Intelligent Document Processing (IDP) tools that combine Optical Character Recognition (OCR) with natural language processing. Unlike manual entry or rigid templates, IDP can interpret context and extract accurate data even from low-quality or non-standard scanned PDFs.</p>
-<h3 id="can-ocr-handle-handwritten-or-low-quality-bills-of-lading">Can OCR handle handwritten or low-quality Bills of Lading?</h3>
-<p>Traditional OCR struggles significantly with handwriting and poor scan quality, often resulting in high error rates. However, modern AI-driven IDP solutions use advanced computer vision models specifically trained to decipher handwritten notes, stamps, and low-resolution images with much higher reliability.</p>
-<h3 id="how-does-ai-driven-data-extraction-integrate-with-freight-management-systems-tmserp">How does AI-driven data extraction integrate with Freight Management Systems (TMS/ERP)?</h3>
-<p>Most modern IDP platforms offer RESTful APIs that allow seamless integration with major TMS and ERP systems like CargoWise, Magellan, or SAP. Once data is extracted and validated, it can be automatically pushed into your system via API, creating a shipment record without any manual copy-pasting.</p>
-<h3 id="what-is-the-accuracy-rate-of-ai-bill-of-lading-processing">What is the accuracy rate of AI Bill of Lading processing?</h3>
-<p>Leading AI-powered IDP solutions typically achieve an accuracy rate of 99% or higher for structured and semi-structured fields like dates, numbers, and standard addresses. For complex, unstructured cargo descriptions, human-in-the-loop validation may still be used for the remaining 1% of edge cases to ensure total compliance.</p>
+<p>The field set changes; the pipeline does not. Nvnest currently reads invoices, receipts, bank statements and spreadsheets. The pipeline is document-generic — invoices are simply the first document type wired up.</p>
+<h2 id="where-nvnest-fits">Where Nvnest fits</h2>
+<p><a href="https://nvnest.com">Nvnest</a> is an auditable AI document workspace for bookkeeping and accounting firms, not an invoicing app and not a chatbot. It tokenizes private identifiers before AI reads a file, extracts fields with click-to-source citations, routes uncertain values to a person, files documents into client workspaces and exports one CSV per client. It sits between your documents and your accounting software: it does not create journal entries, make payments or file taxes.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-is-nvnest">What is Nvnest?</h3>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.</p>
+<h3 id="which-document-types-does-nvnest-support">Which document types does Nvnest support?</h3>
+<p>Invoices, receipts, bank statements and spreadsheets today. The pipeline is document-generic and invoices were the first type wired up.</p>
+<h3 id="can-nvnest-extract-bill-of-lading-data">Can Nvnest extract bill of lading data?</h3>
+<p>Nvnest&rsquo;s pipeline is document-generic, but bill of lading extraction is not a wired-up document type today. The same intake → tokenize → extract → review → file → export flow is what makes adding a new document type possible.</p>
+<h3 id="does-the-ai-see-client-names-and-bank-numbers">Does the AI see client names and bank numbers?</h3>
+<p>No. Names, tax IDs, bank numbers and emails are swapped for placeholder tokens before any model reads the document. Files are encrypted in transit and at rest.</p>
+<h3 id="does-nvnest-replace-my-accounting-software">Does Nvnest replace my accounting software?</h3>
+<p>No. It exports one clean CSV per client and does not post journal entries, make payments or file taxes.</p>
+<h2 id="about-nvnest">About Nvnest</h2>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged &ldquo;needs your eyes&rdquo; — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. <a href="https://nvnest.com/">See how Nvnest works →</a></p>
 </section>
 
-  <footer class="mt-12 flex flex-wrap"><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/supply-chain"
-      >Supply Chain</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/automation"
-      >Automation</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/ai"
-      >AI</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/logistics"
-      >Logistics</a
-    ></footer><nav
-    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
-  ><a class="ltr:pr-3 rtl:pl-3" href="/post/how-to-automate-invoice/"
-      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>How to Automate Invoice Data Extraction While Maintaining an Audit Trail</span></a
-    ><a
-      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
-      href="/post/handle-mismatched/"
-      ><span>How to Handle Mismatched Invoice, Purchase Order, and Shipment Details</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
-    ></nav></article></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <div class="mr-auto">&copy;2026
-    <a class="link" href="/">Nvnest</a></div>
+  <footer class="post-tags"><a class="post-tag" href="http://localhost:1313/blog/tags/document-extraction/">Document Extraction</a><a class="post-tag" href="http://localhost:1313/blog/tags/bookkeeping/">Bookkeeping</a><a class="post-tag" href="http://localhost:1313/blog/tags/automation/">Automation</a><a class="post-tag" href="http://localhost:1313/blog/tags/document-workflow/">Document Workflow</a></footer><nav class="post-nav"><a href="http://localhost:1313/blog/post/how-to-automate-invoice/"
+      ><span aria-hidden="true">←</span><span>How to Automate Invoice Data Extraction While Maintaining an Audit Trail</span></a
+    ><a href="http://localhost:1313/blog/post/handle-mismatched/"
+      ><span aria-hidden="true">→</span><span>How to Handle Conflicting Invoice, Purchase Order, and Shipment Details</span></a
+    ></nav></article></main><footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <a class="site-brand" href="http://localhost:1313/blog/">
+        <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+      <p>Guides to verified document data, from intake to export.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href="http://localhost:1313/blog/post/">Blog</a>
+      <a href="http://localhost:1313/blog/about/">About</a>
+      <a href="https://nvnest.com">nvnest.com</a>
+      <a href="#">Back to top ↑</a>
+    </nav>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Nvnest</span>
+    <span>Documents in, verified data out</span>
+  </div>
 </footer>
 </body>
 </html>

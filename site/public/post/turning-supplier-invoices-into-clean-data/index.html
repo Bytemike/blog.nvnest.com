@@ -11,7 +11,7 @@
   style="--bg:#faf8f1"
   lang="en-us"
   dir="ltr"
-><head>
+><head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
@@ -20,18 +20,24 @@
   />
 
   
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  
   <title>Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams - Nvnest</title>
 
   
   <meta name="theme-color" />
 
-  <meta name="description" content="Turning supplier invoices into clean financial data requires an automated four-stage workflow: multi-format document ingestion, AI-driven field extraction, visual human-in-the-loop verification, and secure ERP export. This process eliminates manual data entry, guarantees audit traceability to source documents, and reduces invoice processing cycles from days to minutes.
-The Latency and Risk of Manual Invoice Entry
-Small and mid-sized finance teams often process hundreds of supplier invoices every month across disparate formats. Paper slips, scanned receipts, and multi-page PDF attachments create administrative bottlenecks that slow month-end closes." />
-  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css" integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs=" />
+  <meta name="description" content="Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow." />
+  <meta name="author" content="Nvnest" /><link rel="preload stylesheet" as="style" href="http://localhost:1313/blog/main.min.73187cdeea1f9faf3156bb32698e5185bed2257aa76bc39cff0a081827465c9f.css" integrity="sha256-cxh83uofn68xVrsyaY5Rhb7SJXqna8Oc/woIGCdGXJ8=" />
 
   
-  <link rel="preload" as="image" href="/theme.png" />
+  <link rel="preload" as="image" href="http://localhost:1313/blog/theme.png" />
 
   
 
@@ -39,81 +45,158 @@ Small and mid-sized finance teams often process hundreds of supplier invoices ev
 
   <script
     defer
-    src="/highlight.min.js"
+    src="http://localhost:1313/blog/highlight.min.js"
     onload="hljs.initHighlightingOnLoad()"
   ></script>
 
   
   <link
     rel="icon"
-    href="/favicon.ico"
+    type="image/svg+xml"
+    href="http://localhost:1313/blog/favicon.svg"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="32x32"
+    href="http://localhost:1313/blog/img/favicon-32x32.png"
+  />
+  <link
+    rel="alternate icon"
+    type="image/png"
+    sizes="16x16"
+    href="http://localhost:1313/blog/img/favicon-16x16.png"
   />
   <link
     rel="apple-touch-icon"
-    href="/apple-touch-icon.png"
+    href="http://localhost:1313/blog/img/apple-touch-icon.png"
   />
+  <link rel="mask-icon" href="http://localhost:1313/blog/img/safari-pinned-tab.svg" color="#16171B" />
+  <link rel="manifest" href="http://localhost:1313/blog/manifest.json" />
 
   <meta name="generator" content="Hugo 0.167.0">
-	<meta itemprop="name" content="Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams">
-	<meta itemprop="description" content="Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow.">
-	<meta itemprop="datePublished" content="2026-10-11T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-10-11T00:00:00+00:00">
-	<meta itemprop="wordCount" content="961">
-	<meta itemprop="keywords" content="Accounts Payable,Document Processing,Financial Automation,Invoice Processing"><meta property="og:url" content="/post/turning-supplier-invoices-into-clean-data/">
-	<meta property="og:site_name" content="Nvnest">
-	<meta property="og:title" content="Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams">
-	<meta property="og:description" content="Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow.">
-	<meta property="og:locale" content="en_us">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-10-11T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-10-11T00:00:00+00:00">
-		<meta property="article:tag" content="Accounts Payable">
-		<meta property="article:tag" content="Document Processing">
-		<meta property="article:tag" content="Financial Automation">
-		<meta property="article:tag" content="Invoice Processing">
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams">
-	<meta name="twitter:description" content="Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow.">
-
-  <link rel="canonical" href="/post/turning-supplier-invoices-into-clean-data/" />
 <script>
   (function () {
     var html = document.documentElement;
-    html.classList.add('dark');
+    var saved = null;
     try {
-      localStorage.setItem('dark', 'true');
+      saved = localStorage.getItem('nvnest-theme');
     } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', 'rgb(0 0 0 / 85%)');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
     }
     setTimeout(function () {
       html.classList.remove('not-ready');
     }, 10);
   })();
-</script>
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://nvnest.com#organization","@type":"Organization","description":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged for human review — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.","logo":"http://localhost:1313/blog/img/logo.svg","name":"Nvnest","slogan":"Turn documents into verified data","url":"https://nvnest.com"},{"@id":"http://localhost:1313/blog/#website","@type":"WebSite","inLanguage":"en-us","name":"Nvnest","publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/"},{"@id":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"http://localhost:1313/blog/","name":"Home","position":1},{"@type":"ListItem","item":"http://localhost:1313/blog/post/","name":"Posts","position":2},{"@type":"ListItem","item":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/","name":"Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams","position":3}]},{"@id":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/#article","@type":"BlogPosting","articleSection":"Finance Operations, Workflow Automation","author":{"@id":"https://nvnest.com#organization"},"dateModified":"2026-10-11T00:00:00Z","datePublished":"2026-10-11T00:00:00Z","description":"Discover how small and mid-sized finance teams convert messy supplier invoices into verified ERP-ready data in minutes using a transparent upload-to-export workflow.","headline":"Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams","inLanguage":"en-us","isPartOf":{"@id":"http://localhost:1313/blog/#website"},"keywords":"Accounts Payable, Document Processing, Financial Automation, Invoice Processing","mainEntityOfPage":{"@id":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/","@type":"WebPage"},"publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/","wordCount":1192},{"@id":"http://localhost:1313/blog/post/turning-supplier-invoices-into-clean-data/#faq","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client."},"name":"What is Nvnest?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Modern processing engines use semantic contextual models rather than rigid coordinate rules to identify financial fields across varied layouts. They evaluate spatial relationships, text patterns, and document structure to extract line items accurately from both digital files and physical scans."},"name":"How does automated invoice extraction handle non-standard or scanned supplier templates?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"A human-in-the-loop review interface intercepts uncertain extractions by flagging confidence drops and ambiguous data points for user approval. Verified numbers only export to your accounting software after an authorized operator validates flagged fields."},"name":"What prevents AI extraction errors from corrupting the general ledger?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Traceability maps every exported database record back to its exact bounding-box coordinates on the original invoice document. Auditors can immediately verify transaction accuracy against the source file without hunting through unsorted physical or digital archives."},"name":"How does document traceability assist during financial audits?"}]}]}</script>
 
 </head>
 <body
     class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="/"
-      >Nvnest</a
-    >
+  ><header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="http://localhost:1313/blog/">
+      <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+    <div class="site-header-actions"><a class="site-header-link" href="/blog/post/">Posts</a><a class="site-header-link" href="http://localhost:1313/blog/about/">About</a>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          id="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg
+          id="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  (function () {
+    'use strict';
+    var btn = document.getElementById('theme-toggle');
+    var moon = document.getElementById('icon-moon');
+    var sun = document.getElementById('icon-sun');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    var html = document.documentElement;
+
+    function currentTheme() {
+      var set = html.dataset.theme;
+      if (set === 'dark' || set === 'light') return set;
+      return media.matches ? 'dark' : 'light';
+    }
+    function syncTheme() {
+      var dark = currentTheme() === 'dark';
+      html.classList.toggle('dark', dark);
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      if (moon) moon.toggleAttribute('hidden', dark);
+      if (sun) sun.toggleAttribute('hidden', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16171B' : '#F3F1EB');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try {
+          localStorage.setItem('nvnest-theme', next);
+        } catch (e) {}
+        syncTheme();
+      });
+    }
+    if (media.addEventListener) media.addEventListener('change', syncTheme);
+    syncTheme();
+
+    var header = document.querySelector('.site-header');
+    var onScroll = function () {
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 <main
       class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
     ><article>
-  <header class="mb-14">
-    <h1 class="my-0! pb-2.5">Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams</h1><div class="text-xs antialiased opacity-60"><time>Oct 11, 2026</time></div></header>
+  <header class="post-header">
+    <span class="eyebrow">Article</span>
+    <h1>Turning Supplier Invoices Into Clean Data in Minutes: An End-to-End Workflow for Finance Teams</h1><div class="post-meta"><time datetime="2026-10-11">Oct 11, 2026</time><span>Nvnest</span><span>1192words</span>
+    </div></header>
 
   <section><p>Turning supplier invoices into clean financial data requires an automated four-stage workflow: multi-format document ingestion, AI-driven field extraction, visual human-in-the-loop verification, and secure ERP export. This process eliminates manual data entry, guarantees audit traceability to source documents, and reduces invoice processing cycles from days to minutes.</p>
 <h2 id="the-latency-and-risk-of-manual-invoice-entry">The Latency and Risk of Manual Invoice Entry</h2>
@@ -147,8 +230,8 @@ Small and mid-sized finance teams often process hundreds of supplier invoices ev
 <h3 id="4-secure-export-direct-delivery-to-downstream-ledgers">4. Secure Export: Direct Delivery to Downstream Ledgers</h3>
 <p>Data extraction provides no business value if it remains locked inside an isolated tool. The terminal stage maps verified fields directly into target accounts payable ledgers, enterprise resource planning (ERP) platforms, or relational databases.</p>
 <ul>
-<li><strong>Direct Accounting Sync:</strong> Populate platforms like QuickBooks, Xero, or NetSuite without intermediary CSV formatting.</li>
-<li><strong>Data Privacy Protection:</strong> Financial information remains encrypted in transit and at rest, avoiding third-party model retraining risks.</li>
+<li><strong>One CSV per client:</strong> Export clean rows ready for your accounting software — Nvnest sits between documents and your ledger, it does not post journal entries.</li>
+<li><strong>Data Privacy Protection:</strong> Names, tax IDs, bank numbers and emails are swapped for tokens before any model reads the document; files are encrypted in transit and at rest.</li>
 <li><strong>Standardized Schema Formatting:</strong> Normalize date strings, ISO currency codes, and vendor tax identifiers before commit operations occur.</li>
 </ul>
 <h2 id="comparing-processing-models-manual-vs-ocr-vs-verified-extraction">Comparing Processing Models: Manual vs. OCR vs. Verified Extraction</h2>
@@ -173,7 +256,7 @@ Small and mid-sized finance teams often process hundreds of supplier invoices ev
 					<td style="text-align: left"><strong>Error Rate</strong></td>
 					<td style="text-align: left">2.0% – 4.0% keystroke error rate</td>
 					<td style="text-align: left">High on non-standard layouts</td>
-					<td style="text-align: left">Sub-0.5% with human-in-the-loop validation</td>
+					<td style="text-align: left">Verified field by field against the source before export</td>
 			</tr>
 			<tr>
 					<td style="text-align: left"><strong>Line-Item Reliability</strong></td>
@@ -198,45 +281,42 @@ Small and mid-sized finance teams often process hundreds of supplier invoices ev
 <h2 id="implementing-verified-document-automation-with-nvnest">Implementing Verified Document Automation with Nvnest</h2>
 <p>Executing this workflow does not require enterprise-scale engineering teams or months of custom machine learning training.</p>
 <p>Learn how <a href="https://Nvnest.com">Nvnest</a> streamlines your workflow by turning messy supplier paperwork into verified financial records without manual typing. Rather than forcing accounting teams to accept unverified AI outputs, Nvnest grounds its engine in transparency and visual control.</p>
-<p>Every field extracted within <a href="https://Nvnest.com">Nvnest</a> links to its exact visual position on the original invoice, allowing accounts payable clerks to confirm totals and line items instantly. When the system detects conflicting dates or ambiguous line descriptions, its Smart Review layer flags the discrepancy for review, guaranteeing that only validated, audit-ready data exports to your accounting systems.</p>
+<p>Every field extracted within <a href="https://Nvnest.com">Nvnest</a> links to its exact visual position on the original invoice, allowing accounts payable clerks to confirm totals and line items instantly. When the system detects conflicting dates or ambiguous line descriptions, its review layer flags the discrepancy for review. Nothing is final until a person approves it; corrections keep the old and new values, and approved documents export as one clean CSV per client.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-is-nvnest">What is Nvnest?</h3>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send documents to one WhatsApp number; Nvnest tokenizes private identifiers, extracts fields with click-to-source citations, routes anything uncertain to a person, files documents into client workspaces and exports one CSV per client.</p>
 <h3 id="how-does-automated-invoice-extraction-handle-non-standard-or-scanned-supplier-templates">How does automated invoice extraction handle non-standard or scanned supplier templates?</h3>
 <p>Modern processing engines use semantic contextual models rather than rigid coordinate rules to identify financial fields across varied layouts. They evaluate spatial relationships, text patterns, and document structure to extract line items accurately from both digital files and physical scans.</p>
 <h3 id="what-prevents-ai-extraction-errors-from-corrupting-the-general-ledger">What prevents AI extraction errors from corrupting the general ledger?</h3>
 <p>A human-in-the-loop review interface intercepts uncertain extractions by flagging confidence drops and ambiguous data points for user approval. Verified numbers only export to your accounting software after an authorized operator validates flagged fields.</p>
 <h3 id="how-does-document-traceability-assist-during-financial-audits">How does document traceability assist during financial audits?</h3>
 <p>Traceability maps every exported database record back to its exact bounding-box coordinates on the original invoice document. Auditors can immediately verify transaction accuracy against the source file without hunting through unsorted physical or digital archives.</p>
+<h2 id="about-nvnest">About Nvnest</h2>
+<p>Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged &ldquo;needs your eyes&rdquo; — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. <a href="https://nvnest.com/">See how Nvnest works →</a></p>
 </section>
 
-  <footer class="mt-12 flex flex-wrap"><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/accounts-payable"
-      >Accounts Payable</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/document-processing"
-      >Document Processing</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/financial-automation"
-      >Financial Automation</a
-    ><a
-      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
-      href="/tags/invoice-processing"
-      >Invoice Processing</a
-    ></footer><nav
-    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
-  ><a class="ltr:pr-3 rtl:pl-3" href="/post/most-reliable-way/"
-      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>What Is the Most Reliable Way to Eliminate Manual Data Entry in Accounts Payable?</span></a
-    ><a
-      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
-      href="/post/click-the-number/"
-      ><span>Click the Number, See the Source: How Traceability Works in Document Extraction</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
-    ></nav></article></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <div class="mr-auto">&copy;2026
-    <a class="link" href="/">Nvnest</a></div>
+  <footer class="post-tags"><a class="post-tag" href="http://localhost:1313/blog/tags/accounts-payable/">Accounts Payable</a><a class="post-tag" href="http://localhost:1313/blog/tags/document-processing/">Document Processing</a><a class="post-tag" href="http://localhost:1313/blog/tags/financial-automation/">Financial Automation</a><a class="post-tag" href="http://localhost:1313/blog/tags/invoice-processing/">Invoice Processing</a></footer><nav class="post-nav"><a href="http://localhost:1313/blog/post/most-reliable-way/"
+      ><span aria-hidden="true">←</span><span>What Is the Most Reliable Way to Eliminate Manual Data Entry in Accounts Payable?</span></a
+    ><a href="http://localhost:1313/blog/post/click-the-number/"
+      ><span aria-hidden="true">→</span><span>Click the Number, See the Source: How Traceability Works in Document Extraction</span></a
+    ></nav></article></main><footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <a class="site-brand" href="http://localhost:1313/blog/">
+        <img class="brand-mark" src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />Nvnest</a>
+      <p>Guides to verified document data, from intake to export.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href="http://localhost:1313/blog/post/">Blog</a>
+      <a href="http://localhost:1313/blog/about/">About</a>
+      <a href="https://nvnest.com">nvnest.com</a>
+      <a href="#">Back to top ↑</a>
+    </nav>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Nvnest</span>
+    <span>Documents in, verified data out</span>
+  </div>
 </footer>
 </body>
 </html>
