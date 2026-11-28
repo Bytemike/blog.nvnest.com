@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Invoice-Correction-Workflow on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/invoice-correction-workflow/</link>
+		<description>Recent content in Invoice-Correction-Workflow on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/invoice-correction-workflow/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How Should a Bookkeeper Correct an Incorrect Invoice Total?</title>
+				<link>http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/</guid>
+				<description>&lt;p&gt;A bookkeeper should correct an incorrect invoice total by reopening the original source, confirming the intended field and amount, and recording the reason for the change. Preserve the previous value rather than silently overwriting it, then have a person approve it. Nvnest keeps both values in a read-only history. A clear record of who changed a figure, when and why makes later questions easier to resolve.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-correction&#34;&gt;An illustrative correction&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative example: an invoice shows RM1,480.00, but the extracted field in a working sheet reads RM1,840.00. The digits are easy to transpose. Before changing the figure, the bookkeeper checks the exact total field on the invoice and confirms that the value was not confused with another amount on the page.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

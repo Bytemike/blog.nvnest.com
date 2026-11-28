@@ -23,7 +23,7 @@ Plain, professional English. Practical, specific, calm. No hype, emojis, competi
 
 ## Core positioning
 
-Nvnest is an **auditable AI document workspace for bookkeeping and accounting firms**. It sits before the ledger: collect, extract, review and export client documents. It does not replace accounting software. Full confirmed mechanisms and boundaries live in `references/product-facts.md` — do not go beyond them.
+Nvnest is an **auditable AI document workspace for bookkeeping and accounting firms**. It sits before the ledger: it produces reviewed, cited documents and exports for the accounting system, and does not post into one. It does not replace accounting software. Full confirmed mechanisms, boundaries and document support live in `references/product-facts.md` — do not go beyond them.
 
 ## Article structure
 
@@ -87,9 +87,11 @@ Also available: `/about/`, `/post/`, `https://nvnest.com/`. Never link to a gues
 
 ## Hard rules
 
-Never invent accuracy rates, time savings, adoption statistics, performance claims, security certifications, compliance approvals, integrations (QuickBooks, Xero, APIs, ERPs, banks or accounting software), document types beyond invoices, receipts, bank statements and spreadsheets, or features absent from `references/product-facts.md`.
+Never invent integrations, accuracy rates, time savings, adoption statistics, performance claims, security certifications or compliance approvals.
 
-Never state or imply that Nvnest replaces accounting software or the ledger, creates journal entries, makes payments, files taxes, replaces professional judgment, or finalizes data without human review.
+Document support is document-generic: Nvnest accepts PDF, PNG, JPG, DOCX and XLSX business documents up to 25 MB and 50 pages. Invoices are the first fully modelled document type; receipts, bank statements, bills of lading, packing lists, contracts, tax forms and other business documents are also recognised. Never claim a document type or feature absent from `references/product-facts.md`.
+
+Never state or imply that Nvnest replaces accounting software or the ledger, creates journal entries, pays bills, moves client money, files tax returns, replaces professional judgment, or finalizes data without human review.
 
 Never claim a trial, price, page allowance, seat count or workspace limit. If a claim is unconfirmed, write `[CONFIRM BEFORE PUBLISHING]` and list it in the output.
 

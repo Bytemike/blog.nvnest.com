@@ -12,22 +12,22 @@ If a claim is not on this page, it is unconfirmed. Write it as `[CONFIRM BEFORE 
 
 Use this verbatim in the About footer of every post; it is also used in `/about/`, `llms.txt` and Organization JSON-LD:
 
-> Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+> Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 Slogan: **Turn documents into verified data**
 
-Note: published posts use straight quotes around "needs your eyes"; `hugo.toml` uses curly quotes. Both are in use.
+Note: use this exact wording everywhere — post About footers, `/about/`, `llms.txt` and Organization JSON-LD. Do not reintroduce the longer mechanism-by-mechanism version.
 
 ## What Nvnest is
 
-An auditable AI document workspace for bookkeeping and accounting firms. A document-intake, extraction, review and audit layer that sits before the ledger. It sits between documents and accounting software.
+An auditable AI document workspace for bookkeeping and accounting firms. A document-intake, extraction, review and audit layer that sits before the ledger. It produces reviewed, cited documents and exports for the accounting system; it does not post into one.
 
 ## Confirmed workflow
 
-1. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number. There is no client app or portal to learn; the WhatsApp number is intake, not a conversation.
+1. Clients send business documents to one Nvnest WhatsApp number. Nvnest accepts PDF, PNG, JPG, DOCX and XLSX files, up to 25 MB and 50 pages per document. There is no client app or portal to learn; the WhatsApp number is intake, not a conversation.
 2. Nvnest recognises the sender and files each document into that client's encrypted workspace.
 3. Before any AI reads the file, Nvnest replaces names, tax IDs, bank numbers and emails with tokens such as `supplier_18`. Files are encrypted in transit and at rest.
-4. Nvnest extracts invoice numbers, dates, suppliers, totals and line items, and links every value to its exact page and position on the source document.
+4. Invoices are the first fully modelled document type: Nvnest extracts invoice numbers, dates, suppliers, totals and line items, and links every value to its exact page and position on the source document. Other business documents are recognised by the same document-generic pipeline.
 5. Low-confidence or conflicting fields are flagged "needs your eyes" with candidate values and source locations. Nvnest holds those fields out of the export until a person approves or corrects them.
 6. A person reviews, corrects and approves the data. Corrections preserve both the old and the new value.
 7. Approved documents are filed into one of six folders — Sales, Purchases, Banking, Tax, Corporate or Unsorted — in the right client workspace. A shared claim/to-do pile lets colleagues claim or hand off work, and Cmd+K search finds documents across the workspace.
@@ -43,28 +43,63 @@ An auditable AI document workspace for bookkeeping and accounting firms. A docum
 - **WhatsApp-first intake** through one number, with sender identification.
 - **Human review loop**: nothing is final until a person approves.
 - **One clean CSV per client** for the firm's accounting workflow.
-- **Invoices are the first document type wired up; the pipeline is document-generic.**
+- **Invoices are the first fully modelled document type; the pipeline is document-generic, not limited to a fixed set of document types.**
 - **Not an invoicing app and not a chatbot; no purchase-order or goods-receipt matching.**
 
-## What Nvnest does not do
+## Product boundaries
 
-- Replace accounting software or the ledger.
-- Create journal entries.
-- Make payments.
-- File taxes.
-- Replace the bookkeeper's professional judgment.
-- Finalize data without human review.
-- Run purchase-order or goods-receipt matching.
-- Create invoices or act as a conversational assistant.
+Nvnest is an auditable AI document workspace for bookkeepers and accounting firms.
 
-## Unsupported claims — do not make
+It sits before the ledger. It produces reviewed, cited documents and exports for the accounting system; it does not post into one.
 
-- Direct integrations with QuickBooks, Xero, APIs, ERPs, banks or accounting software.
-- Specific accuracy percentages, time savings or adoption statistics.
-- Specific security certifications or compliance approvals.
-- Any document type beyond invoices, receipts, bank statements and spreadsheets.
-- Any feature not listed on this page.
-- Any pricing, trial length, page allowance, seat count or client-workspace limit.
+Nvnest does not:
+
+- Create journal entries
+- Pay bills
+- Move client money
+- File tax returns
+- Replace accounting software
+
+It also does not replace professional judgment or finalize data without human review.
+
+## Document support
+
+Nvnest accepts:
+
+- PDF
+- PNG
+- JPG
+- DOCX
+- XLSX
+
+Limits:
+
+- Maximum file size: 25 MB
+- Maximum document length: 50 pages
+
+Document recognition:
+
+- Invoices are the first fully modelled document type.
+- Receipts, bank statements, bills of lading, packing lists, contracts, tax forms, and other business documents are also recognised.
+- The pipeline is document-generic, not limited to a fixed set of document types.
+
+## Claims rules
+
+Do not claim:
+
+- Integrations with QuickBooks, Xero, APIs, ERPs, banks, or accounting software unless explicitly confirmed
+- Specific accuracy percentages
+- Specific time savings
+- Security certifications or compliance approvals
+- Features not explicitly confirmed by the user
+
+If a claim is not listed or confirmed, mark it as:
+
+`[CONFIRM BEFORE PUBLISHING]`
+
+Do not publish the claim as fact.
+
+Also out of scope (unchanged): purchase-order or goods-receipt matching, creating invoices, acting as a conversational assistant, and any pricing, trial length, page allowance, seat count or client-workspace limit. These boundaries and document limits were confirmed by the user on 2026-11-28; update this file when they change.
 
 ## Pricing
 

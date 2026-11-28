@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Month-End-Workflow on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/month-end-workflow/</link>
+		<description>Recent content in Month-End-Workflow on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/month-end-workflow/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>What Documents Should a Bookkeeper Request From a Client Each Month?</title>
+				<link>http://localhost:1313/blog/post/documents-to-request-from-a-client-each-month/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/documents-to-request-from-a-client-each-month/</guid>
+				<description>&lt;p&gt;Each month, a bookkeeper should request the invoices, receipts, bank statements and spreadsheets agreed for that client&amp;rsquo;s bookkeeping process and period. There is no universal list for every client, so confirm expectations during onboarding and update them when the workflow changes. Track what is expected, received, unclear or outstanding, and review every source before treating extracted or keyed information as approved. Nvnest files these documents into client workspaces.&lt;/p&gt;&#xA;&lt;h2 id=&#34;start-with-the-clients-process&#34;&gt;Start with the client&amp;rsquo;s process&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative example: one client sends invoices and receipts as they arrive, while another provides a monthly batch together with a bank statement and spreadsheet. A single generic reminder may not tell either client what the firm is waiting for.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,16 @@
+{{- /* Pre-paint theme setup shared by every page. Dark-first, like the
+       article template; the choice is persisted in localStorage. */ -}}
+<script>
+  (function () {
+    var html = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('nvnest-theme'); } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
+    /* Paper uses `not-ready` to hold transitions until the theme is applied. */
+    setTimeout(function () { html.classList.remove('not-ready'); }, 10);
+  })();
+</script>

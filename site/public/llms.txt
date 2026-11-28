@@ -1,22 +1,27 @@
 # Nvnest
 
-> Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+> Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 This blog publishes practical, source-linked guides for bookkeeping and accounting firms on document extraction, click-to-source verification, human review, audit trails and exception handling for client paperwork.
 
 Key topics: document extraction, click-to-source verification, human review, audit trails, exception handling, bookkeeping, tokenization of client data, WhatsApp document intake, CSV export.
 
 ## Posts
-- [How Do Bookkeepers Automate Invoice Data Extraction With an Audit Trail?](https://nvnest.com/blog/post/how-to-automate-invoice/): How bookkeeping and accounting firms automate invoice data extraction: WhatsApp intake, tokenized identifiers, click-to-source citations, human approval and one clean CSV per client.
-- [How Do Bookkeepers Turn Supplier Invoices Into Clean Data?](https://nvnest.com/blog/post/turning-supplier-invoices-into-clean-data/): A source-linked workflow for bookkeeping and accounting firms: WhatsApp intake, tokenization, extraction with click-to-source citations, human review, filing into client folders and one clean CSV per client.
-- [How Does Click-to-Source Traceability Help Bookkeepers Verify Invoice Data?](https://nvnest.com/blog/post/click-the-number/): Why bookkeeping firms should verify extracted invoice data instead of trusting it, and how Nvnest links every total, date and line item to its source for click-to-source review.
-- [How Do Bookkeepers Extract Invoice Totals, Dates and Line Items Without Retyping?](https://nvnest.com/blog/post/extract-invoice-total/): How bookkeeping and accounting firms capture invoice totals, dates and line items as structured data, verify uncertain fields against the source and export one clean CSV per client.
-- [How Do Bookkeepers Handle Conflicting Dates and Unclear Fields?](https://nvnest.com/blog/post/handling-conflicting-dates/): How bookkeeping and accounting firms resolve conflicting dates and unclear fields: Nvnest flags uncertainty as 'needs your eyes', shows the source and records the human decision before export.
+- [How Can a Bookkeeping Firm Organize Client Financial Documents?](http://localhost:1313/blog/post/organize-client-financial-documents/): Create a consistent client folder structure for invoices, receipts, bank statements and spreadsheets, with clear naming, review and follow-up steps.
+- [How Can Bookkeepers Collect Client Invoices Through WhatsApp?](http://localhost:1313/blog/post/collect-client-invoices-through-whatsapp/): Set up WhatsApp document intake for invoices, reduce missing receipts and file client documents consistently before month-end.
+- [How Do Bookkeepers Get Missing Receipts From Clients?](http://localhost:1313/blog/post/get-missing-receipts-from-clients/): A practical follow-up process for missing client receipts: track expected documents, send specific reminders and review replacements before month-end.
+- [How Should a Bookkeeper Correct an Incorrect Invoice Total?](http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/): A source-first correction workflow for invoice totals: verify the original, record the old and new values, and keep a clear review history.
+- [Is It Safe to Use AI on Client Invoices and Bank Statements?](http://localhost:1313/blog/post/safe-to-use-ai-on-client-documents/): Assess AI use on client invoices and bank statements by checking data handling, human review, access to sources and the record of decisions.
+- [Nvnest vs Invoicing Apps: What Is the Difference?](http://localhost:1313/blog/post/nvnest-vs-invoicing-apps/): Compare the categories: invoicing apps create and manage invoices, while Nvnest prepares client documents for human review before the ledger.
+- [What Documents Should a Bookkeeper Request From a Client Each Month?](http://localhost:1313/blog/post/documents-to-request-from-a-client-each-month/): A practical monthly request list for bookkeepers, with invoices, receipts, bank statements and spreadsheets organized by client and period.
+- [What Is an Auditable AI Document Workspace?](http://localhost:1313/blog/post/what-is-an-auditable-ai-document-workspace/): Learn what an auditable AI document workspace does, how bookkeepers verify extracted data, and how it differs from accounting software.
+- [What Is Click-to-Source in AI Document Extraction?](http://localhost:1313/blog/post/what-is-click-to-source/): Click-to-source connects an extracted value to its location in the original document so a bookkeeper can verify the field before approval.
+- [What Should Be in a Month-End Document Checklist?](http://localhost:1313/blog/post/month-end-document-checklist/): Build a month-end document checklist for bookkeepers covering expected files, missing items, source review and approval before close.
 
 ## Indexes
 
-- [About Nvnest](https://nvnest.com/blog/about/)
-- [All posts](https://nvnest.com/blog/post/)
-- [Tags](https://nvnest.com/blog/tags/)
-- [RSS feed](https://nvnest.com/blog/index.xml)
-- [Sitemap](https://nvnest.com/blog/sitemap.xml)
+- [About Nvnest](http://localhost:1313/blog/about/)
+- [All posts](http://localhost:1313/blog/post/)
+- [Tags](http://localhost:1313/blog/tags/)
+- [RSS feed](http://localhost:1313/blog/index.xml)
+- [Sitemap](http://localhost:1313/blog/sitemap.xml)

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Month-End-Close on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/month-end-close/</link>
+		<description>Recent content in Month-End-Close on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/month-end-close/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>What Should Be in a Month-End Document Checklist?</title>
+				<link>http://localhost:1313/blog/post/month-end-document-checklist/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/month-end-document-checklist/</guid>
+				<description>&lt;p&gt;A month-end document checklist lists which invoices, receipts, bank statements and spreadsheets are expected for each client, which have arrived, and what needs review. Assign an owner and next action to each gap. Before close, confirm each file&amp;rsquo;s client and period, resolve unclear values with a person, and keep reviewed sources available. Nvnest supports this with client folders and CSV export.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-month-end-scenario&#34;&gt;An illustrative month-end scenario&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative example: while preparing a client&amp;rsquo;s month-end review, a bookkeeper finds a spreadsheet with totals but cannot locate the bank statement for the period. Some receipts have arrived as clear files, while a few invoice images are cut off. The close checklist needs to show those different conditions rather than reducing everything to a single “documents received” tick.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

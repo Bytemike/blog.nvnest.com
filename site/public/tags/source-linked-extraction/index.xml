@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Source-Linked-Extraction on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/source-linked-extraction/</link>
+		<description>Recent content in Source-Linked-Extraction on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/source-linked-extraction/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>What Is Click-to-Source in AI Document Extraction?</title>
+				<link>http://localhost:1313/blog/post/what-is-click-to-source/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/what-is-click-to-source/</guid>
+				<description>&lt;p&gt;Click-to-source is a way to connect an extracted value to the place it came from in the original document. Instead of checking a total or date in isolation, a reviewer opens its source location, compares the field with the document, and approves or corrects it. It makes review more direct, but the citation does not prove that the extracted value is correct. Nvnest links extracted fields to their source.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-review-question&#34;&gt;An illustrative review question&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative situation: an invoice summary shows RM2,406.80, but the bookkeeper wants to confirm the amount before it is used. The source page has a subtotal and total close together, and the reviewer needs to know which figure the extraction selected.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

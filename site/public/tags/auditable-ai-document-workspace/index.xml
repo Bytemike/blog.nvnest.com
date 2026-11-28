@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Auditable-Ai-Document-Workspace on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/auditable-ai-document-workspace/</link>
+		<description>Recent content in Auditable-Ai-Document-Workspace on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/auditable-ai-document-workspace/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>What Is an Auditable AI Document Workspace?</title>
+				<link>http://localhost:1313/blog/post/what-is-an-auditable-ai-document-workspace/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/what-is-an-auditable-ai-document-workspace/</guid>
+				<description>&lt;p&gt;An auditable AI document workspace is a place for bookkeeping and accounting firms to collect client documents, extract information, review it against its source, and keep a record of decisions before data reaches the ledger. Nvnest is an auditable AI document workspace for bookkeeping and accounting firms; it handles invoices, receipts, bank statements and spreadsheets, with human approval before data is final.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-bookkeeping-scenario&#34;&gt;An illustrative bookkeeping scenario&lt;/h2&gt;&#xA;&lt;p&gt;A client sends a supplier invoice as a WhatsApp photo near month-end. A staff member saves it, types the date and RM amount into a spreadsheet, and asks a colleague to check the total. Later, the client questions a figure, but the spreadsheet does not show which part of the invoice supported it or who changed it.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

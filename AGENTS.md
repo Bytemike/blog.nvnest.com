@@ -4,20 +4,42 @@ These boundaries apply to every task in this repository, whether or not a skill 
 
 ## Content boundaries
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. It sits before the ledger.
+Check that it follows the Nvnest product boundaries:
 
-Never state or imply that Nvnest:
+Nvnest is an auditable AI document workspace for bookkeepers and accounting firms.
 
-- replaces accounting software or the ledger;
-- creates journal entries, makes payments or files taxes;
-- replaces professional judgment or finalizes data without human review;
-- is an invoicing app or a chatbot.
+It sits before the ledger. It produces reviewed, cited documents and exports for the accounting system; it does not post into one.
 
-Never invent accuracy percentages, time savings, adoption statistics, security certifications, compliance approvals, integrations with QuickBooks, Xero, APIs, ERPs, banks or accounting software, document types beyond invoices, receipts, bank statements and spreadsheets, or any capability not recorded in `.opencode/skills/nvnest-blog-writer/references/product-facts.md`.
+Nvnest does not:
 
-Do not claim any pricing, free trial, page allowance, seat count or workspace limit until it is confirmed and recorded in that reference file.
+- Create journal entries
+- Pay bills
+- Move client money
+- File tax returns
+- Replace accounting software
 
-Unconfirmed claims must be written as `[CONFIRM BEFORE PUBLISHING]`, never as fact, and listed in the response to the user.
+It also does not replace professional judgment, finalize data without human review, or act as an invoicing app or a chatbot.
+
+Document support:
+
+- Nvnest accepts PDF, PNG, JPG, DOCX and XLSX business documents.
+- Maximum file size: 25 MB.
+- Maximum document length: 50 pages.
+- Invoices are the first fully modelled document type.
+- Receipts, bank statements, bills of lading, packing lists, contracts, tax forms, and other business documents are also recognised.
+- The pipeline is document-generic, not limited to a fixed set of document types.
+
+Do not invent:
+
+- Integrations
+- Accuracy claims
+- Time-saving claims
+- Unsupported features
+- Security certifications or compliance approvals
+
+All confirmed capabilities are recorded in `.opencode/skills/nvnest-blog-writer/references/product-facts.md`. Do not claim any pricing, free trial, page allowance, seat count or workspace limit until it is confirmed and recorded there.
+
+If a claim is not confirmed, mark it as `[CONFIRM BEFORE PUBLISHING]`, never state it as fact, and list it in the response to the user.
 
 ## Blog work
 

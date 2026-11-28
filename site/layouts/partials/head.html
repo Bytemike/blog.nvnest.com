@@ -6,11 +6,11 @@
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
 
-  <!-- Same type stack as the Nvnest landing page -->
+  <!-- Default type stack: Inter for headings and body, JetBrains Mono for code. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -21,6 +21,7 @@
 
   <!-- meta -->
   <meta name="theme-color" />
+  <!-- theme init is emitted by partials/extend-head.html below -->
 
   <!-- author -->
   {{- $site_author := or .Params.author site.Params.author site.Title -}}

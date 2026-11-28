@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr" class="dark" data-theme="dark">
+<head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Should a Bookkeeper Correct an Incorrect Invoice Total? - Nvnest</title>
+  <meta name="theme-color" content="#16171B">
+  <meta name="description" content="A source-first correction workflow for invoice totals: verify the original, record the old and new values, and keep a clear review history.">
+  <meta name="author" content="Nvnest">
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nvnest: {
+              darkBg: '#16171B',
+              darkSurface: '#212227',
+              darkElevated: '#2A2B31',
+              darkBorder: '#3A3B42',
+              lightBg: '#F3F1EB',
+              lightSurface: '#FBFAF7',
+              lightElevated: '#ECE9E1',
+              lightBorder: '#DDD9CE',
+              accent: '#10B981', 
+              accentMuted: 'rgba(16, 185, 129, 0.12)',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script>
+  (function () {
+    var html = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('nvnest-theme'); } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    html.dataset.theme = theme;
+    html.classList.toggle('dark', theme === 'dark');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
+     
+    setTimeout(function () { html.classList.remove('not-ready'); }, 10);
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://nvnest.com#organization","@type":"Organization","description":"Nvnest is an auditable AI document workspace for bookkeeping \u0026 accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.","logo":"http://localhost:1313/blog/img/logo.svg","name":"Nvnest","slogan":"Turn documents into verified data","url":"https://nvnest.com"},{"@id":"http://localhost:1313/blog/#website","@type":"WebSite","inLanguage":"en-us","name":"Nvnest","publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/"},{"@id":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"http://localhost:1313/blog/","name":"Home","position":1},{"@type":"ListItem","item":"http://localhost:1313/blog/post/","name":"Posts","position":2},{"@type":"ListItem","item":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/","name":"How Should a Bookkeeper Correct an Incorrect Invoice Total?","position":3}]},{"@id":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/#article","@type":"BlogPosting","articleSection":"Document Workflow","author":{"@id":"https://nvnest.com#organization"},"dateModified":"2026-11-28T00:00:00Z","datePublished":"2026-11-28T00:00:00Z","description":"A source-first correction workflow for invoice totals: verify the original, record the old and new values, and keep a clear review history.","headline":"How Should a Bookkeeper Correct an Incorrect Invoice Total?","inLanguage":"en-us","isPartOf":{"@id":"http://localhost:1313/blog/#website"},"keywords":"invoice-correction-workflow, audit-trail, document-verification, bookkeeping","mainEntityOfPage":{"@id":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/","@type":"WebPage"},"publisher":{"@id":"https://nvnest.com#organization"},"url":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/","wordCount":890},{"@id":"http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/#faq","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Do not silently overwrite the only recorded value. Verify the source, keep the previous and corrected values, and document who made and reviewed the change according to the firm's process."},"name":"Should a bookkeeper overwrite an incorrect total?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Keep the field pending and request a clearer source or clarification. A bookkeeper should not guess at an amount and treat it as verified."},"name":"What if the invoice total is hard to read?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"At minimum, record the document and field, old and new values, reason, source reference, person responsible and date. Include the reviewer or approver if your firm's process requires one."},"name":"What should a correction log include?"}]}]}</script>
+
+  <link rel="icon" type="image/svg+xml" href="http://localhost:1313/blog/favicon.svg" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="http://localhost:1313/blog/img/favicon-32x32.png" />
+  <link rel="alternate icon" type="image/png" sizes="16x16" href="http://localhost:1313/blog/img/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="http://localhost:1313/blog/img/apple-touch-icon.png" />
+  <link rel="mask-icon" href="http://localhost:1313/blog/img/safari-pinned-tab.svg" color="#16171B" />
+  <link rel="manifest" href="http://localhost:1313/blog/manifest.json" />
+
+  <link rel="canonical" href="http://localhost:1313/blog/post/correct-an-incorrect-invoice-total/" /><meta name="generator" content="Hugo 0.167.0"><style>
+     
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+     
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
+
+     
+    .heading-anchor {
+      opacity: 0;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    h2:hover .heading-anchor,
+    h3:hover .heading-anchor,
+    .heading-anchor:focus { opacity: 1; }
+
+     
+    #TableOfContents ul { list-style: none; margin: 0; padding: 0; }
+    #TableOfContents > ul > li + li { margin-top: 0.25rem; }
+    #TableOfContents ul ul {
+      margin: 0.25rem 0 0.25rem 0.75rem;
+      padding-left: 0.625rem;
+      border-left: 1px solid rgba(22, 23, 27, 0.1);
+    }
+    html.dark #TableOfContents ul ul { border-left-color: rgba(251, 250, 247, 0.1); }
+    .toc-link {
+      display: block;
+      padding: 0.375rem 0.625rem;
+      border-left: 2px solid transparent;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      color: #5B5A54;
+      transition: all 0.15s ease;
+    }
+    html.dark .toc-link { color: #97948B; }
+    .toc-link:hover { color: #16171B; background: rgba(22, 23, 27, 0.06); }
+    html.dark .toc-link:hover { color: #F3F1EB; background: rgba(251, 250, 247, 0.05); }
+    .toc-link.is-active {
+      border-left-color: #10b981;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.05);
+      font-weight: 500;
+    }
+    html.dark .toc-link.is-active { color: #34d399; }
+    #TableOfContents ul ul .toc-link { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+
+     
+    .article-body > p:first-child {
+      font-size: 1.125rem;
+      color: #2A2B31;
+      line-height: 1.7;
+    }
+    html.dark .article-body > p:first-child { color: #E7E3D7; }
+    .article-body h2 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #16171B;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    html.dark .article-body h2 { color: #fff; }
+    .article-body h3 { font-size: 1.05rem; font-weight: 600; color: #16171B; }
+    html.dark .article-body h3 { color: #fff; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body strong { color: #16171B; font-weight: 600; }
+    html.dark .article-body strong { color: #fff; }
+    .article-body a {
+      color: #059669;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.4);
+      text-underline-offset: 4px;
+    }
+    html.dark .article-body a { color: #34d399; }
+    .article-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.375rem;
+      background: rgba(22, 23, 27, 0.08);
+      color: #047857;
+      border: 1px solid rgba(22, 23, 27, 0.1);
+    }
+    html.dark .article-body code {
+      background: #2A2B31;
+      color: #6ee7b7;
+      border-color: #3A3B42;
+    }
+
+     
+    .article-body pre {
+      margin: 0 !important;
+      padding: 1rem 1.25rem !important;
+      border: 1px solid #3A3B42 !important;
+      border-radius: 0.75rem !important;
+      background: #212227 !important;
+      color: #E7E3D7 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.85rem !important;
+      line-height: 1.7 !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #3A3B42 transparent;
+    }
+    .article-body pre code {
+      display: block;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #6ee7b7 !important;
+      font-size: inherit !important;
+    }
+
+     
+    .article-body ol {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .article-body ol > li {
+      position: relative;
+      padding: 1rem 1rem 1rem 3.25rem;
+      border-radius: 0.75rem;
+      background: rgba(251, 250, 247, 0.7);
+      border: 1px solid rgba(221, 217, 206, 0.8);
+    }
+    html.dark .article-body ol > li {
+      background: rgba(33, 34, 39, 0.6);
+      border-color: rgba(58, 59, 66, 0.8);
+    }
+    .article-body ol > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    html.dark .article-body ol > li::before { color: #34d399; }
+
+     
+    .scenario-callout {
+      position: relative;
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+      overflow: hidden;
+    }
+    html.dark .scenario-callout { background: #212227; border-color: #3A3B42; }
+    .scenario-callout::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: #F59E0B;
+      opacity: 0.85;
+    }
+    .scenario-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #B45309;
+      margin-bottom: 0.625rem;
+    }
+    html.dark .scenario-label { color: #FBBF24; }
+    .scenario-callout > p:last-child {
+      border-top: 1px solid rgba(22, 23, 27, 0.08);
+      padding-top: 0.75rem;
+      font-size: 0.875rem;
+      color: #66645D;
+      margin-bottom: 0;
+    }
+    html.dark .scenario-callout > p:last-child {
+      border-top-color: rgba(251, 250, 247, 0.08);
+      color: #97948B;
+    }
+
+     
+    .quote-card {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      overflow: hidden;
+      margin: 1.25rem 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    html.dark .quote-card { background: #212227; border-color: #3A3B42; }
+    .quote-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.625rem 1rem;
+      background: rgba(251, 250, 247, 0.8);
+      border-bottom: 1px solid #DDD9CE;
+    }
+    html.dark .quote-card-header { background: #2A2B31; border-color: #3A3B42; }
+    .quote-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5B5A54;
+    }
+    html.dark .quote-card-label { color: #DDD9CE; }
+    .quote-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #10B981; }
+    .copy-template {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2A2B31;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: all 0.15s ease;
+    }
+    html.dark .copy-template { background: #2A2B31; color: #E7E3D7; border-color: #3A3B42; }
+    .copy-template:hover { border-color: #10b981; color: #047857; }
+    html.dark .copy-template:hover { color: #34d399; }
+    .quote-card-body { padding: 1.25rem 1.5rem; }
+    .quote-inner { margin: 0; font-style: italic; color: #2A2B31; }
+    html.dark .quote-inner { color: #E7E3D7; }
+
+     
+    .checklist-card {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    html.dark .checklist-card { background: #212227; border-color: #3A3B42; }
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(22, 23, 27, 0.08);
+    }
+    html.dark .checklist-head { border-bottom-color: rgba(251, 250, 247, 0.08); }
+    .checklist-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #66645D;
+    }
+    .checklist-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      background: #F3F1EB;
+      color: #5B5A54;
+    }
+    html.dark .checklist-counter { background: #2A2B31; color: #DDD9CE; }
+    .checklist-card.is-complete .checklist-counter {
+      background: rgba(16, 185, 129, 0.15);
+      color: #047857;
+    }
+    html.dark .checklist-card.is-complete .checklist-counter { color: #34d399; }
+    .checklist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; }
+    .checklist-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.625rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checklist-item label:hover { background: rgba(22, 23, 27, 0.05); }
+    html.dark .checklist-item label:hover { background: rgba(251, 250, 247, 0.04); }
+    .checklist-box {
+      margin-top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      accent-color: #10B981;
+      cursor: pointer;
+    }
+    .checklist-label.is-checked { text-decoration: line-through; color: #97948B; }
+
+     
+    .note-callout {
+      border-radius: 0.75rem;
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 1rem;
+      font-size: 0.875rem;
+      margin-bottom: 0;
+    }
+
+     
+    details.faq-item > summary { list-style: none; cursor: pointer; }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-item {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    html.dark .faq-item { background: #212227; border-color: #3A3B42; }
+    .faq-item > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+    .faq-item > summary:hover { background: rgba(22, 23, 27, 0.04); }
+    html.dark .faq-item > summary:hover { background: rgba(251, 250, 247, 0.03); }
+    .faq-item > summary h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #97948B;
+      transition: transform 0.2s;
+    }
+    .faq-answer {
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid rgba(22, 23, 27, 0.06);
+      color: #5B5A54;
+    }
+    html.dark .faq-answer { border-top-color: rgba(251, 250, 247, 0.06); color: #DDD9CE; }
+    .faq-answer p { margin-top: 1rem; margin-bottom: 0; }
+
+     
+    .article-about-body p { font-size: 0.9375rem; color: #5B5A54; margin-bottom: 1.5rem; }
+    html.dark .article-about-body p { color: #DDD9CE; }
+    .article-about-body p > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: #16171B;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: background 0.15s ease;
+    }
+    .article-about-body p > a:hover { background: #3A3B42; }
+    html.dark .article-about-body p > a { background: #10B981; color: #16171B; }
+    html.dark .article-about-body p > a:hover { background: #34d399; }
+
+     
+    .post-tag:hover { background: rgba(16, 185, 129, 0.15); color: #047857; }
+    html.dark .post-tag:hover { color: #34d399; }
+  </style>
+</head>
+
+<body class="bg-nvnest-lightBg text-zinc-900 dark:bg-nvnest-darkBg dark:text-zinc-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/25 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none" aria-hidden="true">
+    <div id="read-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 origin-left scale-x-0 transition-transform duration-75 ease-out"></div>
+  </div>
+
+  <style>
+  .nv-header {
+    --nv-bg: rgba(243, 241, 235, .92);
+    --nv-text: #16171b;
+    --nv-muted: #5b5a54;
+    --nv-hover-bg: rgba(236, 233, 225, .6);
+    --nv-divider: #ddd9ce;
+    --nv-border: rgba(221, 217, 206, .8);
+    --nv-hover-border: #ddd9ce;
+    --nv-focus: #10B981;
+  }
+  html.dark .nv-header {
+    --nv-bg: rgba(22, 23, 27, .92);
+    --nv-text: #f3f1eb;
+    --nv-muted: #c9c6be;
+    --nv-hover-bg: rgba(42, 43, 49, .7);
+    --nv-divider: #3a3b42;
+    --nv-border: rgba(58, 59, 66, .8);
+    --nv-hover-border: #3a3b42;
+  }
+
+  .nv-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    border-bottom: 1px solid transparent !important;
+    background: var(--nv-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+  }
+  .nv-header.is-scrolled {
+    border-bottom-color: var(--nv-border) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06) !important;
+  }
+  .nv-header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 1152px !important;
+    height: 64px !important;
+    margin: 0 auto !important;
+    padding: 0 16px !important;
+  }
+  @media (min-width: 640px) { .nv-header-inner { padding: 0 24px !important; } }
+  @media (min-width: 1024px) { .nv-header-inner { padding: 0 32px !important; } }
+
+  .nv-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-radius: 8px !important;
+    color: var(--nv-text) !important;
+    font: 600 18px/1.2 'Inter', system-ui, -apple-system, sans-serif !important;
+    letter-spacing: -.025em !important;
+    text-decoration: none !important;
+  }
+  .nv-brand:hover { color: var(--nv-text) !important; }
+  .nv-brand img {
+    display: block !important;
+    box-sizing: border-box;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    object-fit: contain !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05) !important;
+    transition: opacity .15s ease !important;
+  }
+  .nv-brand:hover img { opacity: .8 !important; }
+
+  .nv-nav { display: flex !important; align-items: center !important; gap: 4px !important; }
+  @media (min-width: 640px) { .nv-nav { gap: 8px !important; } }
+  .nv-nav-link {
+    display: inline-block !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    color: var(--nv-muted) !important;
+    font: 500 14px/1.5 'Inter', system-ui, -apple-system, sans-serif !important;
+    text-decoration: none !important;
+    transition: color .15s ease, background-color .15s ease !important;
+  }
+  .nv-nav-link:hover { color: var(--nv-text) !important; background: var(--nv-hover-bg) !important; }
+  .nv-divider {
+    box-sizing: border-box;
+    width: 1px !important;
+    height: 16px !important;
+    margin: 0 4px !important;
+    background: var(--nv-divider) !important;
+  }
+  .nv-toggle {
+    display: inline-grid !important;
+    place-items: center !important;
+    box-sizing: border-box;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--nv-muted) !important;
+    cursor: pointer !important;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease !important;
+  }
+  .nv-toggle:hover {
+    color: var(--nv-text) !important;
+    background: var(--nv-hover-bg) !important;
+    border-color: var(--nv-hover-border) !important;
+  }
+  .nv-toggle svg { display: block; width: 16px !important; height: 16px !important; }
+  .nv-header [hidden] { display: none !important; }
+  .nv-brand:focus-visible,
+  .nv-nav-link:focus-visible,
+  .nv-toggle:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--nv-focus) !important;
+  }
+</style>
+
+<header class="nv-header" id="site-header">
+  <div class="nv-header-inner">
+    <a class="nv-brand" href="http://localhost:1313/blog/">
+      <img src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" />
+      <span>Nvnest</span>
+    </a>
+    <nav class="nv-nav" aria-label="Primary Navigation"><a class="nv-nav-link" href="/blog/post/">Posts</a><a class="nv-nav-link" href="http://localhost:1313/blog/about/">About</a>
+      <span class="nv-divider" aria-hidden="true"></span>
+      <button
+        class="nv-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light theme"
+        aria-pressed="true"
+      >
+        <svg
+          id="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg
+          id="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  (function () {
+    'use strict';
+    var html = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var moon = document.getElementById('icon-moon');
+    var sun = document.getElementById('icon-sun');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var header = document.getElementById('site-header');
+
+    function currentTheme() {
+      return html.dataset.theme === 'light' ? 'light' : 'dark';
+    }
+
+    function syncTheme() {
+      var dark = currentTheme() === 'dark';
+      html.classList.toggle('dark', dark);
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      if (moon) moon.toggleAttribute('hidden', dark);
+      if (sun) sun.toggleAttribute('hidden', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16171B' : '#F3F1EB');
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try { localStorage.setItem('nvnest-theme', next); } catch (e) {}
+        syncTheme();
+      });
+    }
+    syncTheme();
+
+    if (header) {
+      var onScroll = function () {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  })();
+</script>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
+    <article class="article-shell article-shell--post">
+
+      
+      <header class="max-w-3xl mb-10 sm:mb-14">
+        
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-medium mb-5">
+          <a href="http://localhost:1313/blog/post/" class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors">Blog</a>
+          <span class="text-zinc-400 dark:text-zinc-600" aria-hidden="true">/</span><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">Document Workflow</span></nav>
+
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.16] mb-5">How Should a Bookkeeper Correct an Incorrect Invoice Total?</h1>
+
+        <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-300/90 leading-relaxed font-normal mb-6">A source-first correction workflow for invoice totals: verify the original, record the old and new values, and keep a clear review history.</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 border-t border-zinc-200 dark:border-zinc-800/90 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold">N</span>
+            <span>ByNvnest</span>
+          </div>
+          <span class="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+          <time datetime="2026-11-28">Nov 28, 2026</time><span class="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>5 min read
+          </span>
+          <span class="text-zinc-300 dark:text-zinc-700 hidden sm:inline" aria-hidden="true">•</span>
+          <span class="hidden sm:inline">890 words</span>
+        </div>
+      </header>
+
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 order-1" aria-label="On this page">
+          <details id="toc-details" class="group rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder p-4 sm:p-5 shadow-sm" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 select-none">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                On this page
+              </span>
+              <svg class="w-4 h-4 text-zinc-400 transition-transform duration-200 group-open:rotate-180 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary><div class="mt-4 pt-3 border-t border-zinc-200/70 dark:border-zinc-800"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#an-illustrative-correction">An illustrative correction</a></li>
+    <li><a href="#a-source-first-invoice-correction-workflow">A source-first invoice correction workflow</a></li>
+    <li><a href="#when-the-source-itself-may-be-wrong">When the source itself may be wrong</a></li>
+    <li><a href="#what-a-correction-audit-trail-should-answer">What a correction audit trail should answer</a></li>
+    <li><a href="#where-nvnest-fits">Where Nvnest fits</a></li>
+    <li><a href="#frequently-asked-questions">Frequently Asked Questions</a>
+      <ul>
+        <li><a href="#should-a-bookkeeper-overwrite-an-incorrect-total">Should a bookkeeper overwrite an incorrect total?</a></li>
+        <li><a href="#what-if-the-invoice-total-is-hard-to-read">What if the invoice total is hard to read?</a></li>
+        <li><a href="#what-should-a-correction-log-include">What should a correction log include?</a></li>
+      </ul>
+    </li>
+    <li><a href="#about-nvnest">About Nvnest</a></li>
+  </ul>
+</nav></div></details>
+        </aside>
+
+        
+        <div class="lg:col-span-8 order-2 max-w-[68ch] text-[1.05rem] leading-[1.78] text-zinc-700 dark:text-zinc-300">
+          <section class="article-body space-y-6"><p>A bookkeeper should correct an incorrect invoice total by reopening the original source, confirming the intended field and amount, and recording the reason for the change. Preserve the previous value rather than silently overwriting it, then have a person approve it. Nvnest keeps both values in a read-only history. A clear record of who changed a figure, when and why makes later questions easier to resolve.</p>
+<h2 id="an-illustrative-correction">An illustrative correction</h2>
+<p>An illustrative example: an invoice shows RM1,480.00, but the extracted field in a working sheet reads RM1,840.00. The digits are easy to transpose. Before changing the figure, the bookkeeper checks the exact total field on the invoice and confirms that the value was not confused with another amount on the page.</p>
+<p>This is an illustrative scenario, not a case study. The key control is to correct against the source and retain enough history to explain the change.</p>
+<h2 id="a-source-first-invoice-correction-workflow">A source-first invoice correction workflow</h2>
+<p>The following method works with a spreadsheet or a document management process; it does not depend on a particular product.</p>
+<ol>
+<li><strong>Pause downstream use.</strong> Mark the field as under review so the questioned total is not treated as confirmed while you investigate.</li>
+<li><strong>Open the original invoice.</strong> Use the complete source document, not a cropped image or a value copied into another sheet.</li>
+<li><strong>Locate the field in context.</strong> Check that the number is the invoice total, not a subtotal, amount due or line-item amount. Compare the printed value and nearby labels.</li>
+<li><strong>Check the supporting calculation where relevant.</strong> Review the amounts shown on the source and follow your firm&rsquo;s policy for resolving a mismatch. Do not infer a missing amount or tax treatment that is not clear from the document.</li>
+<li><strong>Record the correction.</strong> Keep the old value, new value, source reference, reason, reviewer and date in a correction log. If you cannot establish the intended value, leave it pending and request clarification.</li>
+<li><strong>Get the required review.</strong> An authorized person should confirm the source and correction before the updated value is used in the next stage.</li>
+<li><strong>Keep the source and decision together.</strong> Retain the original invoice and make the correction record easy to find from the working file.</li>
+</ol>
+<p>A simple log can include the client, document name, field, previous value, corrected value, reason, source page or location, person making the change, approver and timestamp. Follow your firm&rsquo;s own access and retention practices when keeping these records.</p>
+<h2 id="when-the-source-itself-may-be-wrong">When the source itself may be wrong</h2>
+<p>Sometimes the extracted amount differs from the invoice; in other cases, the invoice total itself conflicts with other amounts or is difficult to read. These are different problems. First determine what the source actually states. If the source is unclear or internally inconsistent, ask for clarification or follow the firm&rsquo;s exception process rather than editing the source value to make it fit an expectation.</p>
+<p>For a field that can be checked against a visual source reference, see <a href="https://nvnest.com/blog/post/click-the-number/">how click-to-source traceability helps bookkeepers verify invoice data</a>. If the issue is a conflict between dates or other unclear fields, read <a href="https://nvnest.com/blog/post/handling-conflicting-dates/">how bookkeepers handle conflicting dates and unclear fields</a>.</p>
+<h2 id="what-a-correction-audit-trail-should-answer">What a correction audit trail should answer</h2>
+<p>After a correction, a colleague should be able to establish:</p>
+<ul>
+<li>Which document and field were changed?</li>
+<li>What was the previous value, and what replaced it?</li>
+<li>Where on the source was the new value checked?</li>
+<li>Who made and approved the change, and when?</li>
+<li>Was the uncertainty or reason for the correction recorded?</li>
+</ul>
+<p>If the workflow cannot answer these questions, the team may have the corrected amount but not a reliable account of how it got there. Avoid editing a shared spreadsheet in a way that removes the only record of the original entry.</p>
+<h2 id="where-nvnest-fits">Where Nvnest fits</h2>
+<p>Nvnest links extracted invoice fields to their exact page and position on the source, so a reviewer can inspect the total in context. Uncertain or conflicting values are marked “needs your eyes” and held out of export until a person approves or corrects them. When a correction is made, Nvnest preserves both the previous and new value in read-only history with the actor and timestamp.</p>
+<p>The source document remains available in the client workspace, and approved documents can be exported as one clean CSV per client for the firm&rsquo;s accounting software. These controls support a reviewable correction workflow; they do not decide whether an invoice is valid or replace the bookkeeper&rsquo;s judgment. To understand the broader document process, see <a href="https://nvnest.com/blog/post/what-is-an-auditable-ai-document-workspace/">what an auditable AI document workspace is</a>.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="should-a-bookkeeper-overwrite-an-incorrect-total">Should a bookkeeper overwrite an incorrect total?</h3>
+<p>Do not silently overwrite the only recorded value. Verify the source, keep the previous and corrected values, and document who made and reviewed the change according to the firm&rsquo;s process.</p>
+<h3 id="what-if-the-invoice-total-is-hard-to-read">What if the invoice total is hard to read?</h3>
+<p>Keep the field pending and request a clearer source or clarification. A bookkeeper should not guess at an amount and treat it as verified.</p>
+<h3 id="what-should-a-correction-log-include">What should a correction log include?</h3>
+<p>At minimum, record the document and field, old and new values, reason, source reference, person responsible and date. Include the reviewer or approver if your firm&rsquo;s process requires one.</p>
+</section>
+          <aside class="article-about mt-14 rounded-2xl bg-gradient-to-br from-nvnest-lightSurface to-zinc-100 dark:from-nvnest-darkSurface dark:to-nvnest-darkElevated border border-nvnest-lightBorder dark:border-zinc-700/80 p-6 sm:p-8 shadow-md relative overflow-hidden" aria-label="About Nvnest">
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/70 to-transparent" aria-hidden="true"></div>
+
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                Publisher
+              </span>
+              <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500">Auditable AI Intake</span>
+            </div>
+
+            <div class="article-about-body"><h2 id="about-nvnest">About Nvnest</h2>
+<p>Nvnest is an auditable AI document workspace for bookkeeping &amp; accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.</p>
+<p><a href="https://nvnest.com/">See how Nvnest works →</a></p>
+</div>
+          </aside><footer class="post-tags mt-10 pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-zinc-400 dark:text-zinc-500 mr-1">Topics:</span><a href="http://localhost:1313/blog/tags/invoice-correction-workflow/" class="post-tag px-3 py-1 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-transparent transition-colors">invoice-correction-workflow</a><a href="http://localhost:1313/blog/tags/audit-trail/" class="post-tag px-3 py-1 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-transparent transition-colors">audit-trail</a><a href="http://localhost:1313/blog/tags/document-verification/" class="post-tag px-3 py-1 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-transparent transition-colors">document-verification</a><a href="http://localhost:1313/blog/tags/bookkeeping/" class="post-tag px-3 py-1 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-transparent transition-colors">bookkeeping</a></footer><nav class="post-nav mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="More guides"><a href="http://localhost:1313/blog/post/get-missing-receipts-from-clients/" class="group p-5 rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+              <small class="text-xs font-medium text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2 flex items-center gap-1">
+                <span aria-hidden="true">←</span> Previous
+              </small>
+              <span class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white leading-snug">How Do Bookkeepers Get Missing Receipts From Clients?</span>
+            </a><a href="http://localhost:1313/blog/post/safe-to-use-ai-on-client-documents/" class="group p-5 rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all flex flex-col justify-between sm:text-right">
+              <small class="text-xs font-medium text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2 flex items-center sm:justify-end gap-1">
+                Next <span aria-hidden="true">→</span>
+              </small>
+              <span class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white leading-snug">Is It Safe to Use AI on Client Invoices and Bank Statements?</span>
+            </a></nav></div>
+      </div>
+    </article>
+  </main>
+
+  
+  <footer class="site-footer border-t border-zinc-200 dark:border-zinc-800/90 bg-nvnest-lightSurface/50 dark:bg-nvnest-darkSurface/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div>
+          <a href="http://localhost:1313/blog/" class="inline-flex items-center gap-2 font-semibold text-base text-zinc-900 dark:text-white mb-2">
+            <img src="http://localhost:1313/blog/favicon.svg" alt="" aria-hidden="true" class="w-6 h-6 rounded-md object-contain" />
+            <span>Nvnest</span>
+          </a>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400">Guides to verified document data, from intake to export.</p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-5 text-sm font-medium text-zinc-600 dark:text-zinc-400" aria-label="Footer">
+          <a href="http://localhost:1313/blog/post/" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a>
+          <a href="http://localhost:1313/blog/about/" class="hover:text-zinc-900 dark:hover:text-white transition-colors">About</a>
+          <a href="https://nvnest.com" class="hover:text-zinc-900 dark:hover:text-white transition-colors">nvnest.com</a>
+          <a href="#top" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>&copy;2026Nvnest</span>
+        <span>Documents in, verified data out</span>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+    (function () {
+      'use strict';
+
+      var html = document.documentElement;
+
+      
+
+
+       
+      var tocDetails = document.getElementById('toc-details');
+      if (tocDetails && window.matchMedia('(max-width: 1023px)').matches) {
+        tocDetails.open = false;
+      }
+
+       
+      function legacyCopy(text) {
+        var field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(field);
+      }
+
+      var body = document.querySelector('.article-body');
+      if (body) {
+         
+        Array.prototype.forEach.call(
+          document.querySelectorAll('.article-body h2[id], .article-body h3[id], .article-about h2[id]'),
+          function (heading) {
+            if (heading.querySelector('.heading-anchor')) return;
+            var anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = '#' + heading.id;
+            anchor.setAttribute('aria-label', 'Link to this section');
+            anchor.textContent = '#';
+            heading.appendChild(anchor);
+          }
+        );
+
+         
+        var headings = body.querySelectorAll('h2');
+        for (var i = 0; i < headings.length; i++) {
+          var heading = headings[i];
+          if (!/illustrative/i.test(heading.textContent)) continue;
+          var nodes = [];
+          var node = heading.nextElementSibling;
+          while (node && node.tagName !== 'H2') {
+            nodes.push(node);
+            node = node.nextElementSibling;
+          }
+          if (!nodes.length) break;
+          var box = document.createElement('div');
+          box.className = 'scenario-callout';
+          var label = document.createElement('div');
+          label.className = 'scenario-label';
+          label.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>Illustrative scenario</span>';
+          box.appendChild(label);
+          heading.parentNode.insertBefore(box, nodes[0]);
+          nodes.forEach(function (n) { box.appendChild(n); });
+          break;
+        }
+
+         
+        Array.prototype.forEach.call(body.querySelectorAll('blockquote'), function (quote) {
+          var paragraph = quote.querySelector('p');
+          var text = ((paragraph || quote).textContent || '').trim();
+          if (!text) return;
+
+          var card = document.createElement('div');
+          card.className = 'quote-card';
+          var head = document.createElement('div');
+          head.className = 'quote-card-header';
+          var label = document.createElement('span');
+          label.className = 'quote-card-label';
+          label.innerHTML = '<span class="quote-dot"></span>Client message template';
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-template';
+          copyBtn.textContent = 'Copy message';
+          copyBtn.addEventListener('click', function () {
+            var done = function () {
+              copyBtn.textContent = 'Copied!';
+              window.setTimeout(function () { copyBtn.textContent = 'Copy message'; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+            } else {
+              legacyCopy(text);
+              done();
+            }
+          });
+          head.appendChild(label);
+          head.appendChild(copyBtn);
+
+          var inner = document.createElement('div');
+          inner.className = 'quote-card-body';
+          quote.parentNode.insertBefore(card, quote);
+          card.appendChild(head);
+          card.appendChild(inner);
+          inner.appendChild(quote);
+          quote.classList.add('quote-inner');
+          quote.removeAttribute('style');
+        });
+
+         
+        Array.prototype.forEach.call(Array.prototype.slice.call(body.children).filter(function (el) {
+          return el.tagName === 'UL';
+        }), function (list) {
+          var items = list.querySelectorAll(':scope > li');
+          if (!items.length) return;
+
+          var card = document.createElement('div');
+          card.className = 'checklist-card';
+          var head = document.createElement('div');
+          head.className = 'checklist-head';
+          var title = document.createElement('span');
+          title.className = 'checklist-title';
+          title.textContent = 'Pre-close review';
+          var counter = document.createElement('span');
+          counter.className = 'checklist-counter';
+          counter.textContent = '0 / ' + items.length + ' checked';
+          head.appendChild(title);
+          head.appendChild(counter);
+
+          var ul = document.createElement('ul');
+          ul.className = 'checklist-list';
+          Array.prototype.forEach.call(items, function (li) {
+            var wrap = document.createElement('li');
+            wrap.className = 'checklist-item';
+            var label = document.createElement('label');
+            var checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'checklist-box';
+            var text = document.createElement('span');
+            text.className = 'checklist-label';
+            while (li.firstChild) text.appendChild(li.firstChild);
+            label.appendChild(checkbox);
+            label.appendChild(text);
+            wrap.appendChild(label);
+            ul.appendChild(wrap);
+          });
+
+          list.parentNode.insertBefore(card, list);
+          card.appendChild(head);
+          card.appendChild(ul);
+          list.parentNode.removeChild(list);
+        });
+
+         
+        Array.prototype.forEach.call(document.querySelectorAll('.checklist-card'), function (card) {
+          var boxes = card.querySelectorAll('.checklist-box');
+          var counter = card.querySelector('.checklist-counter');
+          function update() {
+            var checked = 0;
+            Array.prototype.forEach.call(boxes, function (box) {
+              var label = box.parentElement.querySelector('.checklist-label');
+              if (box.checked) {
+                checked++;
+                if (label) label.classList.add('is-checked');
+              } else if (label) {
+                label.classList.remove('is-checked');
+              }
+            });
+            if (counter) counter.textContent = checked + ' / ' + boxes.length + ' checked';
+            card.classList.toggle('is-complete', boxes.length > 0 && checked === boxes.length);
+          }
+          Array.prototype.forEach.call(boxes, function (box) {
+            box.addEventListener('change', update);
+          });
+          update();
+        });
+
+        
+
+        var faqHeading = null;
+        Array.prototype.forEach.call(body.querySelectorAll('h2'), function (h) {
+          if (/frequently asked questions/i.test(h.textContent)) faqHeading = h;
+        });
+        if (faqHeading) {
+          var groups = [];
+          var group = null;
+          var sib = faqHeading.nextElementSibling;
+          while (sib) {
+            if (sib.tagName === 'H2') break;
+            if (sib.tagName === 'H3') {
+              group = { q: sib, answers: [] };
+              groups.push(group);
+            } else if (group) {
+              group.answers.push(sib);
+            }
+            sib = sib.nextElementSibling;
+          }
+          groups.forEach(function (g) {
+            var parent = g.q.parentNode;
+            var details = document.createElement('details');
+            details.className = 'faq-item';
+            details.open = true;
+            var summary = document.createElement('summary');
+            var answer = document.createElement('div');
+            answer.className = 'faq-answer';
+            g.answers.forEach(function (a) { answer.appendChild(a); });
+            details.appendChild(summary);
+            details.appendChild(answer);
+            
+
+            parent.insertBefore(details, g.q);
+            summary.appendChild(g.q); 
+            summary.insertAdjacentHTML('beforeend', '<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+          });
+        }
+
+         
+        Array.prototype.forEach.call(Array.prototype.slice.call(body.children), function (el) {
+          if (el.tagName !== 'P') return;
+          if (el.querySelectorAll('a').length !== 1) return;
+          if ((el.textContent || '').trim().length < 220) el.classList.add('note-callout');
+        });
+      }
+
+       
+      var shell = document.querySelector('.article-shell--post');
+      var fill = document.getElementById('read-progress-fill');
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#TableOfContents a[href^="#"]'));
+      tocLinks.forEach(function (link) { link.classList.add('toc-link'); });
+      var targets = tocLinks.map(function (link) {
+        return document.getElementById(link.getAttribute('href').slice(1));
+      });
+
+      function updateProgress() {
+        if (!shell || !fill) return;
+        var rect = shell.getBoundingClientRect();
+        var top = window.scrollY + rect.top;
+        var span = shell.offsetHeight - window.innerHeight;
+        var ratio = span > 0 ? (window.scrollY - top) / span : 0;
+        fill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, ratio)) + ')';
+      }
+
+      function syncActiveToc() {
+        var current = '';
+        targets.forEach(function (target) {
+          if (target && target.getBoundingClientRect().top <= 140) current = target.id;
+        });
+        tocLinks.forEach(function (link) {
+          var active = link.getAttribute('href') === '#' + current;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateProgress();
+          syncActiveToc();
+          ticking = false;
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', onScroll);
+      window.addEventListener('hashchange', function () { window.setTimeout(onScroll, 60); });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

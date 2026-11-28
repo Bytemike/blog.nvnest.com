@@ -1,130 +1,197 @@
 {{- /* Override of themes/paper/layouts/_default/single.html.
-       Only change vs. the theme: tag links are given a trailing slash so they
-       point at the canonical /tags/<term>/ URL instead of triggering a 308
-       redirect on every tag chip. */ -}}
+
+       Reading layout for the guides:
+       - breadcrumb + dek + reading meta in the header;
+       - a sticky "on this page" rail on wide screens that collapses above
+         the article on narrow ones;
+       - the recurring "About Nvnest" footer is split out of the markdown
+         body and rendered as a publisher card, so the article proper ends
+         on the FAQ.
+       Tag links keep a trailing slash so they point at the canonical
+       /tags/<term>/ URL instead of triggering a 308 redirect. */ -}}
 
 {{- define "main" -}}
+{{- $isPost := in site.Params.mainSections .Type -}}
 
-<article>
-  <header class="post-header">
-    <span class="eyebrow">Article</span>
+{{- /* Split the boilerplate About section from the article body. The
+       marker is stable: every guide ends with "## About Nvnest" followed by
+       the canonical definition and the single CTA. If it is missing, the
+       whole body renders normally. */ -}}
+{{- $aboutMarker := "<h2 id=\"about-nvnest\">" -}}
+{{- $parts := split (string .Content) $aboutMarker -}}
+{{- $body := index $parts 0 -}}
+{{- $about := "" -}}
+{{- if gt (len $parts) 1 -}}
+  {{- $about = printf "%s%s" $aboutMarker (index $parts 1) -}}
+{{- end -}}
+
+<article class="article-shell{{ if $isPost }} article-shell--post{{ end }}{{ if and $isPost .TableOfContents }} article-shell--toc{{ end }}">
+  <header class="post-header article-header">
+    {{- if $isPost }}
+    <nav class="article-crumbs" aria-label="Breadcrumb">
+      <a href="{{- `` | absURL -}}">Blog</a>
+      {{- with .Params.categories -}}
+      <span aria-hidden="true">/</span>
+      <span class="article-crumbs-category">{{- index . 0 -}}</span>
+      {{- end -}}
+    </nav>
+    {{- end }}
+
     <h1>{{- .Title -}}</h1>
 
+    {{- with .Description -}}
+    <p class="article-dek">{{- . -}}</p>
+    {{- end -}}
+
     {{- if ne .Type "page" -}}
-    <div class="post-meta">
-      {{- if .Date -}}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{- .Date | time.Format ":date_medium" -}}</time>
-      {{- end -}}<!---->
+    <div class="post-meta article-meta">
       {{- $single_author := or .Params.author site.Params.author -}}
-      <!---->
       {{- if $single_author -}}
-      <span>{{- $single_author -}}</span>
+      <span class="article-meta-author">By {{ $single_author }}</span>
       {{- end -}}
-      <span>{{- .WordCount -}} words</span>
+      {{- if .Date -}}
+      <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{- .Date | time.Format ":date_medium" -}}</time></span>
+      {{- end -}}
+      {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") -}}
+      <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{- .Lastmod | time.Format ":date_medium" -}}</time></span>
+      {{- end -}}
+      {{- if .ReadingTime -}}
+      <span>{{ .ReadingTime }} min read</span>
+      {{- end -}}
+      <span>{{ .WordCount | lang.FormatNumber 0 }} words</span>
     </div>
     {{- end -}}
   </header>
 
-  <section>{{- .Content -}}</section>
-
-  <!-- Post Tags -->
-  {{- if .Params.tags -}}
-  <footer class="post-tags">
-    {{- range .Params.tags -}} {{- $href := printf "%s%s/" (absURL "tags/") (urlize .)
-    -}}
-    <a class="post-tag" href="{{- $href -}}">{{- . -}}</a>
+  <div class="article-grid">
+    {{- if and $isPost .TableOfContents -}}
+    <aside class="article-aside" aria-label="On this page">
+      <details class="article-toc" open>
+        <summary>On this page</summary>
+        {{- .TableOfContents -}}
+      </details>
+      <script>
+        /* Stay open beside the article; collapse on narrow screens so the
+           contents panel does not push the opening paragraph below the fold. */
+        if (window.matchMedia('(max-width: 959px)').matches) {
+          document.querySelector('.article-toc').open = false;
+        }
+      </script>
+    </aside>
     {{- end -}}
-  </footer>
-  {{- end -}}
 
-  <!-- Post Nav -->
-  {{- if not site.Params.disablePostNavigation -}}<!---->
-  {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}<!---->
-  {{- if and (gt (len $pages) 1) (in $pages . ) -}}
-  <nav class="post-nav">
-    {{- with $pages.Next . -}}
-    <a href="{{- .Permalink -}}"
-      ><span aria-hidden="true">←</span><span>{{- .Name -}}</span></a
-    >
-    {{- end -}}<!---->
-    {{- with $pages.Prev . -}}
-    <a href="{{- .Permalink -}}"
-      ><span aria-hidden="true">→</span><span>{{- .Name -}}</span></a
-    >
-    {{- end -}}
-  </nav>
-  {{- end -}}<!---->
-  {{- end -}}
+    <div class="article-content">
+      <section class="article-body">{{- $body | safeHTML -}}</section>
 
-  <!-- Disqus -->
-  {{- if and site.Config.Services.Disqus.Shortname (not (eq .Params.comments
-  false)) -}}
-  <div class="mt-24! text-black dark:text-white" id="disqus_thread"></div>
-  <script>
-    const disqusShortname = '{{- site.Config.Services.Disqus.Shortname -}}';
-    const script = document.createElement('script');
-    script.src = 'https://' + disqusShortname + '.disqus.com/embed.js';
-    script.setAttribute('data-timestamp', +new Date());
-    document.head.appendChild(script);
-  </script>
-  {{- end -}}
+      {{- with $about -}}
+      <aside class="article-about" aria-label="About Nvnest">
+        <span class="eyebrow">Publisher</span>
+        <div class="article-about-body">{{- . | safeHTML -}}</div>
+      </aside>
+      {{- end -}}
 
-  <!-- GraphComment -->
-  {{- if and site.Params.graphCommentId (not (eq .Params.comments false)) -}}
-  <div class="mt-24! text-black dark:text-white" id="graphcomment"></div>
-  <script type="text/javascript">
-    var __semio__params = {
-      graphcommentId: '{{- site.Params.graphCommentId  -}}',
-      behaviour: {
-        //  uid: "...",
-      },
-      // configure your variables here
-    };
+      <!-- Post Tags -->
+      {{- if .Params.tags -}}
+      <footer class="post-tags">
+        {{- range .Params.tags -}} {{- $href := printf "%s%s/" (absURL "tags/") (urlize .)
+        -}}
+        <a class="post-tag" href="{{- $href -}}">{{- . -}}</a>
+        {{- end -}}
+      </footer>
+      {{- end -}}
 
-    function __semio__onload() {
-      __semio__gc_graphlogin(__semio__params);
-    }
+      <!-- Post Nav -->
+      {{- if not site.Params.disablePostNavigation -}}<!---->
+      {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}<!---->
+      {{- if and (gt (len $pages) 1) (in $pages . ) -}}
+      <nav class="post-nav" aria-label="More guides">
+        {{- with $pages.Next . -}}
+        <a class="prev" href="{{- .Permalink -}}"
+          ><small><span aria-hidden="true">←</span> Previous</small><span>{{- .Name -}}</span></a
+        >
+        {{- end -}}<!---->
+        {{- with $pages.Prev . -}}
+        <a class="next" href="{{- .Permalink -}}"
+          ><small>Next <span aria-hidden="true">→</span></small><span>{{- .Name -}}</span></a
+        >
+        {{- end -}}
+      </nav>
+      {{- end -}}<!---->
+      {{- end -}}
 
-    (function () {
-      var gc = document.createElement('script');
-      gc.type = 'text/javascript';
-      gc.async = true;
-      gc.onload = __semio__onload;
-      gc.defer = true;
-      gc.src =
-        'https://integration.graphcomment.com/gc_graphlogin.js?' + Date.now();
-      (
-        document.getElementsByTagName('head')[0] ||
-        document.getElementsByTagName('body')[0]
-      ).appendChild(gc);
-    })();
-  </script>
-  {{- end -}}
+      <!-- Disqus -->
+      {{- if and site.Config.Services.Disqus.Shortname (not (eq .Params.comments
+      false)) -}}
+      <div class="mt-24! text-black dark:text-white" id="disqus_thread"></div>
+      <script>
+        const disqusShortname = '{{- site.Config.Services.Disqus.Shortname -}}';
+        const script = document.createElement('script');
+        script.src = 'https://' + disqusShortname + '.disqus.com/embed.js';
+        script.setAttribute('data-timestamp', +new Date());
+        document.head.appendChild(script);
+      </script>
+      {{- end -}}
 
-  <!-- mermaid -->
-  {{- partial "mermaid.html" . -}}
+      <!-- GraphComment -->
+      {{- if and site.Params.graphCommentId (not (eq .Params.comments false)) -}}
+      <div class="mt-24! text-black dark:text-white" id="graphcomment"></div>
+      <script type="text/javascript">
+        var __semio__params = {
+          graphcommentId: '{{- site.Params.graphCommentId  -}}',
+          behaviour: {
+            //  uid: "...",
+          },
+          // configure your variables here
+        };
 
-  <!-- giscus comment -->
-  {{- if and site.Params.giscus.repo (not (eq .Params.comments false)) -}}
-  <div class="giscus mt-24! text-black dark:text-white"></div>
-  <script
-    src="https://giscus.app/client.js"
-    data-repo="{{- site.Params.giscus.repo -}}"
-    data-repo-id="{{- site.Params.giscus.repoId -}}"
-    data-category="{{- site.Params.giscus.category -}}"
-    data-category-id="{{- site.Params.giscus.categoryId -}}"
-    data-mapping="{{- site.Params.giscus.mapping | default (print `pathname`) -}}"
-    data-strict="{{- site.Params.giscus.strict | default (print `1`) -}}"
-    data-reactions-enabled="{{- site.Params.giscus.reactionsEnabled | default (print `0`) -}}"
-    data-emit-metadata="{{- site.Params.giscus.emitMetadata | default (print `0`) -}}"
-    data-input-position="{{- site.Params.giscus.inputPosition | default (print `top`) -}}"
-    data-theme="{{- site.Params.giscus.theme | default (print `light`) -}}"
-    data-lang="{{- site.Params.giscus.lang | default (print `en`) -}}"
-    data-loading="{{- site.Params.giscus.loading | default (print `lazy`) -}}"
-    crossorigin="anonymous"
-    async
-  ></script>
-  {{- end -}}
+        function __semio__onload() {
+          __semio__gc_graphlogin(__semio__params);
+        }
+
+        (function () {
+          var gc = document.createElement('script');
+          gc.type = 'text/javascript';
+          gc.async = true;
+          gc.onload = __semio__onload;
+          gc.defer = true;
+          gc.src =
+            'https://integration.graphcomment.com/gc_graphlogin.js?' + Date.now();
+          (
+            document.getElementsByTagName('head')[0] ||
+            document.getElementsByTagName('body')[0]
+          ).appendChild(gc);
+        })();
+      </script>
+      {{- end -}}
+
+      <!-- mermaid -->
+      {{- partial "mermaid.html" . -}}
+
+      <!-- giscus comment -->
+      {{- if and site.Params.giscus.repo (not (eq .Params.comments false)) -}}
+      <div class="giscus mt-24! text-black dark:text-white"></div>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="{{- site.Params.giscus.repo -}}"
+        data-repo-id="{{- site.Params.giscus.repoId -}}"
+        data-category="{{- site.Params.giscus.category -}}"
+        data-category-id="{{- site.Params.giscus.categoryId -}}"
+        data-mapping="{{- site.Params.giscus.mapping | default (print `pathname`) -}}"
+        data-strict="{{- site.Params.giscus.strict | default (print `1`) -}}"
+        data-reactions-enabled="{{- site.Params.giscus.reactionsEnabled | default (print `0`) -}}"
+        data-emit-metadata="{{- site.Params.giscus.emitMetadata | default (print `0`) -}}"
+        data-input-position="{{- site.Params.giscus.inputPosition | default (print `top`) -}}"
+        data-theme="{{- site.Params.giscus.theme | default (print `light`) -}}"
+        data-lang="{{- site.Params.giscus.lang | default (print `en`) -}}"
+        data-loading="{{- site.Params.giscus.loading | default (print `lazy`) -}}"
+        crossorigin="anonymous"
+        async
+      ></script>
+      {{- end -}}
+    </div>
+  </div>
 </article>
+
+{{- partial "article-tools.html" . -}}
 
 {{- end -}}

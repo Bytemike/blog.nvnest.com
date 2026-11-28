@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Document-Workspace on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/document-workspace/</link>
+		<description>Recent content in Document-Workspace on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/document-workspace/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How Can a Bookkeeping Firm Organize Client Financial Documents?</title>
+				<link>http://localhost:1313/blog/post/organize-client-financial-documents/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/organize-client-financial-documents/</guid>
+				<description>&lt;p&gt;A bookkeeping firm can organize client financial documents by keeping each client&amp;rsquo;s files separate, using the same period-based naming pattern, and tracking whether each source is received, unclear or reviewed. Store invoices, receipts, bank statements and spreadsheets in a predictable structure, preserve the original files, and make unresolved questions visible. A consistent process matters more than a complicated folder tree. Nvnest gives each client a separate encrypted workspace.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-filing-problem&#34;&gt;An illustrative filing problem&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative scenario: a bookkeeper receives a receipt, invoice and spreadsheet in separate WhatsApp messages during the same week. One file is saved under the supplier name, another under the month, and a colleague later searches both locations while preparing the client review.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

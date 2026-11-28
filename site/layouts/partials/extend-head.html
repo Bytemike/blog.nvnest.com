@@ -1,27 +1,7 @@
-<!-- Theme: same light/dark contract as the Nvnest landing page.
-     `data-theme` + localStorage('nvnest-theme') are the source of truth; the
-     `dark` class is kept in sync so Paper's dark: variants still work. -->
-<script>
-  (function () {
-    var html = document.documentElement;
-    var saved = null;
-    try {
-      saved = localStorage.getItem('nvnest-theme');
-    } catch (e) {}
-    var theme = saved === 'light' || saved === 'dark'
-      ? saved
-      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    html.dataset.theme = theme;
-    html.classList.toggle('dark', theme === 'dark');
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#16171B' : '#F3F1EB');
-    }
-    setTimeout(function () {
-      html.classList.remove('not-ready');
-    }, 10);
-  })();
-</script>
+{{- /* One theme contract for every page: `data-theme` +
+       localStorage('nvnest-theme') is the source of truth and the `dark` class
+       is kept in sync for Paper's dark: variants. */ -}}
+{{- partial "theme-init.html" . -}}
 
 {{- /* ==========================================================================
   JSON-LD (GEO / AEO / AI-SEO)

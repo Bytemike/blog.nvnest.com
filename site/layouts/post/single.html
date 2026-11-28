@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{- if not .IsHome -}}{{- .Title }} - {{ end -}}{{- site.Title -}}</title>
+  <meta name="theme-color" content="#16171B">
+  <meta name="description" content="{{- .Description | default (.Summary | plainify) -}}">
+  <meta name="author" content="{{- or .Params.author site.Params.author site.Title -}}">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nvnest: {
+              darkBg: '#16171B',
+              darkSurface: '#212227',
+              darkElevated: '#2A2B31',
+              darkBorder: '#3A3B42',
+              lightBg: '#F3F1EB',
+              lightSurface: '#FBFAF7',
+              lightElevated: '#ECE9E1',
+              lightBorder: '#DDD9CE',
+              accent: '#10B981', // Emerald green nod to WhatsApp / verified data
+              accentMuted: 'rgba(16, 185, 129, 0.12)',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Theme Initialization Script (Prevents Flash of Unstyled Content) -->
+  {{- partial "theme-init.html" . -}}
+
+  <!-- Structured Data (JSON-LD preserved intact) -->
+  {{- partial "schema-jsonld.html" . -}}
+
+  <!-- favicon + app icons -->
+  <link rel="icon" type="image/svg+xml" href="{{- site.Params.favicon | default `favicon.svg` | absURL -}}" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="{{- `img/favicon-32x32.png` | absURL -}}" />
+  <link rel="alternate icon" type="image/png" sizes="16x16" href="{{- `img/favicon-16x16.png` | absURL -}}" />
+  <link rel="apple-touch-icon" href="{{- site.Params.appleTouchIcon | default `img/apple-touch-icon.png` | absURL -}}" />
+  <link rel="mask-icon" href="{{- `img/safari-pinned-tab.svg` | absURL -}}" color="#16171B" />
+  <link rel="manifest" href="{{- `manifest.json` | absURL -}}" />
+
+  <!-- production meta -->
+  {{- if or hugo.IsProduction (eq site.Params.env "production") -}}
+  {{- template "_internal/google_analytics.html" . -}}
+  {{- template "_internal/opengraph.html" . -}}
+  {{- template "_internal/twitter_cards.html" . -}}
+  {{- range .AlternativeOutputFormats -}}
+  <link rel="{{- .Rel -}}" type="{{- .MediaType.Type -}}" href="{{- .Permalink -}}" title="{{- site.Title -}}" />
+  {{- end -}}
+  {{- end -}}
+  <link rel="canonical" href="{{- .Permalink -}}" />
+  {{- hugo.Generator -}}
+
+  <style>
+    /* Smooth scrolling & anchor offset for sticky header */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
+
+    /* Heading anchor hover effect */
+    .heading-anchor {
+      opacity: 0;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    h2:hover .heading-anchor,
+    h3:hover .heading-anchor,
+    .heading-anchor:focus { opacity: 1; }
+
+    /* ---------------------------------------------------------------------
+       On-this-page rail. Hugo generates the TOC markup, so style it here
+       instead of relying on utility classes in the generated markup.
+       --------------------------------------------------------------------- */
+    #TableOfContents ul { list-style: none; margin: 0; padding: 0; }
+    #TableOfContents > ul > li + li { margin-top: 0.25rem; }
+    #TableOfContents ul ul {
+      margin: 0.25rem 0 0.25rem 0.75rem;
+      padding-left: 0.625rem;
+      border-left: 1px solid rgba(22, 23, 27, 0.1);
+    }
+    html.dark #TableOfContents ul ul { border-left-color: rgba(251, 250, 247, 0.1); }
+    .toc-link {
+      display: block;
+      padding: 0.375rem 0.625rem;
+      border-left: 2px solid transparent;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      color: #5B5A54;
+      transition: all 0.15s ease;
+    }
+    html.dark .toc-link { color: #97948B; }
+    .toc-link:hover { color: #16171B; background: rgba(22, 23, 27, 0.06); }
+    html.dark .toc-link:hover { color: #F3F1EB; background: rgba(251, 250, 247, 0.05); }
+    .toc-link.is-active {
+      border-left-color: #10b981;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.05);
+      font-weight: 500;
+    }
+    html.dark .toc-link.is-active { color: #34d399; }
+    #TableOfContents ul ul .toc-link { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+
+    /* ---------------------------------------------------------------------
+       Article body: the markdown is rendered as plain HTML, so these rules
+       give it the same card-based reading treatment as the layout mockup.
+       --------------------------------------------------------------------- */
+    .article-body > p:first-child {
+      font-size: 1.125rem;
+      color: #2A2B31;
+      line-height: 1.7;
+    }
+    html.dark .article-body > p:first-child { color: #E7E3D7; }
+    .article-body h2 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #16171B;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    html.dark .article-body h2 { color: #fff; }
+    .article-body h3 { font-size: 1.05rem; font-weight: 600; color: #16171B; }
+    html.dark .article-body h3 { color: #fff; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body strong { color: #16171B; font-weight: 600; }
+    html.dark .article-body strong { color: #fff; }
+    .article-body a {
+      color: #059669;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.4);
+      text-underline-offset: 4px;
+    }
+    html.dark .article-body a { color: #34d399; }
+    .article-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.375rem;
+      background: rgba(22, 23, 27, 0.08);
+      color: #047857;
+      border: 1px solid rgba(22, 23, 27, 0.1);
+    }
+    html.dark .article-body code {
+      background: #2A2B31;
+      color: #6ee7b7;
+      border-color: #3A3B42;
+    }
+
+    /* Fenced code blocks. Hugo's Chroma highlighter writes inline styles on
+       <pre>, and the inline-code rule above also matches the <code> inside it:
+       without these overrides a whole folder tree renders as one giant inline
+       chip (rounded corners, no padding, cramped text). Keep blocks as padded,
+       scrollable dark panels in both themes; the only fenced blocks in this
+       blog are plain text, so no token-colour theme switch is needed. */
+    .article-body pre {
+      margin: 0 !important;
+      padding: 1rem 1.25rem !important;
+      border: 1px solid #3A3B42 !important;
+      border-radius: 0.75rem !important;
+      background: #212227 !important;
+      color: #E7E3D7 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.85rem !important;
+      line-height: 1.7 !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #3A3B42 transparent;
+    }
+    .article-body pre code {
+      display: block;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #6ee7b7 !important;
+      font-size: inherit !important;
+    }
+
+    /* Numbered steps */
+    .article-body ol {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .article-body ol > li {
+      position: relative;
+      padding: 1rem 1rem 1rem 3.25rem;
+      border-radius: 0.75rem;
+      background: rgba(251, 250, 247, 0.7);
+      border: 1px solid rgba(221, 217, 206, 0.8);
+    }
+    html.dark .article-body ol > li {
+      background: rgba(33, 34, 39, 0.6);
+      border-color: rgba(58, 59, 66, 0.8);
+    }
+    .article-body ol > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    html.dark .article-body ol > li::before { color: #34d399; }
+
+    /* Illustrative scenario callout */
+    .scenario-callout {
+      position: relative;
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+      overflow: hidden;
+    }
+    html.dark .scenario-callout { background: #212227; border-color: #3A3B42; }
+    .scenario-callout::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: #F59E0B;
+      opacity: 0.85;
+    }
+    .scenario-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #B45309;
+      margin-bottom: 0.625rem;
+    }
+    html.dark .scenario-label { color: #FBBF24; }
+    .scenario-callout > p:last-child {
+      border-top: 1px solid rgba(22, 23, 27, 0.08);
+      padding-top: 0.75rem;
+      font-size: 0.875rem;
+      color: #66645D;
+      margin-bottom: 0;
+    }
+    html.dark .scenario-callout > p:last-child {
+      border-top-color: rgba(251, 250, 247, 0.08);
+      color: #97948B;
+    }
+
+    /* Copyable message template */
+    .quote-card {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      overflow: hidden;
+      margin: 1.25rem 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    html.dark .quote-card { background: #212227; border-color: #3A3B42; }
+    .quote-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.625rem 1rem;
+      background: rgba(251, 250, 247, 0.8);
+      border-bottom: 1px solid #DDD9CE;
+    }
+    html.dark .quote-card-header { background: #2A2B31; border-color: #3A3B42; }
+    .quote-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5B5A54;
+    }
+    html.dark .quote-card-label { color: #DDD9CE; }
+    .quote-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #10B981; }
+    .copy-template {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2A2B31;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: all 0.15s ease;
+    }
+    html.dark .copy-template { background: #2A2B31; color: #E7E3D7; border-color: #3A3B42; }
+    .copy-template:hover { border-color: #10b981; color: #047857; }
+    html.dark .copy-template:hover { color: #34d399; }
+    .quote-card-body { padding: 1.25rem 1.5rem; }
+    .quote-inner { margin: 0; font-style: italic; color: #2A2B31; }
+    html.dark .quote-inner { color: #E7E3D7; }
+
+    /* Interactive checklist */
+    .checklist-card {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    html.dark .checklist-card { background: #212227; border-color: #3A3B42; }
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(22, 23, 27, 0.08);
+    }
+    html.dark .checklist-head { border-bottom-color: rgba(251, 250, 247, 0.08); }
+    .checklist-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #66645D;
+    }
+    .checklist-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      background: #F3F1EB;
+      color: #5B5A54;
+    }
+    html.dark .checklist-counter { background: #2A2B31; color: #DDD9CE; }
+    .checklist-card.is-complete .checklist-counter {
+      background: rgba(16, 185, 129, 0.15);
+      color: #047857;
+    }
+    html.dark .checklist-card.is-complete .checklist-counter { color: #34d399; }
+    .checklist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; }
+    .checklist-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.625rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checklist-item label:hover { background: rgba(22, 23, 27, 0.05); }
+    html.dark .checklist-item label:hover { background: rgba(251, 250, 247, 0.04); }
+    .checklist-box {
+      margin-top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      accent-color: #10B981;
+      cursor: pointer;
+    }
+    .checklist-label.is-checked { text-decoration: line-through; color: #97948B; }
+
+    /* Short related-reading note */
+    .note-callout {
+      border-radius: 0.75rem;
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 1rem;
+      font-size: 0.875rem;
+      margin-bottom: 0;
+    }
+
+    /* FAQ accordion */
+    details.faq-item > summary { list-style: none; cursor: pointer; }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-item {
+      border-radius: 1rem;
+      background: #fff;
+      border: 1px solid #DDD9CE;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    html.dark .faq-item { background: #212227; border-color: #3A3B42; }
+    .faq-item > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+    .faq-item > summary:hover { background: rgba(22, 23, 27, 0.04); }
+    html.dark .faq-item > summary:hover { background: rgba(251, 250, 247, 0.03); }
+    .faq-item > summary h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #97948B;
+      transition: transform 0.2s;
+    }
+    .faq-answer {
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid rgba(22, 23, 27, 0.06);
+      color: #5B5A54;
+    }
+    html.dark .faq-answer { border-top-color: rgba(251, 250, 247, 0.06); color: #DDD9CE; }
+    .faq-answer p { margin-top: 1rem; margin-bottom: 0; }
+
+    /* Publisher card */
+    .article-about-body p { font-size: 0.9375rem; color: #5B5A54; margin-bottom: 1.5rem; }
+    html.dark .article-about-body p { color: #DDD9CE; }
+    .article-about-body p > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: #16171B;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: background 0.15s ease;
+    }
+    .article-about-body p > a:hover { background: #3A3B42; }
+    html.dark .article-about-body p > a { background: #10B981; color: #16171B; }
+    html.dark .article-about-body p > a:hover { background: #34d399; }
+
+    /* Topic pills */
+    .post-tag:hover { background: rgba(16, 185, 129, 0.15); color: #047857; }
+    html.dark .post-tag:hover { color: #34d399; }
+  </style>
+</head>
+
+<body class="bg-nvnest-lightBg text-[#16171B] dark:bg-nvnest-darkBg dark:text-[#C9C6BE] font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/25 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none" aria-hidden="true">
+    <div id="read-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 origin-left scale-x-0 transition-transform duration-75 ease-out"></div>
+  </div>
+
+  <!-- Sticky Site Header (shared with every other page) -->
+  {{- partial "site-header.html" . -}}
+
+  {{- /* Split the recurring About section out of the markdown body so it can
+         be rendered as a publisher card, exactly like the mockup. */ -}}
+  {{- $aboutMarker := "<h2 id=\"about-nvnest\">" -}}
+  {{- $parts := split (string .Content) $aboutMarker -}}
+  {{- $body := index $parts 0 -}}
+  {{- $about := "" -}}
+  {{- if gt (len $parts) 1 -}}
+    {{- $about = printf "%s%s" $aboutMarker (index $parts 1) -}}
+  {{- end -}}
+  {{- $author := or .Params.author site.Params.author site.Title -}}
+
+  {{- /* Hugo builds the TOC from the whole markdown, so it still lists the
+         About section that is split out above. Remove that leaf entry so the
+         "On this page" rail ends with the article's real sections. */ -}}
+  {{- $toc := replaceRE `<li>\s*<a href="#about-nvnest"[^>]*>.*?</a>\s*</li>` "" (string .TableOfContents) -}}
+
+  <!-- Main Content Container -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
+    <article class="article-shell article-shell--post">
+
+      <!-- Article Header -->
+      <header class="max-w-3xl mb-10 sm:mb-14">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-medium mb-5">
+          <a href="{{- `post/` | absURL -}}" class="text-[#66645D] hover:text-[#16171B] dark:text-[#97948B] dark:hover:text-[#E7E3D7] transition-colors">Blog</a>
+          <span class="text-[#6B6962] dark:text-[#6B6962]" aria-hidden="true">/</span>
+          {{- with .Params.categories -}}
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+            {{- index . 0 -}}
+          </span>
+          {{- end -}}
+        </nav>
+
+        <!-- Post Title -->
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#16171B] dark:text-[#F3F1EB] leading-[1.16] mb-5">
+          {{- .Title -}}
+        </h1>
+
+        <!-- Editorial Dek / Subtitle -->
+        {{- with .Description -}}
+        <p class="text-lg sm:text-xl text-[#66645D] dark:text-[#C9C6BE]/90 leading-relaxed font-normal mb-6">
+          {{- . -}}
+        </p>
+        {{- end -}}
+
+        <!-- Meta Strip -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 border-t border-[#DDD9CE] dark:border-[#3A3B42]/90 text-xs sm:text-sm text-[#66645D] dark:text-[#97948B]">
+          <div class="flex items-center gap-2 font-medium text-[#16171B] dark:text-[#C9C6BE]">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold">N</span>
+            <span>By {{- $author -}}</span>
+          </div>
+          <span class="text-[#DDD9CE] dark:text-[#2F3037]" aria-hidden="true">•</span>
+          <time datetime="{{- .Date.Format `2006-01-02` -}}">{{- .Date | time.Format `:date_medium` -}}</time>
+          {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") -}}
+          <span class="text-[#DDD9CE] dark:text-[#2F3037]" aria-hidden="true">•</span>
+          <span>Updated <time datetime="{{- .Lastmod.Format `2006-01-02` -}}">{{- .Lastmod | time.Format `:date_medium` -}}</time></span>
+          {{- end -}}
+          <span class="text-[#DDD9CE] dark:text-[#2F3037]" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#6B6962]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{- .ReadingTime }} min read
+          </span>
+          <span class="text-[#DDD9CE] dark:text-[#2F3037] hidden sm:inline" aria-hidden="true">•</span>
+          <span class="hidden sm:inline">{{- .WordCount | lang.FormatNumber 0 }} words</span>
+        </div>
+      </header>
+
+      <!-- Two-Column Layout Grid: Sticky Sidebar TOC + Reading Column -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left / Top Sticky Sidebar (TOC) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 order-1" aria-label="On this page">
+          <details id="toc-details" class="group rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder p-4 sm:p-5 shadow-sm" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-xs uppercase tracking-wider text-[#66645D] dark:text-[#97948B] select-none">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                On this page
+              </span>
+              <svg class="w-4 h-4 text-[#6B6962] transition-transform duration-200 group-open:rotate-180 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+
+            {{- if $toc -}}
+            <div class="mt-4 pt-3 border-t border-[#DDD9CE]/70 dark:border-[#3A3B42]">
+              {{- $toc | safeHTML -}}
+            </div>
+            {{- end -}}
+          </details>
+        </aside>
+
+        <!-- Main Article Body Column -->
+        <div class="lg:col-span-8 order-2 max-w-[68ch] text-[1.05rem] leading-[1.78] text-[#5B5A54] dark:text-[#C9C6BE]">
+          <section class="article-body space-y-6">
+            {{- $body | safeHTML -}}
+          </section>
+
+          {{- with $about -}}
+          <!-- Publisher / Product CTA Card (About Nvnest) -->
+          <aside class="article-about mt-14 rounded-2xl bg-gradient-to-br from-nvnest-lightSurface to-zinc-100 dark:from-nvnest-darkSurface dark:to-nvnest-darkElevated border border-nvnest-lightBorder dark:border-[#2F3037]/80 p-6 sm:p-8 shadow-md relative overflow-hidden" aria-label="About Nvnest">
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/70 to-transparent" aria-hidden="true"></div>
+
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                Publisher
+              </span>
+              <span class="text-xs font-mono text-[#6B6962] dark:text-[#97948B]">Auditable AI Intake</span>
+            </div>
+
+            <div class="article-about-body">{{- . | safeHTML -}}</div>
+          </aside>
+          {{- end -}}
+
+          <!-- Post Tags -->
+          {{- if .Params.tags -}}
+          <footer class="post-tags mt-10 pt-6 border-t border-[#DDD9CE] dark:border-[#3A3B42] flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-[#6B6962] dark:text-[#97948B] mr-1">Topics:</span>
+            {{- range .Params.tags -}}
+            {{- $href := printf "%s%s/" (absURL "tags/") (urlize .) -}}
+            <a href="{{- $href -}}" class="post-tag px-3 py-1 rounded-full text-xs font-medium bg-[#E7E3D7]/70 dark:bg-[#2A2B31]/80 text-[#5B5A54] dark:text-[#C9C6BE] border border-transparent transition-colors">{{- . -}}</a>
+            {{- end -}}
+          </footer>
+          {{- end -}}
+
+          <!-- Previous / Next Guide Navigation Cards -->
+          {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+          {{- if and (gt (len $pages) 1) (in $pages .) -}}
+          <nav class="post-nav mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="More guides">
+            {{- with $pages.Next . -}}
+            <a href="{{- .Permalink -}}" class="group p-5 rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+              <small class="text-xs font-medium text-[#6B6962] dark:text-[#97948B] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2 flex items-center gap-1">
+                <span aria-hidden="true">←</span> Previous
+              </small>
+              <span class="text-sm font-semibold text-[#16171B] dark:text-[#C9C6BE] group-hover:text-[#16171B] dark:group-hover:text-[#F3F1EB] leading-snug">{{- .Name -}}</span>
+            </a>
+            {{- end -}}
+            {{- with $pages.Prev . -}}
+            <a href="{{- .Permalink -}}" class="group p-5 rounded-2xl bg-nvnest-lightSurface dark:bg-nvnest-darkSurface border border-nvnest-lightBorder dark:border-nvnest-darkBorder hover:border-emerald-500/50 dark:hover:border-emerald-500/40 transition-all flex flex-col justify-between sm:text-right">
+              <small class="text-xs font-medium text-[#6B6962] dark:text-[#97948B] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2 flex items-center sm:justify-end gap-1">
+                Next <span aria-hidden="true">→</span>
+              </small>
+              <span class="text-sm font-semibold text-[#16171B] dark:text-[#C9C6BE] group-hover:text-[#16171B] dark:group-hover:text-[#F3F1EB] leading-snug">{{- .Name -}}</span>
+            </a>
+            {{- end -}}
+          </nav>
+          {{- end -}}
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer border-t border-[#DDD9CE] dark:border-[#3A3B42]/90 bg-nvnest-lightSurface/50 dark:bg-nvnest-darkSurface/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-[#DDD9CE]/80 dark:border-[#3A3B42]/80">
+        <div>
+          <a href="{{- `` | absURL -}}" class="inline-flex items-center gap-2 font-semibold text-base text-[#16171B] dark:text-[#F3F1EB] mb-2">
+            <img src="{{- `favicon.svg` | absURL -}}" alt="" aria-hidden="true" class="w-6 h-6 rounded-md object-contain" />
+            <span>Nvnest</span>
+          </a>
+          <p class="text-sm text-[#66645D] dark:text-[#97948B]">Guides to verified document data, from intake to export.</p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#66645D] dark:text-[#97948B]" aria-label="Footer">
+          <a href="{{- `post/` | absURL -}}" class="hover:text-[#16171B] dark:hover:text-[#F3F1EB] transition-colors">Blog</a>
+          <a href="{{- `about/` | absURL -}}" class="hover:text-[#16171B] dark:hover:text-[#F3F1EB] transition-colors">About</a>
+          <a href="{{- site.Params.organizationURL | default `https://nvnest.com` -}}" class="hover:text-[#16171B] dark:hover:text-[#F3F1EB] transition-colors">nvnest.com</a>
+          <a href="#top" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#66645D]">
+        <span>&copy; {{- now.Year -}} Nvnest</span>
+        <span>Documents in, verified data out</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts: Theme Toggle, Reading Progress, Scrollspy TOC,
+       copyable message template, interactive checklist, progressive
+       enhancement of the rendered markdown (callouts and FAQ accordion). -->
+  <script>
+    (function () {
+      'use strict';
+
+      var html = document.documentElement;
+
+      /* Theme toggle, header scroll state and theme colours are handled by
+         the shared site-header partial. */
+
+      /* 2. Responsive Mobile TOC Collapse on Initial Load */
+      var tocDetails = document.getElementById('toc-details');
+      if (tocDetails && window.matchMedia('(max-width: 1023px)').matches) {
+        tocDetails.open = false;
+      }
+
+      /* Clipboard helper with an iframe-safe execCommand fallback. */
+      function legacyCopy(text) {
+        var field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(field);
+      }
+
+      var body = document.querySelector('.article-body');
+      if (body) {
+        /* Deep links on section headings. */
+        Array.prototype.forEach.call(
+          document.querySelectorAll('.article-body h2[id], .article-body h3[id]'),
+          function (heading) {
+            if (heading.querySelector('.heading-anchor')) return;
+            var anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = '#' + heading.id;
+            anchor.setAttribute('aria-label', 'Link to this section');
+            anchor.textContent = '#';
+            heading.appendChild(anchor);
+          }
+        );
+
+        /* Wrap the illustrative scenario paragraphs in a labelled callout. */
+        var headings = body.querySelectorAll('h2');
+        for (var i = 0; i < headings.length; i++) {
+          var heading = headings[i];
+          if (!/illustrative/i.test(heading.textContent)) continue;
+          var nodes = [];
+          var node = heading.nextElementSibling;
+          while (node && node.tagName !== 'H2') {
+            nodes.push(node);
+            node = node.nextElementSibling;
+          }
+          if (!nodes.length) break;
+          var box = document.createElement('div');
+          box.className = 'scenario-callout';
+          var label = document.createElement('div');
+          label.className = 'scenario-label';
+          label.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>Illustrative scenario</span>';
+          box.appendChild(label);
+          heading.parentNode.insertBefore(box, nodes[0]);
+          nodes.forEach(function (n) { box.appendChild(n); });
+          break;
+        }
+
+        /* Turn each copy-ready message blockquote into a card with a button. */
+        Array.prototype.forEach.call(body.querySelectorAll('blockquote'), function (quote) {
+          var paragraph = quote.querySelector('p');
+          var text = ((paragraph || quote).textContent || '').trim();
+          if (!text) return;
+
+          var card = document.createElement('div');
+          card.className = 'quote-card';
+          var head = document.createElement('div');
+          head.className = 'quote-card-header';
+          var label = document.createElement('span');
+          label.className = 'quote-card-label';
+          label.innerHTML = '<span class="quote-dot"></span>Client message template';
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-template';
+          copyBtn.textContent = 'Copy message';
+          copyBtn.addEventListener('click', function () {
+            var done = function () {
+              copyBtn.textContent = 'Copied!';
+              window.setTimeout(function () { copyBtn.textContent = 'Copy message'; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+            } else {
+              legacyCopy(text);
+              done();
+            }
+          });
+          head.appendChild(label);
+          head.appendChild(copyBtn);
+
+          var inner = document.createElement('div');
+          inner.className = 'quote-card-body';
+          quote.parentNode.insertBefore(card, quote);
+          card.appendChild(head);
+          card.appendChild(inner);
+          inner.appendChild(quote);
+          quote.classList.add('quote-inner');
+          quote.removeAttribute('style');
+        });
+
+        /* Turn top-level bullet lists into interactive pre-close checklists. */
+        Array.prototype.forEach.call(Array.prototype.slice.call(body.children).filter(function (el) {
+          return el.tagName === 'UL';
+        }), function (list) {
+          var items = list.querySelectorAll(':scope > li');
+          if (!items.length) return;
+
+          var card = document.createElement('div');
+          card.className = 'checklist-card';
+          var head = document.createElement('div');
+          head.className = 'checklist-head';
+          var title = document.createElement('span');
+          title.className = 'checklist-title';
+          title.textContent = 'Pre-close review';
+          var counter = document.createElement('span');
+          counter.className = 'checklist-counter';
+          counter.textContent = '0 / ' + items.length + ' checked';
+          head.appendChild(title);
+          head.appendChild(counter);
+
+          var ul = document.createElement('ul');
+          ul.className = 'checklist-list';
+          Array.prototype.forEach.call(items, function (li) {
+            var wrap = document.createElement('li');
+            wrap.className = 'checklist-item';
+            var label = document.createElement('label');
+            var checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'checklist-box';
+            var text = document.createElement('span');
+            text.className = 'checklist-label';
+            while (li.firstChild) text.appendChild(li.firstChild);
+            label.appendChild(checkbox);
+            label.appendChild(text);
+            wrap.appendChild(label);
+            ul.appendChild(wrap);
+          });
+
+          list.parentNode.insertBefore(card, list);
+          card.appendChild(head);
+          card.appendChild(ul);
+          list.parentNode.removeChild(list);
+        });
+
+        /* Bind checklist counters after the cards have been built. */
+        Array.prototype.forEach.call(document.querySelectorAll('.checklist-card'), function (card) {
+          var boxes = card.querySelectorAll('.checklist-box');
+          var counter = card.querySelector('.checklist-counter');
+          function update() {
+            var checked = 0;
+            Array.prototype.forEach.call(boxes, function (box) {
+              var label = box.parentElement.querySelector('.checklist-label');
+              if (box.checked) {
+                checked++;
+                if (label) label.classList.add('is-checked');
+              } else if (label) {
+                label.classList.remove('is-checked');
+              }
+            });
+            if (counter) counter.textContent = checked + ' / ' + boxes.length + ' checked';
+            card.classList.toggle('is-complete', boxes.length > 0 && checked === boxes.length);
+          }
+          Array.prototype.forEach.call(boxes, function (box) {
+            box.addEventListener('change', update);
+          });
+          update();
+        });
+
+        /* Turn the FAQ heading + Q/A pairs into an accordion. Content remains
+           in the HTML source for crawlers; this is progressive enhancement. */
+        var faqHeading = null;
+        Array.prototype.forEach.call(body.querySelectorAll('h2'), function (h) {
+          if (/frequently asked questions/i.test(h.textContent)) faqHeading = h;
+        });
+        if (faqHeading) {
+          var groups = [];
+          var group = null;
+          var sib = faqHeading.nextElementSibling;
+          while (sib) {
+            if (sib.tagName === 'H2') break;
+            if (sib.tagName === 'H3') {
+              group = { q: sib, answers: [] };
+              groups.push(group);
+            } else if (group) {
+              group.answers.push(sib);
+            }
+            sib = sib.nextElementSibling;
+          }
+          groups.forEach(function (g) {
+            var parent = g.q.parentNode;
+            var details = document.createElement('details');
+            details.className = 'faq-item';
+            details.open = true;
+            var summary = document.createElement('summary');
+            var answer = document.createElement('div');
+            answer.className = 'faq-answer';
+            g.answers.forEach(function (a) { answer.appendChild(a); });
+            details.appendChild(summary);
+            details.appendChild(answer);
+            /* Insert first, then move the heading into the summary — otherwise
+               the heading's parent becomes the summary and the accordion would
+               be nested inside it. */
+            parent.insertBefore(details, g.q);
+            summary.appendChild(g.q); // keeps the heading id used by the TOC
+            summary.insertAdjacentHTML('beforeend', '<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+          });
+        }
+
+        /* Emphasise short single-link related-reading notes. */
+        Array.prototype.forEach.call(Array.prototype.slice.call(body.children), function (el) {
+          if (el.tagName !== 'P') return;
+          if (el.querySelectorAll('a').length !== 1) return;
+          if ((el.textContent || '').trim().length < 220) el.classList.add('note-callout');
+        });
+      }
+
+      /* 3. Reading progress bar and active TOC entry. */
+      var shell = document.querySelector('.article-shell--post');
+      var fill = document.getElementById('read-progress-fill');
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#TableOfContents a[href^="#"]'));
+      tocLinks.forEach(function (link) { link.classList.add('toc-link'); });
+      var targets = tocLinks.map(function (link) {
+        return document.getElementById(link.getAttribute('href').slice(1));
+      });
+
+      function updateProgress() {
+        if (!shell || !fill) return;
+        var rect = shell.getBoundingClientRect();
+        var top = window.scrollY + rect.top;
+        var span = shell.offsetHeight - window.innerHeight;
+        var ratio = span > 0 ? (window.scrollY - top) / span : 0;
+        fill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, ratio)) + ')';
+      }
+
+      function syncActiveToc() {
+        var current = '';
+        targets.forEach(function (target) {
+          if (target && target.getBoundingClientRect().top <= 140) current = target.id;
+        });
+        tocLinks.forEach(function (link) {
+          var active = link.getAttribute('href') === '#' + current;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateProgress();
+          syncActiveToc();
+          ticking = false;
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', onScroll);
+      window.addEventListener('hashchange', function () { window.setTimeout(onScroll, 60); });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

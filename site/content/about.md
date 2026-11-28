@@ -4,11 +4,11 @@ type: page
 description: "Nvnest is an auditable AI document workspace for bookkeeping and accounting firms: WhatsApp intake, tokenized client data, click-to-source review, a read-only audit history and CSV export."
 ---
 
-**Nvnest is an auditable AI document workspace for bookkeeping and accounting firms.** Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads it, and extracts fields with click-to-source citations. Low-confidence values are flagged "needs your eyes" — nothing is final until a person approves it.
+Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 ## What Nvnest does
 
-- **WhatsApp intake** — clients keep sending documents the way they already do. Nvnest recognizes the sender and files each document into that client's encrypted workspace.
+- **WhatsApp intake** — clients keep sending documents the way they already do. Nvnest accepts PDF, PNG, JPG, DOCX and XLSX business documents up to 25 MB and 50 pages, recognizes the sender and files each document into that client's encrypted workspace. Invoices are the first fully modelled document type; receipts, bank statements, bills of lading, packing lists, contracts, tax forms and other business documents are also recognised.
 - **Tokenization before the AI reads** — names, tax IDs, bank numbers and emails are replaced with codes like `supplier_18`, so the model never sees real identities.
 - **Click-to-source citations** — every extracted field links to the exact page and position it was read from. Reviewers click a number and see the highlighted source.
 - **Human review loop** — low-confidence or conflicting values are flagged. Nothing is final until a person approves, corrects or moves it.
@@ -17,7 +17,7 @@ description: "Nvnest is an auditable AI document workspace for bookkeeping and a
 
 ## What Nvnest is not
 
-Nvnest sits between your documents and your accounting software. It does not replace your ledger, create journal entries, make payments or file taxes. It is not an invoicing app and not a chatbot — the WhatsApp number is intake, not a conversational assistant.
+Nvnest produces reviewed, cited documents and exports for the accounting system; it does not post into one. It does not create journal entries, pay bills, move client money, file tax returns or replace accounting software. It is not an invoicing app and not a chatbot — the WhatsApp number is intake, not a conversational assistant.
 
 ## What this blog covers
 

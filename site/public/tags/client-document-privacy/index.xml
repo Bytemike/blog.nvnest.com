@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Client-Document-Privacy on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/client-document-privacy/</link>
+		<description>Recent content in Client-Document-Privacy on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/client-document-privacy/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Is It Safe to Use AI on Client Invoices and Bank Statements?</title>
+				<link>http://localhost:1313/blog/post/safe-to-use-ai-on-client-documents/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/safe-to-use-ai-on-client-documents/</guid>
+				<description>&lt;p&gt;Whether it is safe to use AI on client invoices and bank statements depends on how the tool handles identifiers, protects files, supports human review and records decisions. Bookkeeping firms should check these controls before using any service, set a clear review process, and avoid treating an AI-extracted value as approved until a person checks it against the source. Nvnest tokenizes identifiers and keeps a read-only review history.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-privacy-question&#34;&gt;An illustrative privacy question&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative scenario: a firm is considering how to process a supplier invoice and a bank statement sent for a client&amp;rsquo;s month-end work. Staff want to know whether names and account details are exposed to an AI system, who checks extracted information, and how the team can later understand a correction.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

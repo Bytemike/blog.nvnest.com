@@ -1,0 +1,144 @@
+{{- /* Reading tools for article pages. Purely presentational: a reading
+       progress bar, heading deep links, an active entry in the on-this-page
+       panel, and a copy button for the client-message template. No content or
+       product claims are added. */ -}}
+<script>
+  (function () {
+    'use strict';
+
+    /* Reading progress along the top edge. Injected here so the shared head
+       and header partials stay untouched. */
+    var shell = document.querySelector('.article-shell--post');
+    var fill = null;
+    if (shell) {
+      var bar = document.createElement('div');
+      bar.className = 'read-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      bar.innerHTML = '<span></span>';
+      document.body.appendChild(bar);
+      fill = bar.firstChild;
+    }
+
+    function updateProgress() {
+      if (!shell || !fill) return;
+      var rect = shell.getBoundingClientRect();
+      var top = window.scrollY + rect.top;
+      var span = shell.offsetHeight - window.innerHeight;
+      var ratio = span > 0 ? (window.scrollY - top) / span : 0;
+      fill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, ratio)) + ')';
+    }
+
+    var body = document.querySelector('.article-body');
+    if (body) {
+      /* Wide guides tables scroll inside their own region instead of pushing
+         the whole page sideways on phones. */
+      Array.prototype.forEach.call(body.querySelectorAll('table'), function (table) {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Table, scroll horizontally to see more');
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+
+      /* Deep links on section headings; revealed on hover or keyboard focus. */
+      Array.prototype.forEach.call(
+        document.querySelectorAll('.article-body h2[id], .article-body h3[id], .article-about h2[id]'),
+        function (heading) {
+          var anchor = document.createElement('a');
+          anchor.className = 'heading-anchor';
+          anchor.href = '#' + heading.id;
+          anchor.setAttribute('aria-label', 'Link to this section');
+          anchor.textContent = '#';
+          heading.appendChild(anchor);
+        }
+      );
+
+      /* Copy button for the copy-ready client messages (the only blockquotes
+         used in these guides). Capture the text before adding the button. */
+      Array.prototype.forEach.call(body.querySelectorAll(':scope > blockquote'), function (quote) {
+        var paragraph = quote.querySelector('p');
+        var text = (paragraph || quote).textContent.trim();
+        if (!text) return;
+
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-template';
+        button.textContent = 'Copy message';
+        button.addEventListener('click', function () {
+          var done = function () {
+            button.textContent = 'Copied';
+            window.setTimeout(function () { button.textContent = 'Copy message'; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, done);
+          } else {
+            var field = document.createElement('textarea');
+            field.value = text;
+            field.setAttribute('readonly', '');
+            field.style.position = 'absolute';
+            field.style.left = '-9999px';
+            document.body.appendChild(field);
+            field.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(field);
+            done();
+          }
+        });
+        quote.appendChild(button);
+      });
+    }
+
+    /* Keep the on-this-page panel in sync with the section being read. */
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll('.article-toc a[href^="#"]')
+    );
+    if (!links.length) {
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+      return;
+    }
+
+    var targets = links.map(function (link) {
+      return document.getElementById(link.getAttribute('href').slice(1));
+    });
+
+    function syncActive() {
+      var current = '';
+      targets.forEach(function (target) {
+        if (target && target.getBoundingClientRect().top <= 120) current = target.id;
+      });
+      links.forEach(function (link) {
+        var active = link.getAttribute('href') === '#' + current;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        syncActive();
+        updateProgress();
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+    window.addEventListener('hashchange', function () { window.setTimeout(onScroll, 60); });
+    syncActive();
+    updateProgress();
+    window.setTimeout(onScroll, 60);
+  })();
+</script>

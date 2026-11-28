@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Document-Workspace-vs-Invoicing-Software on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/document-workspace-vs-invoicing-software/</link>
+		<description>Recent content in Document-Workspace-vs-Invoicing-Software on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/document-workspace-vs-invoicing-software/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Nvnest vs Invoicing Apps: What Is the Difference?</title>
+				<link>http://localhost:1313/blog/post/nvnest-vs-invoicing-apps/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/nvnest-vs-invoicing-apps/</guid>
+				<description>&lt;p&gt;Invoicing apps and Nvnest serve different parts of a bookkeeping workflow. An invoicing app is generally used to create or manage invoices; Nvnest is an auditable AI document workspace for bookkeeping and accounting firms that collects client documents, extracts and links fields to their sources, and supports human review before export. Nvnest sits before the ledger rather than replacing accounting software.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-category-question&#34;&gt;An illustrative category question&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative scenario: a client sends a supplier invoice and receipt for review, and the bookkeeper asks whether a tool for creating invoices is also the right place to collect and verify incoming client documents. The categories sound related because both involve invoices, but the jobs are not the same.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

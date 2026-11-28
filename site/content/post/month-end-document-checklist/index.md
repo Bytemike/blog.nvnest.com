@@ -56,9 +56,9 @@ For the client-facing collection part, see [how bookkeepers collect client invoi
 
 ## Where Nvnest fits
 
-When multiple client documents arrive throughout the month, a manual checklist can become disconnected from the files and later corrections. Nvnest receives invoices, receipts, bank statements and spreadsheets through one WhatsApp number, identifies the sender and files documents into the right encrypted client workspace. Its folders include Sales, Purchases, Banking, Tax, Corporate and Unsorted.
+When multiple client documents arrive throughout the month, a manual checklist can become disconnected from the files and later corrections. Nvnest receives business documents through one WhatsApp number, identifies the sender and files documents into the right encrypted client workspace. Its folders include Sales, Purchases, Banking, Tax, Corporate and Unsorted.
 
-Before AI reads a file, Nvnest replaces names, tax IDs, bank numbers and emails with tokens. It extracts invoice fields with click-to-source citations; uncertain or conflicting values are marked “needs your eyes” and held out of export until a person approves or corrects them. A read-only history records actions with actor and timestamp. After human review, approved documents can be exported as one clean CSV per client. The checklist remains a firm-controlled workflow; Nvnest does not remove the need for human judgment or replace the ledger.
+Before AI reads a file, Nvnest replaces names, tax IDs, bank numbers and emails with tokens. It extracts invoice fields with click-to-source citations; uncertain or conflicting values are marked “needs your eyes” and held out of export until a person approves or corrects them. A read-only history records actions with actor and timestamp. After human review, approved documents can be exported as one clean CSV per client. The checklist remains a firm-controlled workflow; Nvnest produces reviewed, cited documents and exports for the accounting system and does not post into one, remove the need for human judgment or replace the ledger.
 
 ## Frequently Asked Questions
 
@@ -76,6 +76,6 @@ Keep them visible as exceptions, identify a reviewer and compare the value with 
 
 ## About Nvnest
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads them, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 [See how Nvnest works →](https://nvnest.com/)

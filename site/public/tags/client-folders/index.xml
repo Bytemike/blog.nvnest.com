@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Client-Folders on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/client-folders/</link>
+		<description>Recent content in Client-Folders on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/client-folders/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How Can Bookkeepers Collect Client Invoices Through WhatsApp?</title>
+				<link>http://localhost:1313/blog/post/collect-client-invoices-through-whatsapp/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/collect-client-invoices-through-whatsapp/</guid>
+				<description>&lt;p&gt;Bookkeepers can collect client invoices through WhatsApp by giving each client a simple submission routine: send the complete invoice as a clear photo or PDF, include the business name and relevant period, and keep documents for each client in a separate folder. A short checklist and regular reviews make follow-up easier. Nvnest is an auditable AI document workspace for bookkeeping and accounting firms that supports this intake workflow.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-month-end-scenario&#34;&gt;An illustrative month-end scenario&lt;/h2&gt;&#xA;&lt;p&gt;A client sends a supplier invoice photo to the bookkeeper’s WhatsApp at 11 pm. The top corner is cropped, the total is difficult to read, and there is no message saying which business the purchase belongs to. The bookkeeper saves the image, asks for a clearer copy, and later has to check whether the replacement arrived.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

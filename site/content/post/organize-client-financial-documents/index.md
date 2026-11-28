@@ -63,7 +63,7 @@ When a value needs verification, keep the source easy to open and identify the r
 
 Nvnest identifies the sender of a document received through its single WhatsApp intake number and files the document into that client's encrypted workspace. Approved documents are filed into one of six folders: Sales, Purchases, Banking, Tax, Corporate or Unsorted. This gives the firm a consistent client workspace while preserving the source document.
 
-Before AI reads a file, Nvnest replaces names, tax IDs, bank numbers and emails with tokens. It extracts invoice fields with click-to-source citations, and marks uncertain values “needs your eyes” for a person to approve or correct. A shared claim/to-do pile lets colleagues claim or hand off work, and Cmd+K search finds documents across the workspace. Nvnest records uploads, corrections, approvals, moves and exports in read-only history with actor and timestamp. The team still decides how to review and use documents; approved information can be exported as one clean CSV per client for the firm's accounting software.
+Before AI reads a file, Nvnest replaces names, tax IDs, bank numbers and emails with tokens. It extracts invoice fields with click-to-source citations, and marks uncertain values “needs your eyes” for a person to approve or correct. A shared claim/to-do pile lets colleagues claim or hand off work, and Cmd+K search finds documents across the workspace. Nvnest records uploads, corrections, approvals, moves and exports in read-only history with actor and timestamp. The team still decides how to review and use documents; approved information can be exported as one clean CSV per client for the firm's accounting software. Nvnest produces reviewed, cited documents and exports for the accounting system; it does not post into one.
 
 For the definition and boundaries of this type of tool, read [what an auditable AI document workspace is](https://nvnest.com/blog/post/what-is-an-auditable-ai-document-workspace/).
 
@@ -83,6 +83,6 @@ Use an agreed holding category, such as an unsorted queue, and assign an owner t
 
 ## About Nvnest
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads them, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 [See how Nvnest works →](https://nvnest.com/)

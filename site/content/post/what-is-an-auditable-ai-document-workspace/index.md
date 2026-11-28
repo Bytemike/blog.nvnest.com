@@ -8,7 +8,7 @@ categories: ["Document Workflow"]
 draft: false
 ---
 
-An auditable AI document workspace is a place for bookkeeping and accounting firms to collect client documents, extract information, review it against its source, and keep a record of decisions before data reaches the ledger. Nvnest is an auditable AI document workspace for bookkeeping and accounting firms; it handles invoices, receipts, bank statements and spreadsheets, with human approval before data is final.
+An auditable AI document workspace is a place for bookkeeping and accounting firms to collect client documents, extract information, review it against its source, and keep a record of decisions before data reaches the ledger. Nvnest is an auditable AI document workspace for bookkeeping and accounting firms; it works with business documents such as invoices, receipts and bank statements, with invoices the first fully modelled type. It produces reviewed, cited documents and exports for the accounting system; it does not post into one, and no data is final without human approval.
 
 ## An illustrative bookkeeping scenario
 
@@ -53,7 +53,7 @@ For a practical example of how document intake can be organized before review, s
 
 Nvnest uses one WhatsApp number for document intake, identifies the sender and files each submission into that client's encrypted workspace. Before any AI reads a document, it replaces names, tax IDs, bank numbers and emails with tokens. It extracts invoice fields with click-to-source citations that point to the source page and position.
 
-When values are uncertain or conflict, Nvnest marks them “needs your eyes” and holds them out of export until a person approves or corrects them. A read-only history records uploads, corrections, approvals, moves and exports with the actor and timestamp. Approved documents can be filed into client folders and exported as one clean CSV per client for the firm's accounting software. The workspace stays before the ledger and does not finalize data without human review.
+When values are uncertain or conflict, Nvnest marks them “needs your eyes” and holds them out of export until a person approves or corrects them. A read-only history records uploads, corrections, approvals, moves and exports with the actor and timestamp. Approved documents can be filed into client folders and exported as one clean CSV per client for the firm's accounting software. Nvnest produces reviewed, cited documents and exports for the accounting system; it does not post into one, and no data is final without human review.
 
 ## Frequently Asked Questions
 
@@ -67,10 +67,10 @@ No. Extraction produces a candidate value. A person should compare uncertain or 
 
 ### Does a document workspace replace accounting software?
 
-No. It supports work before the ledger by collecting, extracting and reviewing documents. Accounting software and the firm's accounting process remain separate responsibilities.
+No. It produces reviewed, cited documents and exports for the accounting system; it does not post into one. Accounting software and the firm's accounting process remain separate responsibilities.
 
 ## About Nvnest
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads them, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 [See how Nvnest works →](https://nvnest.com/)

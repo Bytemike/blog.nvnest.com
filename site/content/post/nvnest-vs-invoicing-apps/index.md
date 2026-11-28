@@ -8,7 +8,7 @@ categories: ["Document Workflow"]
 draft: false
 ---
 
-Invoicing apps and Nvnest serve different parts of a bookkeeping workflow. An invoicing app is generally used to create or manage invoices; Nvnest is an auditable AI document workspace for bookkeeping and accounting firms that collects client documents, extracts and links fields to their sources, and supports human review before export. Nvnest sits before the ledger rather than replacing accounting software.
+Invoicing apps and Nvnest serve different parts of a bookkeeping workflow. An invoicing app is generally used to create or manage invoices; Nvnest is an auditable AI document workspace for bookkeeping and accounting firms that collects client documents, extracts and links fields to their sources, and supports human review before export. Nvnest produces reviewed, cited documents and exports for the accounting system; it does not post into one, so it does not replace accounting software.
 
 ## An illustrative category question
 
@@ -24,17 +24,17 @@ This is an illustrative scenario, not a case study. Compare tools by the work th
 | Where does incoming client paperwork fit? | This is not the category's defining job | Documents can arrive at one WhatsApp number and be filed into a client workspace |
 | How are extracted fields checked? | Not a defining feature of invoicing apps as a category | Fields link to the source page and position for a person to verify |
 | What happens to uncertain values? | Varies by product; do not assume a review workflow | Nvnest marks uncertain values “needs your eyes” and holds them for human approval or correction |
-| What is the relationship to the ledger? | Depends on the app and its purpose | Nvnest sits before the ledger and exports one clean CSV per client for the firm's accounting software |
+| What is the relationship to the ledger? | Depends on the app and its purpose | Nvnest produces reviewed, cited documents and one clean CSV per client for the accounting system; it does not post into one |
 
 This is a category comparison, not a claim about every invoicing app. Individual products differ, and a firm should check a product's own documented capabilities before relying on it for a particular task.
 
 ## What Nvnest does—and does not do
 
-Nvnest is built around client documents before they reach the ledger. Clients send invoices, receipts, bank statements and spreadsheets through one WhatsApp number. Nvnest identifies the sender and files the document into that client's encrypted workspace. Before AI reads it, names, tax IDs, bank numbers and emails are replaced with tokens.
+Nvnest is built around client documents before they reach the ledger. Clients send business documents — invoices, receipts, bank statements and other paperwork — through one WhatsApp number. Invoices are the first fully modelled document type. Nvnest identifies the sender and files the document into that client's encrypted workspace. Before AI reads it, names, tax IDs, bank numbers and emails are replaced with tokens.
 
 For invoices, Nvnest extracts fields and links them to their source page and position. Uncertain or conflicting values are marked “needs your eyes”; a person approves or corrects them before they are final. Nvnest records uploads, corrections, approvals, moves and exports in a read-only history with actor and timestamp. Approved documents can be exported as one clean CSV per client for the firm's accounting software.
 
-That scope has clear limits. Nvnest is not an invoicing app and does not create invoices. It does not create journal entries, make payments, file taxes or replace accounting software or the ledger. It does not replace professional judgment or finalize information without human review.
+That scope has clear limits. Nvnest is not an invoicing app and does not create invoices. It does not create journal entries, pay bills, move client money, file tax returns or replace accounting software or the ledger. It does not replace professional judgment or finalize information without human review.
 
 ## Which category fits the job?
 
@@ -57,7 +57,7 @@ No. Nvnest is a document workspace for collecting, extracting and reviewing clie
 
 ### Does Nvnest replace accounting software?
 
-No. Nvnest sits before the ledger and exports one clean CSV per client for the firm's accounting software. It does not create journal entries, make payments or file taxes.
+No. Nvnest produces reviewed, cited documents and exports for the accounting system; it does not post into one. It does not create journal entries, pay bills, move client money or file tax returns.
 
 ### Does an extracted invoice value become final automatically?
 
@@ -65,6 +65,6 @@ No. Uncertain values are flagged for review, and nothing is final until a person
 
 ## About Nvnest
 
-Nvnest is an auditable AI document workspace for bookkeeping and accounting firms. Clients send invoices, receipts, bank statements and spreadsheets to one Nvnest WhatsApp number — no app or portal for them to learn. Nvnest files each document in the right client workspace, swaps names, tax IDs, bank numbers and emails for tokens before any AI reads them, and extracts fields with click-to-source citations. Uncertain values are flagged “needs your eyes” — nothing is final until a person approves it. Every upload, correction, approval, move and export is recorded in a read-only history with actor and timestamp. Approved documents are filed into client folders and exported as one clean CSV per client for your accounting software. Nvnest sits between your documents and your ledger: it does not create journal entries, make payments or file taxes. Invoices are the first document type wired up; the pipeline is document-generic.
+Nvnest is an auditable AI document workspace for bookkeeping & accounting firms. Clients send documents via WhatsApp, Nvnest files and extracts them with masked data and source citations, a human approves everything, and approved documents export as one CSV per client.
 
 [See how Nvnest works →](https://nvnest.com/)

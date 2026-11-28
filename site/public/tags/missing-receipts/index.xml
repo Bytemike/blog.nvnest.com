@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Missing-Receipts on Nvnest</title>
+		<link>http://localhost:1313/blog/tags/missing-receipts/</link>
+		<description>Recent content in Missing-Receipts on Nvnest</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/blog/tags/missing-receipts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How Can Bookkeepers Collect Client Invoices Through WhatsApp?</title>
+				<link>http://localhost:1313/blog/post/collect-client-invoices-through-whatsapp/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/collect-client-invoices-through-whatsapp/</guid>
+				<description>&lt;p&gt;Bookkeepers can collect client invoices through WhatsApp by giving each client a simple submission routine: send the complete invoice as a clear photo or PDF, include the business name and relevant period, and keep documents for each client in a separate folder. A short checklist and regular reviews make follow-up easier. Nvnest is an auditable AI document workspace for bookkeeping and accounting firms that supports this intake workflow.&lt;/p&gt;&#xA;&lt;h2 id=&#34;an-illustrative-month-end-scenario&#34;&gt;An illustrative month-end scenario&lt;/h2&gt;&#xA;&lt;p&gt;A client sends a supplier invoice photo to the bookkeeper’s WhatsApp at 11 pm. The top corner is cropped, the total is difficult to read, and there is no message saying which business the purchase belongs to. The bookkeeper saves the image, asks for a clearer copy, and later has to check whether the replacement arrived.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>How Do Bookkeepers Get Missing Receipts From Clients?</title>
+				<link>http://localhost:1313/blog/post/get-missing-receipts-from-clients/</link>
+				<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/post/get-missing-receipts-from-clients/</guid>
+				<description>&lt;p&gt;Bookkeepers get missing receipts from clients by tracking what is expected for each client and period, then sending a specific, courteous follow-up through the agreed channel. Ask for a complete, readable receipt and record whether it arrived, needs replacement or remains outstanding. Review the source before treating its details as confirmed, and keep the follow-up status visible to the team. Nvnest supports this with WhatsApp intake and client workspaces.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-a-receipt-goes-missing&#34;&gt;Why a receipt goes missing&lt;/h2&gt;&#xA;&lt;p&gt;An illustrative month-end situation: a client sends most purchase receipts in WhatsApp during the month, but one RM86 receipt mentioned in a message never arrives as a file. The bookkeeper remembers seeing the message, yet cannot find a source document in the client folder. Without a list of expected items, that gap may be noticed only after the period review begins.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
