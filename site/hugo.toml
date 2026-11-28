@@ -35,6 +35,8 @@ mainSections = ["post"]
   # Site-wide description. Used as the home page <meta name="description">,
   # the home page intro paragraph, and the llms.txt summary. Keep under ~160 chars.
   description = "Practical guides on AI document extraction, audit trails and verified client data for bookkeeping and accounting firms."
+  # Social preview image (Hugo's opengraph/twitter_cards templates pick this up)
+  images = ["img/og-image.jpg"]
   color = "linen"
   # Nvnest mark (same favicon.svg as the landing page)
   favicon = "favicon.svg"
