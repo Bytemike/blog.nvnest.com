@@ -1,7 +1,7 @@
 ---
 title: "How Do Bookkeepers Review Receipts and Bank Statements With the Same Rigour as Invoices?"
-date: 2026-11-29T00:00:00Z
-lastmod: 2026-11-29
+date: 2026-11-28T00:00:00Z
+lastmod: 2026-11-28
 description: "Apply a consistent source-first review to receipts and bank statements while adapting checks to each document's purpose and layout."
 tags: ["bookkeeping", "document-workflow"]
 categories: ["Document Workflow"]

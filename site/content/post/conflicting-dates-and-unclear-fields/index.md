@@ -1,7 +1,7 @@
 ---
 title: "How Do Bookkeepers Handle Conflicting Dates and Unclear Fields on Invoices?"
-date: 2026-11-29T00:00:00Z
-lastmod: 2026-11-29
+date: 2026-11-28T00:00:00Z
+lastmod: 2026-11-28
 description: "Use the invoice source to distinguish conflicting dates and unclear fields, record a decision and keep unresolved values pending."
 tags: ["bookkeeping", "document-workflow"]
 categories: ["Document Workflow"]
