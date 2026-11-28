@@ -15,6 +15,24 @@
 
 const BLOG_PREFIX = "/blog";
 
+// Retired posts removed from the Hugo source before 2026-11-28. Cloudflare Pages
+// keeps deleted files in its edge cache for up to 7 days, and purging the
+// nvnest.com zone cannot clear the pages.dev cache. Answer these public paths at
+// the edge so stale copies stop being served immediately.
+const RETIRED_POSTS = new Set([
+  "/blog/post/ap-team-should-verify-data/",
+  "/blog/post/automate-bill-of-lading/",
+  "/blog/post/click-the-number/",
+  "/blog/post/cut-invoice-processing/",
+  "/blog/post/extracting-supply-documents/",
+  "/blog/post/extract-invoice-total/",
+  "/blog/post/handle-mismatched/",
+  "/blog/post/handling-conflicting-dates/",
+  "/blog/post/how-to-automate-invoice/",
+  "/blog/post/most-reliable-way/",
+  "/blog/post/turning-supplier-invoices-into-clean-data/",
+]);
+
 function toPublicPath(pathname) {
   if (pathname === BLOG_PREFIX || pathname.startsWith(BLOG_PREFIX + "/")) {
     return pathname; // already prefixed
@@ -31,6 +49,18 @@ export default {
       const target = new URL(request.url);
       target.hostname = url.hostname.replace(/^www\./, "");
       return Response.redirect(target.toString(), 301);
+    }
+
+    // Retired posts: never let the Pages edge cache serve an old copy.
+    if (RETIRED_POSTS.has(url.pathname)) {
+      return new Response("Gone\n", {
+        status: 410,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "x-robots-tag": "noindex, nofollow",
+        },
+      });
     }
 
     // /blog reverse proxy
